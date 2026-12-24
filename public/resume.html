@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jana Alkot — Resume | Software &amp; AI Engineer</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #161029;
+        --surface: #231942;
+        --accent: #e0b1cb;
+        --ink: #f7f4fa;
+        --muted: #a99fbe;
+        --hairline: rgba(224, 177, 203, 0.16);
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Inter', system-ui, sans-serif;
+        line-height: 1.6;
+        padding: 48px 20px 80px;
+        -webkit-font-smoothing: antialiased;
+      }
+      .sheet {
+        max-width: 820px;
+        margin: 0 auto;
+        background: var(--surface);
+        border: 1px solid var(--hairline);
+        border-radius: 16px;
+        padding: 48px;
+      }
+      .topbar {
+        max-width: 820px;
+        margin: 0 auto 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .back, .print-btn {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        text-decoration: none;
+        padding: 10px 16px;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+      .back {
+        color: var(--muted);
+        border: 1px solid var(--hairline);
+      }
+      .back:hover { color: var(--ink); border-color: var(--accent); }
+      .print-btn {
+        background: var(--accent);
+        color: var(--bg);
+        border: none;
+        font-weight: 600;
+      }
+      h1 {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 32px;
+        letter-spacing: -0.03em;
+      }
+      .role {
+        color: var(--accent);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin-top: 6px;
+      }
+      .contacts {
+        margin-top: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .contacts a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--hairline); }
+      section {
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid var(--hairline);
+      }
+      h2 {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 16px;
+      }
+      .item { margin-bottom: 20px; }
+      .item:last-child { margin-bottom: 0; }
+      .item-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .item-title {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 600;
+        font-size: 16px;
+      }
+      .item-meta {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+      }
+      p, li { font-size: 14px; color: var(--muted); }
+      ul { padding-left: 18px; margin-top: 8px; }
+      li { margin-bottom: 4px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+      .label { color: var(--ink); font-weight: 500; font-size: 13px; margin-bottom: 4px; }
+      @media print {
+        body { background: #fff; color: #111; padding: 0; }
+        .topbar { display: none; }
+        .sheet { background: #fff; border: none; padding: 24px; max-width: 100%; }
+        .role, h2 { color: #231942; }
+        p, li, .contacts, .item-meta { color: #333; }
+        .contacts a, .label { color: #111; }
+        section { border-top-color: #ddd; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <a class="back" href="/">← Back to Portfolio</a>
+      <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+    <main class="sheet">
+      <header>
+        <h1>Jana Alkot</h1>
+        <div class="role">Software &amp; AI Engineer · Cairo, Egypt</div>
+        <div class="contacts">
+          <span>ganaashraf2512006@email.com</span>
+          <a href="https://github.com/janaalkot" target="_blank" rel="noreferrer">github.com/janaalkot</a>
+          <a href="https://www.linkedin.com/in/janaashraf25/" target="_blank" rel="noreferrer">linkedin.com/in/janaashraf25</a>
+        </div>
+      </header>
+
+      <section>
+        <h2>Summary</h2>
+        <p>
+          Software &amp; AI Engineer specializing in Clean Architecture backend systems (.NET, Java Spring Boot),
+          retrieval-augmented AI pipelines (FastAPI, LangChain, ChromaDB), and product-minded full-stack interfaces
+          (React, TypeScript).
+        </p>
+      </section>
+
+      <section>
+        <h2>Experience &amp; Education</h2>
+        <div class="item">
+          <div class="item-head">
+            <span class="item-title">Software &amp; AI Engineering Intern — Knowledge Systems</span>
+            <span class="item-meta">2025 — PRESENT</span>
+          </div>
+          <ul>
+            <li>Architected a full-stack Knowledge Base Management &amp; semantic RAG platform combining .NET Clean Architecture APIs, React/TypeScript, and FastAPI + LangChain + ChromaDB retrieval.</li>
+            <li>Implemented JWT RBAC security, API versioning, and citation-grounded document querying.</li>
+          </ul>
+        </div>
+        <div class="item">
+          <div class="item-head">
+            <span class="item-title">B.Sc. in Computer Science (Senior Year)</span>
+            <span class="item-meta">2023 — 2027</span>
+          </div>
+          <ul>
+            <li>Focus: Software Architecture, Distributed Microservices, Algorithms, Compiler Design, Databases, and Applied AI.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Selected Projects</h2>
+        <div class="item">
+          <div class="item-head">
+            <span class="item-title">Kora / KBM — Full-Stack Knowledge &amp; Semantic RAG Platform</span>
+            <span class="item-meta">.NET · FastAPI · LangChain · ChromaDB · React</span>
+          </div>
+          <p>Hybrid semantic document retrieval platform with Clean Architecture APIs, JWT auth, and grounded citations.</p>
+        </div>
+        <div class="item">
+          <div class="item-head">
+            <span class="item-title">Eventify — Distributed Event Management Microservices</span>
+            <span class="item-meta">Java 17 · Spring Boot 3 · Spring Cloud · MySQL</span>
+          </div>
+          <p>Microservices platform with Eureka discovery, API Gateway, role-based JWT security, and AOP logging.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Technical Stack</h2>
+        <div class="grid">
+          <div>
+            <div class="label">AI &amp; Machine Learning</div>
+            <p>Python, FastAPI, LangChain, LangGraph, RAG, ChromaDB, pgvector, PyTorch, ONNX, OpenCV</p>
+          </div>
+          <div>
+            <div class="label">Backend &amp; Data</div>
+            <p>C#, ASP.NET Core, EF Core, Java, Spring Boot, Spring Cloud, PostgreSQL, SQL Server, MySQL, Docker</p>
+          </div>
+          <div>
+            <div class="label">Frontend &amp; Product</div>
+            <p>React, TypeScript, Vite, Next.js, Tailwind CSS, Framer Motion, Figma Design Systems</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

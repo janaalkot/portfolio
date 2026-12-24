@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #161029;
+  --color-surface: #231942;
+  --color-surface-elevated: #2b1f50;
+  --color-accent: #e0b1cb;
+  --color-ink: #F7F4FA;
+  --color-muted: #A99FBE;
+  --color-hairline: rgba(224, 177, 203, 0.14);
+  --color-hairline-strong: rgba(224, 177, 203, 0.28);
+
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-editorial: "Syne", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-canvas: #161029;
+    --bg-surface: #231942;
+    --accent-lilac: #e0b1cb;
+    --text-primary: #F7F4FA;
+    --text-muted: #A99FBE;
+    --border-hairline: rgba(224, 177, 203, 0.14);
+  }
+
+  html {
+    background-color: #161029;
+    color: #F7F4FA;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: #161029;
+    color: #F7F4FA;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+
+  ::selection {
+    background-color: #e0b1cb;
+    color: #161029;
+  }
+
+  :focus-visible {
+    outline: 1px solid #e0b1cb;
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle tactile paper/film noise overlay at 0.03 opacity */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Crisp 1px Swiss hairline rules */
+.hairline-border {
+  border: 1px solid rgba(224, 177, 203, 0.14);
+}
+
+.hairline-t {
+  border-top: 1px solid rgba(224, 177, 203, 0.14);
+}
+
+.hairline-b {
+  border-bottom: 1px solid rgba(224, 177, 203, 0.14);
+}
+
+/* Editorial studio backdrop for transparent cutout portrait */
+.portrait-studio-surface {
+  background-color: #231942;
+  background-image:
+    radial-gradient(82% 72% at 52% 38%, rgba(224, 177, 203, 0.15) 0%, rgba(35, 25, 66, 0.65) 56%, rgba(22, 16, 41, 0.96) 100%);
+}
+
+/* Delicate color-harmony veil that clears on hover */
+.portrait-harmony-veil {
+  background: linear-gradient(
+    180deg,
+    rgba(35, 25, 66, 0.16) 0%,
+    rgba(224, 177, 203, 0.08) 52%,
+    rgba(22, 16, 41, 0.42) 100%
+  );
+  mix-blend-mode: soft-light;
+}
+
+/* Technical metadata tag styling */
+.meta-mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #161029;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(224, 177, 203, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(224, 177, 203, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
