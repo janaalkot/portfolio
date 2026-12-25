@@ -104,19 +104,13 @@ export function ContactFooter({ includeBehance = true }: ContactFooterProps) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={SCROLL_VIEWPORT}
         transition={{ duration: 0.75, ease: EDITORIAL_EASE }}
-        className="mx-auto max-w-5xl overflow-hidden rounded-3xl hairline-border p-7 sm:p-11 lg:p-13"
-        style={{ backgroundColor: 'var(--bg-surface)' }}
+        className="mx-auto max-w-5xl overflow-hidden rounded-3xl border border-[#e0b1cb]/18 bg-[#231942] p-6 sm:p-11 lg:p-13"
       >
-        <div className="flex flex-wrap items-center justify-between gap-4 hairline-b pb-5">
-          <span className="meta-mono" style={{ color: 'var(--accent-active)' }}>
-            05 / Contact
-          </span>
-          <span className="meta-mono" style={{ color: 'var(--text-muted)' }}>
-            {PROFILE.availability}
-          </span>
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e0b1cb]/16 pb-5">
+          <span className="meta-mono text-[#e0b1cb]">05 / Contact</span>
+          <span className="meta-mono text-[#A99FBE]">{PROFILE.availability}</span>
         </div>
 
-        {/* Edge-to-Edge Oversized "LET'S TALK" Heading with Smooth Accent Hover Fill */}
         <div className="mt-8 sm:mt-10">
           <button
             id="footer-lets-talk-cta"
@@ -128,23 +122,19 @@ export function ContactFooter({ includeBehance = true }: ContactFooterProps) {
           >
             <h2
               id="contact-heading"
-              style={{ fontSize: 'clamp(2.85rem, 9.5vw, 7.6rem)' }}
-              className="lets-talk-heading font-syne leading-[0.9] font-extrabold tracking-[-0.045em] uppercase select-none"
+              style={{ fontSize: 'clamp(2.65rem, 9.2vw, 7.4rem)' }}
+              className="lets-talk-heading font-syne leading-[0.92] font-extrabold tracking-[-0.045em] uppercase select-none"
             >
               LET&apos;S TALK.
             </h2>
           </button>
 
-          <p
-            className="mt-5 max-w-xl text-sm leading-[1.76] sm:text-base"
-            style={{ color: 'var(--text-muted)' }}
-          >
-            Hiring a Software or AI Engineer—or looking for someone who can architect the backend
-            and direct the launch reel? Click the heading to copy my email.
+          <p className="mt-5 max-w-xl text-sm leading-[1.76] text-[#A99FBE] sm:text-base">
+            Hiring for a Software or AI Engineering role, or have a project in mind? Click the
+            heading to copy my email, or open your mail app below. I reply fast.
           </p>
         </div>
 
-        {/* Magnetic One-Click Copy-Email Button + Direct Mail CTA */}
         <div className="mt-8 flex flex-wrap items-center gap-3.5 sm:mt-10">
           <Magnetic strength={0.2}>
             <button
@@ -152,15 +142,14 @@ export function ContactFooter({ includeBehance = true }: ContactFooterProps) {
               type="button"
               data-cursor="COPY"
               onClick={handleCopyEmail}
-              className="group inline-flex cursor-pointer items-center gap-3 rounded-full px-6 py-3.5 text-sm font-semibold tracking-[-0.01em] transition-opacity hover:opacity-90"
-              style={{ backgroundColor: 'var(--accent-active)', color: '#110D1D' }}
+              className="group inline-flex min-h-11 cursor-pointer items-center gap-3 rounded-full bg-[#e0b1cb] px-5 py-3 text-sm font-semibold tracking-[-0.01em] text-[#110D1D] transition-colors hover:bg-[#edd2e2] sm:px-6"
             >
               {copied ? (
                 <Check className="h-4 w-4 shrink-0 text-[#110D1D]" />
               ) : (
                 <Copy className="h-4 w-4 shrink-0 text-[#110D1D]" />
               )}
-              <span className="font-mono text-xs tracking-wide sm:text-[13px]">
+              <span className="font-mono text-xs tracking-wide break-all sm:text-[13px]">
                 {PROFILE.email}
               </span>
             </button>
@@ -171,21 +160,16 @@ export function ContactFooter({ includeBehance = true }: ContactFooterProps) {
               id="contact-send-email-link"
               data-cursor="OPEN"
               href={`mailto:${PROFILE.email}`}
-              className="group inline-flex items-center gap-2 rounded-full hairline-border px-5 py-3.5 text-sm font-medium transition-colors"
-              style={{ backgroundColor: 'var(--bg-canvas)', color: 'var(--text-primary)' }}
+              className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-[#e0b1cb]/24 bg-[#110D1D] px-5 py-3 text-sm font-medium text-[#F7F4FA] transition-colors hover:border-[#e0b1cb]/60"
             >
-              <Mail className="h-4 w-4" style={{ color: 'var(--accent-active)' }} />
+              <Mail className="h-4 w-4 text-[#e0b1cb]" />
               <span>Open Mail App</span>
-              <ArrowUpRight
-                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                style={{ color: 'var(--accent-active)' }}
-              />
+              <ArrowUpRight className="h-4 w-4 text-[#e0b1cb] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           </Magnetic>
         </div>
 
-        {/* Social Pills & Colophon */}
-        <div className="mt-10 flex flex-col justify-between gap-5 hairline-t pt-7 sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col justify-between gap-5 border-t border-[#e0b1cb]/16 pt-7 sm:flex-row sm:items-center">
           <ul aria-label="Social profiles" className="flex flex-wrap items-center gap-2.5">
             {socialLinks.map((social) => (
               <li key={social.label}>
@@ -196,33 +180,24 @@ export function ContactFooter({ includeBehance = true }: ContactFooterProps) {
                     href={social.href}
                     target={social.href.startsWith('mailto:') ? undefined : '_blank'}
                     rel={social.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-                    className="group inline-flex items-center gap-1.5 rounded-full hairline-border px-3.5 py-2 font-mono text-[11px] tracking-[0.11em] uppercase transition-colors"
-                    style={{ backgroundColor: 'var(--bg-canvas)', color: 'var(--text-primary)' }}
+                    className="group inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[#e0b1cb]/18 bg-[#110D1D] px-3.5 py-2 font-mono text-[11px] tracking-[0.11em] text-[#F7F4FA] uppercase transition-colors hover:border-[#e0b1cb]/60 hover:bg-[#e0b1cb] hover:text-[#110D1D]"
                   >
                     <span>{social.label}</span>
-                    <ArrowUpRight
-                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      style={{ color: 'var(--accent-active)' }}
-                    />
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#e0b1cb] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#110D1D]" />
                   </a>
                 </Magnetic>
               </li>
             ))}
           </ul>
 
-          <p
-            className="font-mono text-[11px] tracking-[0.1em] uppercase"
-            style={{ color: 'var(--text-muted)' }}
-          >
+          <p className="font-mono text-[11px] tracking-[0.1em] text-[#A99FBE] uppercase">
             © {CURRENT_YEAR} {PROFILE.name} · Cairo, EG
           </p>
         </div>
 
-        {/* Donatello the Walking Turtle 🐢 Interactive Promenade */}
         <DonatelloWalker onPet={handleDonatelloPet} />
       </motion.div>
 
-      {/* Animated Monospace Toast (Clipboard Confirmation & Donatello Easter Egg) */}
       <AnimatePresence mode="wait">
         {activeToast && (
           <motion.div
@@ -232,20 +207,20 @@ export function ContactFooter({ includeBehance = true }: ContactFooterProps) {
             initial={{ opacity: 0, y: 18, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 14, scale: 0.96 }}
-            transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
-            className="fixed right-5 bottom-5 z-[85] flex items-center gap-3 rounded-full border border-[#e0b1cb]/40 bg-[#231942] px-4 py-2.5 text-[#F7F4FA] shadow-[0_16px_42px_rgba(6,4,14,0.78)]"
+            transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
+            className="fixed right-4 bottom-4 z-[85] flex max-w-[calc(100vw-2rem)] items-center gap-3 rounded-full border border-[#e0b1cb]/40 bg-[#231942] px-4 py-2.5 text-[#F7F4FA] shadow-[0_16px_42px_rgba(6,4,14,0.82)] sm:right-5 sm:bottom-5"
           >
             {activeToast.type === 'email' ? (
-              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#e0b1cb] text-[#110D1D]">
+              <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#e0b1cb] text-[#110D1D]">
                 <Check className="h-3 w-3 stroke-[2.5]" />
               </span>
             ) : (
-              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-[#e0b1cb]/45 bg-[#110D1D] text-xs">
+              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#e0b1cb]/45 bg-[#110D1D] text-xs">
                 🐢
               </span>
             )}
             <span
-              className={`font-mono text-[11px] tracking-[0.06em] text-[#F7F4FA] ${
+              className={`truncate font-mono text-[11px] tracking-[0.06em] text-[#F7F4FA] ${
                 activeToast.type === 'email' ? 'uppercase' : ''
               }`}
             >

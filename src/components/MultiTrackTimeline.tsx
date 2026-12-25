@@ -21,12 +21,11 @@ const LANES: {
   id: ProjectCategory
   code: string
   label: string
-  accentVar: string
   icon: typeof Sparkles
 }[] = [
-  { id: 'AI', code: 'V1', label: 'AI & RAG', accentVar: 'var(--track-ai)', icon: Sparkles },
-  { id: 'Software', code: 'V2', label: 'SOFTWARE', accentVar: 'var(--track-swe)', icon: Layers },
-  { id: 'Motion', code: 'A1', label: 'MOTION & SFX', accentVar: 'var(--track-motion)', icon: Film },
+  { id: 'AI', code: 'V1', label: 'AI & ML', icon: Sparkles },
+  { id: 'Software', code: 'V2', label: 'SOFTWARE', icon: Layers },
+  { id: 'Motion', code: 'A1', label: 'MOTION & SFX', icon: Film },
 ]
 
 const TIMECODE_MARKS = ['00:00', '00:15', '00:30', '00:45', '01:00', '01:15', '01:30'] as const
@@ -46,8 +45,7 @@ export function MultiTrackTimeline({
     <section
       id="timeline"
       aria-labelledby="timeline-heading"
-      className="hairline-b px-4 py-12 sm:px-8 lg:px-12 lg:py-14"
-      style={{ backgroundColor: 'var(--bg-recessed)' }}
+      className="border-b border-[#e0b1cb]/16 bg-[#171128] px-4 py-12 sm:px-8 lg:px-12 lg:py-14"
     >
       <motion.div
         initial={{ opacity: 0, y: 16 }}
@@ -56,32 +54,28 @@ export function MultiTrackTimeline({
         transition={{ duration: 0.65, ease: EDITORIAL_EASE }}
         className="mx-auto max-w-5xl space-y-6"
       >
-        {/* Top Row: Section Title + 4-Track Lens Switcher */}
+        {/* Header + 4-Track Switcher */}
         <div className="flex flex-col justify-between gap-4">
           <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
             <div>
-              <span className="meta-mono" style={{ color: 'var(--accent-active)' }}>
-                00 / Multi-Track Director&apos;s Cut
-              </span>
+              <span className="meta-mono text-[#e0b1cb]">00 / Multi-Track Timeline</span>
               <h2
                 id="timeline-heading"
-                className="font-syne mt-2 text-2xl font-extrabold tracking-[-0.03em] sm:text-3xl"
+                className="font-syne mt-2 text-2xl font-extrabold tracking-[-0.03em] text-[#F7F4FA] sm:text-3xl"
               >
-                One timeline, three creative disciplines.
+                Filter by track or jump straight to a project.
               </h2>
             </div>
-            <p className="max-w-md text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-              Switch tracks (<span className="font-mono">← →</span>) to re-focus the portfolio and
-              auto-match the right CV—or click any clip to inspect its blueprint.
+            <p className="max-w-md text-xs leading-relaxed text-[#A99FBE]">
+              Use <span className="font-mono text-[#F7F4FA]">← →</span> or the tabs below to switch
+              tracks. Clicking any clip opens its details right below.
             </p>
           </div>
 
-          {/* Track Lens Switcher Pills — full visibility across all 4 tabs */}
           <div
             role="tablist"
-            aria-label="Portfolio track lens switcher"
-            className="inline-flex max-w-full self-start overflow-x-auto rounded-full hairline-border p-1 whitespace-nowrap"
-            style={{ backgroundColor: 'var(--bg-surface)' }}
+            aria-label="Filter portfolio by track"
+            className="inline-flex max-w-full self-start overflow-x-auto rounded-full border border-[#e0b1cb]/16 bg-[#231942] p-1 whitespace-nowrap"
           >
             {TRACK_ORDER.map((trackId) => {
               const cfg = TRACK_LENSES[trackId]
@@ -94,17 +88,15 @@ export function MultiTrackTimeline({
                   type="button"
                   aria-selected={isSelected}
                   onClick={() => onSelectTrack(trackId)}
-                  className="relative inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider uppercase transition-colors duration-200 sm:px-4"
-                  style={{
-                    color: isSelected ? '#110D1D' : 'var(--text-muted)',
-                  }}
+                  className={`relative inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider uppercase transition-colors duration-200 sm:px-4 ${
+                    isSelected ? 'text-[#110D1D]' : 'text-[#A99FBE] hover:text-[#F7F4FA]'
+                  }`}
                 >
                   {isSelected && (
                     <motion.span
                       layoutId="multiTrackActiveLens"
-                      transition={{ duration: 0.38, ease: EDITORIAL_EASE }}
-                      className="absolute inset-0 rounded-full"
-                      style={{ backgroundColor: 'var(--accent-active)' }}
+                      transition={{ duration: 0.36, ease: EDITORIAL_EASE }}
+                      className="absolute inset-0 rounded-full bg-[#e0b1cb]"
                     />
                   )}
                   <span className="relative z-10">{cfg.code}</span>
@@ -116,38 +108,24 @@ export function MultiTrackTimeline({
           </div>
         </div>
 
-        {/* Architectural NLE Multi-Track Deck */}
-        <div
-          className="relative overflow-hidden rounded-2xl hairline-border shadow-[0_20px_50px_rgba(6,4,13,0.28)]"
-          style={{ backgroundColor: 'var(--bg-canvas)' }}
-        >
+        {/* Matte Carbon Timeline Deck */}
+        <div className="relative overflow-hidden rounded-2xl border border-[#e0b1cb]/16 bg-[#110D1D]">
           {/* Timecode Ruler */}
-          <div
-            className="grid grid-cols-[96px_1fr] items-center hairline-b sm:grid-cols-[140px_1fr]"
-            style={{ backgroundColor: 'var(--bg-surface)' }}
-          >
-            <div
-              className="hairline-r px-3 py-2 font-mono text-[10px] tracking-[0.14em] uppercase"
-              style={{ color: 'var(--text-muted)' }}
-            >
+          <div className="grid grid-cols-[96px_1fr] items-center border-b border-[#e0b1cb]/16 bg-[#231942] sm:grid-cols-[140px_1fr]">
+            <div className="border-r border-[#e0b1cb]/16 px-3 py-2 font-mono text-[10px] tracking-[0.14em] text-[#A99FBE] uppercase">
               TRACKS // 24F
             </div>
-            <div className="relative flex items-center justify-between px-3 py-2 font-mono text-[10px] tabular-nums">
+            <div className="relative flex items-center justify-between px-3 py-2 font-mono text-[10px] text-[#7C7096] tabular-nums">
               {TIMECODE_MARKS.map((mark, i) => (
-                <span
-                  key={mark}
-                  className={i > 4 ? 'hidden sm:inline' : ''}
-                  style={{ color: 'var(--text-faint)' }}
-                >
+                <span key={mark} className={i > 4 ? 'hidden sm:inline' : ''}>
                   {mark}
                 </span>
               ))}
             </div>
           </div>
 
-          {/* Lanes + Live Scroll Playhead */}
+          {/* Lanes + Scroll-Linked Playhead */}
           <div className="relative">
-            {/* Scroll-linked Playhead Needle over clip area */}
             {!prefersReducedMotion && (
               <div
                 aria-hidden="true"
@@ -157,14 +135,8 @@ export function MultiTrackTimeline({
                   style={{ left: playheadLeft }}
                   className="absolute top-0 bottom-0 w-px"
                 >
-                  <div
-                    className="h-full w-[1.5px] opacity-65"
-                    style={{ backgroundColor: 'var(--accent-active)' }}
-                  />
-                  <div
-                    className="-mt-0.5 -ml-[4px] h-2 w-2.5 rounded-b-sm"
-                    style={{ backgroundColor: 'var(--accent-active)' }}
-                  />
+                  <div className="h-full w-[1.5px] bg-[#e0b1cb]/60" />
+                  <div className="-mt-0.5 -ml-[4px] h-2 w-2.5 rounded-b-sm bg-[#e0b1cb]" />
                 </motion.div>
               </div>
             )}
@@ -172,71 +144,54 @@ export function MultiTrackTimeline({
             {LANES.map((lane, laneIdx) => {
               const Icon = lane.icon
               const isDimmed = activeTrack !== 'all' && activeTrack !== lane.id
-              const laneClips = PROJECTS.filter((p) => p.category === lane.id || (lane.id === 'Software' && p.id === 'kbm-platform'))
+              const laneClips = PROJECTS.filter(
+                (p) =>
+                  p.category === lane.id ||
+                  (lane.id === 'Software' && p.id === 'kbm-platform'),
+              )
 
               return (
                 <div
                   key={lane.id}
-                  className={`grid grid-cols-[96px_1fr] items-stretch transition-opacity duration-300 sm:grid-cols-[140px_1fr] ${
-                    laneIdx < LANES.length - 1 ? 'hairline-b' : ''
-                  }`}
-                  style={{ opacity: isDimmed ? 0.34 : 1 }}
+                  className={`grid grid-cols-[96px_1fr] items-stretch transition-opacity duration-250 sm:grid-cols-[140px_1fr] ${
+                    laneIdx < LANES.length - 1 ? 'border-b border-[#e0b1cb]/16' : ''
+                  } ${isDimmed ? 'opacity-35' : 'opacity-100'}`}
                 >
-                  {/* Left Track Header Button */}
                   <button
                     type="button"
                     onClick={() => onSelectTrack(activeTrack === lane.id ? 'all' : lane.id)}
-                    className="group flex cursor-pointer flex-col justify-center gap-0.5 hairline-r px-3 py-3 text-left transition-colors"
-                    style={{ backgroundColor: 'var(--bg-surface)' }}
+                    className="group flex cursor-pointer flex-col justify-center gap-0.5 border-r border-[#e0b1cb]/16 bg-[#231942] px-3 py-3 text-left transition-colors hover:bg-[#2b1f50]"
                   >
-                    <span
-                      className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-semibold tracking-wider"
-                      style={{ color: lane.accentVar }}
-                    >
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-semibold tracking-wider text-[#e0b1cb]">
                       <Icon className="h-3 w-3 shrink-0" />
                       <span>{lane.code}</span>
                     </span>
-                    <span
-                      className="truncate font-mono text-[10px] tracking-wider uppercase group-hover:underline"
-                      style={{ color: 'var(--text-muted)' }}
-                    >
+                    <span className="truncate font-mono text-[10px] tracking-wider text-[#A99FBE] uppercase group-hover:text-[#F7F4FA]">
                       {lane.label}
                     </span>
                   </button>
 
-                  {/* Right Horizontal Clip Strip */}
                   <div className="flex items-center gap-2 overflow-x-auto px-3 py-2.5">
                     {laneClips.map((project) => {
-                      const [shortTitle] = project.title.split(' — ')
                       const isClipActive = selectedProjectId === project.id
                       return (
                         <button
                           key={`${lane.id}-${project.id}`}
                           type="button"
-                          data-cursor="INSPECT"
+                          data-cursor="OPEN"
                           onClick={() => onSelectClip(project)}
-                          className="group/clip relative flex shrink-0 cursor-pointer flex-col justify-between rounded-xl px-3 py-2 text-left transition-all duration-200 hover:-translate-y-0.5"
-                          style={{
-                            minWidth: '176px',
-                            backgroundColor: isClipActive
-                              ? 'var(--bg-elevated)'
-                              : 'var(--bg-surface)',
-                            border: `1px solid ${
-                              isClipActive ? lane.accentVar : 'var(--border-hairline)'
-                            }`,
-                          }}
+                          className={`group/clip relative flex min-h-12 min-w-[172px] shrink-0 cursor-pointer flex-col justify-between rounded-xl border px-3 py-2 text-left transition-all duration-200 hover:-translate-y-0.5 ${
+                            isClipActive
+                              ? 'border-[#e0b1cb]/55 bg-[#2b1f50]'
+                              : 'border-[#e0b1cb]/16 bg-[#231942] hover:border-[#e0b1cb]/38'
+                          }`}
                         >
                           <div className="flex items-center justify-between gap-3 font-mono text-[10px]">
-                            <span style={{ color: lane.accentVar }}>{project.clipCode}</span>
-                            <span className="tabular-nums" style={{ color: 'var(--text-faint)' }}>
-                              {project.duration}
-                            </span>
+                            <span className="text-[#e0b1cb]">{project.clipCode}</span>
+                            <span className="text-[#7C7096] tabular-nums">{project.duration}</span>
                           </div>
-                          <div
-                            className="mt-1 truncate text-xs font-semibold tracking-tight group-hover/clip:underline"
-                            style={{ color: 'var(--text-primary)' }}
-                          >
-                            {shortTitle}
+                          <div className="mt-1 truncate text-xs font-semibold tracking-tight text-[#F7F4FA]">
+                            {project.title}
                           </div>
                         </button>
                       )

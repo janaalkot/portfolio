@@ -26,7 +26,6 @@ export function HomePage() {
     PROJECTS[0]?.id ?? null,
   )
   const [soundOn, setSoundOn] = useState<boolean>(false)
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark')
   const [kbOpen, setKbOpen] = useState<boolean>(false)
   const [resumeModalOpen, setResumeModalOpen] = useState<boolean>(false)
 
@@ -34,26 +33,18 @@ export function HomePage() {
     const lens = TRACK_LENSES[activeTrack]
     document.title =
       activeTrack === 'all'
-        ? `${PROFILE.name} — Software, AI & Motion`
-        : `${PROFILE.name} — ${lens.shortLabel}`
+        ? `${PROFILE.name} | Software & AI Engineer`
+        : `${PROFILE.name} | ${lens.shortLabel}`
   }, [activeTrack])
-
-  // Sync theme attribute & active track pastel accent CSS custom property
-  useEffect(() => {
-    const root = document.documentElement
-    root.setAttribute('data-theme', theme)
-    const cssVar = TRACK_LENSES[activeTrack].accentCssVar
-    root.style.setProperty('--accent-active', `var(${cssVar})`)
-  }, [activeTrack, theme])
 
   const handleSelectTrack = useCallback(
     (nextTrack: TrackLensId) => {
-      playStudioClick(nextTrack === 'all' ? 490 : nextTrack === 'AI' ? 560 : nextTrack === 'Software' ? 620 : 450)
+      playStudioClick(
+        nextTrack === 'all' ? 490 : nextTrack === 'AI' ? 560 : nextTrack === 'Software' ? 620 : 450,
+      )
       setActiveTrack(nextTrack)
       const matching =
-        nextTrack === 'all'
-          ? PROJECTS
-          : PROJECTS.filter((p) => p.tracks.includes(nextTrack))
+        nextTrack === 'all' ? PROJECTS : PROJECTS.filter((p) => p.tracks.includes(nextTrack))
       if (!matching.some((p) => p.id === expandedProjectId)) {
         setExpandedProjectId(matching[0]?.id ?? null)
       }
@@ -66,8 +57,7 @@ export function HomePage() {
     setExpandedProjectId(project.id)
     window.setTimeout(() => {
       const target =
-        document.getElementById(`project-card-${project.id}`) ??
-        document.getElementById('work')
+        document.getElementById(`project-card-${project.id}`) ?? document.getElementById('work')
       target?.scrollIntoView({ behavior: 'smooth', block: 'center' })
     }, 60)
   }, [])
@@ -78,8 +68,7 @@ export function HomePage() {
     setExpandedProjectId(projectId)
     window.setTimeout(() => {
       const target =
-        document.getElementById(`project-card-${projectId}`) ??
-        document.getElementById('work')
+        document.getElementById(`project-card-${projectId}`) ?? document.getElementById('work')
       target?.scrollIntoView({ behavior: 'smooth', block: 'center' })
     }, 90)
   }, [])
@@ -94,12 +83,7 @@ export function HomePage() {
     setSoundOn(next)
   }, [])
 
-  const handleToggleTheme = useCallback(() => {
-    playStudioClick(440)
-    setTheme((curr) => (curr === 'dark' ? 'light' : 'dark'))
-  }, [])
-
-  // Studio keyboard shortcuts (← → tracks, ⌘K / Ctrl+K Knowledge Base, M audio, T theme, Esc close)
+  // Keyboard shortcuts: ← → switch track, ⌘K / Ctrl+K search modal, M studio audio, Esc close
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null
@@ -131,28 +115,20 @@ export function HomePage() {
         handleSelectTrack(TRACK_ORDER[(idx - 1 + TRACK_ORDER.length) % TRACK_ORDER.length])
       } else if (e.key.toLowerCase() === 'm') {
         handleToggleSound()
-      } else if (e.key.toLowerCase() === 't') {
-        handleToggleTheme()
       }
     }
 
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [activeTrack, handleSelectTrack, handleToggleSound, handleToggleTheme])
+  }, [activeTrack, handleSelectTrack, handleToggleSound])
 
   return (
-    <div
-      className="min-h-screen transition-colors duration-300"
-      style={{ backgroundColor: 'var(--bg-canvas)', color: 'var(--text-primary)' }}
-    >
-      {/* Architectural Two-Pane Swiss Grid (Left Studio Rail + Right Editorial Stream) */}
-      <div className="mx-auto max-w-[1480px] lg:grid lg:grid-cols-[312px_minmax(0,1fr)]">
+    <div className="min-h-screen bg-[#110D1D] text-[#F7F4FA]">
+      <div className="mx-auto max-w-[1480px] lg:grid lg:grid-cols-[308px_minmax(0,1fr)]">
         <StudioSidebar
           activeTrack={activeTrack}
           soundOn={soundOn}
-          theme={theme}
           onToggleSound={handleToggleSound}
-          onToggleTheme={handleToggleTheme}
           onOpenKB={() => {
             playStudioClick(580)
             setKbOpen(true)
@@ -194,14 +170,12 @@ export function HomePage() {
         </div>
       </div>
 
-      {/* Interactive Knowledge Base Query Modal (⌘K) */}
       <KnowledgeBaseModal
         open={kbOpen}
         onClose={() => setKbOpen(false)}
         onJumpToProject={handleJumpToProjectFromKB}
       />
 
-      {/* Tailored 4-Track CV Selector Modal */}
       <ResumeSelectorModal
         open={resumeModalOpen}
         activeTrack={activeTrack}

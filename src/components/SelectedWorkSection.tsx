@@ -6,13 +6,12 @@ import {
   useSpring,
 } from 'framer-motion'
 import { ArrowUpRight, GitBranch, Plus } from 'lucide-react'
-import { useState, type MouseEvent } from 'react'
+import { useEffect, useState, type MouseEvent } from 'react'
 import {
   PROJECTS,
   TRACK_LENSES,
   TRACK_ORDER,
   type EngineeringProject,
-  type ProjectCategory,
   type TrackLensId,
 } from '../data/projects'
 import { EDITORIAL_EASE, SCROLL_VIEWPORT } from '../lib/motion'
@@ -25,12 +24,6 @@ interface SelectedWorkSectionProps {
   onToggleProject: (id: string) => void
 }
 
-function trackCssColor(category: ProjectCategory): string {
-  if (category === 'AI') return 'var(--track-ai)'
-  if (category === 'Software') return 'var(--track-swe)'
-  return 'var(--track-motion)'
-}
-
 export function SelectedWorkSection({
   activeTrack,
   expandedId,
@@ -38,6 +31,7 @@ export function SelectedWorkSection({
   onToggleProject,
 }: SelectedWorkSectionProps) {
   const [hoveredProject, setHoveredProject] = useState<EngineeringProject | null>(null)
+  const [isFinePointer, setIsFinePointer] = useState(false)
   const prefersReducedMotion = useReducedMotion()
   const lens = TRACK_LENSES[activeTrack]
 
@@ -46,13 +40,29 @@ export function SelectedWorkSection({
   const smoothPreviewX = useSpring(previewX, { stiffness: 300, damping: 28, mass: 0.45 })
   const smoothPreviewY = useSpring(previewY, { stiffness: 300, damping: 28, mass: 0.45 })
 
+  useEffect(() => {
+    const mq = window.matchMedia('(pointer: fine)')
+    const sync = () => setIsFinePointer(mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
+
+  // Clear floating preview card when scrolling so it never hangs mid-air
+  useEffect(() => {
+    if (!hoveredProject) return
+    const clearOnScroll = () => setHoveredProject(null)
+    window.addEventListener('scroll', clearOnScroll, { passive: true })
+    return () => window.removeEventListener('scroll', clearOnScroll)
+  }, [hoveredProject])
+
   const filteredProjects =
     activeTrack === 'all'
       ? PROJECTS
       : PROJECTS.filter((project) => project.tracks.includes(activeTrack))
 
   const handleListMouseMove = (event: MouseEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion) return
+    if (prefersReducedMotion || !isFinePointer) return
     const clampedX = Math.min(event.clientX + 28, window.innerWidth - 340)
     const clampedY = Math.max(24, event.clientY - 120)
     previewX.set(clampedX)
@@ -63,7 +73,7 @@ export function SelectedWorkSection({
     <section
       id="work"
       aria-labelledby="selected-work-heading"
-      className="relative hairline-b px-4 py-16 sm:px-8 lg:px-12 lg:py-24"
+      className="relative border-b border-[#e0b1cb]/16 px-4 py-16 sm:px-8 lg:px-12 lg:py-24"
     >
       <div className="mx-auto max-w-5xl">
         {/* Section Header + Synced Multi-Track Filter Pills */}
@@ -72,26 +82,22 @@ export function SelectedWorkSection({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={SCROLL_VIEWPORT}
           transition={{ duration: 0.7, ease: EDITORIAL_EASE }}
-          className="mb-10 flex flex-col justify-between gap-6 hairline-b pb-7 sm:mb-12 xl:flex-row xl:items-end"
+          className="mb-10 flex flex-col justify-between gap-6 border-b border-[#e0b1cb]/16 pb-7 sm:mb-12 xl:flex-row xl:items-end"
         >
           <div>
-            <span className="meta-mono" style={{ color: 'var(--accent-active)' }}>
-              01 / Selected Work
-            </span>
+            <span className="meta-mono text-[#e0b1cb]">01 / Selected Work</span>
             <h2
               id="selected-work-heading"
-              className="font-syne mt-2.5 text-3xl font-extrabold tracking-[-0.035em] sm:text-4xl"
+              className="font-syne mt-2.5 text-3xl font-extrabold tracking-[-0.035em] text-[#F7F4FA] sm:text-4xl"
             >
               {lens.worksHeading}
             </h2>
           </div>
 
-          {/* Interactive Filter Tabs synced with Multi-Track Timeline */}
           <div
             role="tablist"
             aria-label="Filter projects by track"
-            className="inline-flex max-w-full self-start overflow-x-auto rounded-full hairline-border p-1 whitespace-nowrap xl:self-auto"
-            style={{ backgroundColor: 'var(--bg-surface)' }}
+            className="inline-flex max-w-full self-start overflow-x-auto rounded-full border border-[#e0b1cb]/16 bg-[#231942] p-1 whitespace-nowrap xl:self-auto"
           >
             {TRACK_ORDER.map((trackId) => {
               const isSelected = activeTrack === trackId
@@ -112,23 +118,22 @@ export function SelectedWorkSection({
                     setHoveredProject(null)
                     onSelectTrack(trackId)
                   }}
-                  className="relative inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide transition-colors duration-200 sm:px-4"
-                  style={{ color: isSelected ? '#110D1D' : 'var(--text-muted)' }}
+                  className={`relative inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide transition-colors duration-200 sm:px-4 ${
+                    isSelected ? 'text-[#110D1D]' : 'text-[#A99FBE] hover:text-[#F7F4FA]'
+                  }`}
                 >
                   {isSelected && (
                     <motion.span
                       layoutId="selectedWorkActiveTab"
-                      transition={{ duration: 0.4, ease: EDITORIAL_EASE }}
-                      className="absolute inset-0 rounded-full"
-                      style={{ backgroundColor: 'var(--accent-active)' }}
+                      transition={{ duration: 0.38, ease: EDITORIAL_EASE }}
+                      className="absolute inset-0 rounded-full bg-[#e0b1cb]"
                     />
                   )}
                   <span className="relative z-10">{label}</span>
                   <span
-                    className="relative z-10 font-mono text-[10px]"
-                    style={{
-                      color: isSelected ? 'rgba(17,13,29,0.72)' : 'var(--text-faint)',
-                    }}
+                    className={`relative z-10 font-mono text-[10px] ${
+                      isSelected ? 'text-[#110D1D]/75' : 'text-[#7C7096]'
+                    }`}
                   >
                     {String(count).padStart(2, '0')}
                   </span>
@@ -138,36 +143,29 @@ export function SelectedWorkSection({
           </div>
         </motion.div>
 
-        {/* Editorial Index Rows */}
-        <motion.div
-          layout
+        {/* Project Rows (Desktop) / Stacked Matte Cards (Mobile) */}
+        <div
           onMouseMove={handleListMouseMove}
           onMouseLeave={() => setHoveredProject(null)}
-          className="space-y-4 md:space-y-0"
+          className="space-y-4 md:space-y-0 md:divide-y md:divide-[#e0b1cb]/16 md:border-b md:border-[#e0b1cb]/16"
         >
-          <AnimatePresence mode="popLayout">
+          <AnimatePresence initial={false}>
             {filteredProjects.map((project) => {
               const isOpen = expandedId === project.id
-              const [shortName, subtitle] = project.title.split(' — ')
-              const accentColor = trackCssColor(project.category)
 
               return (
                 <motion.article
-                  layout
                   key={project.id}
                   id={`project-card-${project.id}`}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.4, ease: EDITORIAL_EASE }}
-                  onMouseEnter={() => setHoveredProject(project)}
-                  className="rounded-2xl hairline-border p-5 transition-colors duration-300 md:rounded-none md:border-x-0 md:border-t-0 md:bg-transparent md:p-0"
-                  style={{
-                    backgroundColor: 'transparent',
-                    borderBottomColor: 'var(--border-hairline)',
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.32, ease: EDITORIAL_EASE }}
+                  onMouseEnter={() => {
+                    if (isFinePointer) setHoveredProject(project)
                   }}
+                  className="rounded-2xl border border-[#e0b1cb]/16 bg-[#231942]/70 p-5 md:rounded-none md:border-0 md:bg-transparent md:p-0"
                 >
-                  {/* Row Trigger */}
                   <button
                     id={`project-row-${project.id}`}
                     type="button"
@@ -178,82 +176,60 @@ export function SelectedWorkSection({
                     className="group flex w-full cursor-pointer flex-col justify-between gap-4 text-left md:flex-row md:items-center md:py-7"
                   >
                     <div className="flex items-baseline gap-4 sm:gap-6">
-                      <span
-                        className="font-mono text-xs font-medium tracking-[0.14em] tabular-nums"
-                        style={{ color: accentColor }}
-                      >
+                      <span className="font-mono text-xs font-medium tracking-[0.14em] text-[#e0b1cb] tabular-nums">
                         /{project.index}
                       </span>
 
                       <div>
                         <h3
-                          className="font-syne text-xl leading-[1.1] font-bold tracking-[-0.03em] transition-transform duration-300 sm:text-3xl lg:text-[2.15rem] md:group-hover:translate-x-2.5"
-                          style={{
-                            color: isOpen ? accentColor : 'var(--text-primary)',
-                          }}
+                          className={`font-syne text-xl leading-[1.1] font-bold tracking-[-0.03em] transition-all duration-300 sm:text-3xl lg:text-[2.15rem] ${
+                            isOpen
+                              ? 'text-[#e0b1cb]'
+                              : 'text-[#F7F4FA] md:group-hover:translate-x-2.5 md:group-hover:text-[#e0b1cb]'
+                          }`}
                         >
-                          {shortName}
+                          {project.title}
                         </h3>
-                        {subtitle && (
-                          <p
-                            className="mt-1 text-xs font-medium transition-transform duration-300 sm:text-sm md:group-hover:translate-x-2.5"
-                            style={{ color: 'var(--text-muted)' }}
-                          >
-                            {subtitle}
-                          </p>
-                        )}
+                        <p className="mt-1 text-xs font-medium text-[#A99FBE] transition-transform duration-300 sm:text-sm md:group-hover:translate-x-2.5">
+                          {project.subtitle}
+                        </p>
                       </div>
                     </div>
 
                     <div className="flex flex-wrap items-center justify-between gap-3 pl-9 md:justify-end md:pl-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span
-                          className="rounded-md hairline-border px-2 py-0.5 font-mono text-[10px]"
-                          style={{
-                            backgroundColor: 'var(--bg-surface)',
-                            color: accentColor,
-                          }}
-                        >
+                        <span className="rounded-md border border-[#e0b1cb]/16 bg-[#231942] px-2 py-0.5 font-mono text-[10px] text-[#e0b1cb]">
                           {project.clipCode} · {project.duration}
                         </span>
                         {project.uiDesignedByMe && (
-                          <span
-                            className="inline-flex items-center rounded-full hairline-border px-2.5 py-0.5 font-mono text-[10px] tracking-[0.1em] uppercase"
-                            style={{ color: accentColor }}
-                          >
-                            Crafted by Me
+                          <span className="inline-flex items-center rounded-full border border-[#e0b1cb]/28 bg-[#e0b1cb]/10 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.1em] text-[#e0b1cb] uppercase">
+                            UI &amp; Direction by Me
                           </span>
                         )}
-                        <span className="meta-mono" style={{ color: 'var(--text-muted)' }}>
-                          {project.categoryLabel}
-                        </span>
+                        <span className="meta-mono text-[#A99FBE]">{project.categoryLabel}</span>
                       </div>
 
                       <span
                         aria-hidden="true"
-                        className={`inline-flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-full hairline-border transition-all duration-300 ${
-                          isOpen ? 'rotate-45' : ''
+                        className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+                          isOpen
+                            ? 'rotate-45 border-[#e0b1cb] bg-[#e0b1cb] text-[#110D1D]'
+                            : 'border-[#e0b1cb]/22 bg-[#231942] text-[#F7F4FA] group-hover:border-[#e0b1cb]/60'
                         }`}
-                        style={{
-                          backgroundColor: isOpen ? accentColor : 'var(--bg-surface)',
-                          color: isOpen ? '#110D1D' : 'var(--text-primary)',
-                        }}
                       >
                         <Plus className="h-4 w-4" />
                       </span>
                     </div>
                   </button>
 
+                  {/* Mobile Compact Summary Fallback when collapsed */}
                   {!isOpen && (
-                    <p
-                      className="mt-2.5 line-clamp-2 pl-9 text-xs leading-relaxed md:hidden"
-                      style={{ color: 'var(--text-muted)' }}
-                    >
+                    <p className="mt-2.5 line-clamp-2 pl-9 text-xs leading-relaxed text-[#A99FBE] md:hidden">
                       {project.problemSolution}
                     </p>
                   )}
 
-                  {/* Inline Case Study & System Blueprint Drawer */}
+                  {/* Inline Case Study & System Schematic Drawer */}
                   <AnimatePresence initial={false}>
                     {isOpen && (
                       <motion.div
@@ -263,64 +239,50 @@ export function SelectedWorkSection({
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.42, ease: EDITORIAL_EASE }}
+                        transition={{ duration: 0.38, ease: EDITORIAL_EASE }}
                         className="overflow-hidden"
                       >
-                        <div
-                          className="mt-4 grid grid-cols-1 gap-6 rounded-2xl hairline-border p-5 sm:p-7 md:mt-0 md:mb-7 lg:grid-cols-12 lg:gap-8"
-                          style={{ backgroundColor: 'var(--bg-surface)' }}
-                        >
-                          {/* Left: Architecture Schematic + Metrics */}
+                        <div className="mt-4 grid grid-cols-1 gap-6 rounded-2xl border border-[#e0b1cb]/16 bg-[#231942] p-5 sm:p-7 md:mt-0 md:mb-7 lg:grid-cols-12 lg:gap-8">
+                          {/* Left: Architecture Blueprint + 3 Metrics */}
                           <div className="space-y-3 lg:col-span-5">
-                            <div
-                              className="overflow-hidden rounded-xl hairline-border p-4"
-                              style={{ backgroundColor: '#110D1D' }}
-                            >
+                            <div className="overflow-hidden rounded-xl border border-[#e0b1cb]/16 bg-[#110D1D] p-4">
                               <div className="mb-3 flex items-center justify-between">
                                 <span className="meta-mono text-[#e0b1cb]">
-                                  {project.clipCode} // BLUEPRINT
+                                  {project.clipCode} // ARCHITECTURE
                                 </span>
                                 <span className="h-1.5 w-1.5 rounded-full bg-[#e0b1cb]" />
                               </div>
                               <ProjectBlueprintSchematic projectId={project.id} />
-                              <div className="mt-3 border-t border-[#e0b1cb]/15 pt-2.5 font-mono text-[10.5px] tracking-[0.05em] text-[#A99FBE]">
+                              <div className="mt-3 border-t border-[#e0b1cb]/14 pt-2.5 font-mono text-[10.5px] tracking-[0.04em] text-[#A99FBE]">
                                 {project.architectureNote}
                               </div>
                             </div>
 
-                            {/* 3 Key Metrics */}
                             <div className="grid grid-cols-3 gap-2">
                               {project.metrics.map((m) => (
                                 <div
                                   key={m.label}
-                                  className="rounded-xl hairline-border p-2.5"
-                                  style={{ backgroundColor: 'var(--bg-canvas)' }}
+                                  className="rounded-xl border border-[#e0b1cb]/16 bg-[#110D1D] p-2.5"
                                 >
-                                  <div
-                                    className="font-mono text-[9.5px] tracking-wider uppercase"
-                                    style={{ color: 'var(--text-faint)' }}
-                                  >
+                                  <div className="font-mono text-[9.5px] tracking-wider text-[#7C7096] uppercase">
                                     {m.label}
                                   </div>
-                                  <div className="mt-0.5 text-xs font-semibold">{m.value}</div>
+                                  <div className="mt-0.5 text-xs font-semibold text-[#F7F4FA]">
+                                    {m.value}
+                                  </div>
                                 </div>
                               ))}
                             </div>
                           </div>
 
-                          {/* Right: Problem -> Solution, Stack & Links */}
+                          {/* Right: Problem -> What I Built, Stack & Links */}
                           <div className="flex flex-col justify-between lg:col-span-7">
                             <div>
-                              <div className="flex flex-wrap items-center gap-2.5">
-                                <span className="meta-mono" style={{ color: accentColor }}>
-                                  Context → Execution
-                                </span>
-                              </div>
+                              <span className="meta-mono text-[#e0b1cb]">
+                                Problem → What I Built
+                              </span>
 
-                              <p
-                                className="mt-3 text-sm leading-[1.78] sm:text-[15px]"
-                                style={{ color: 'var(--text-primary)' }}
-                              >
+                              <p className="mt-3 text-sm leading-[1.78] text-[#F7F4FA]/92 sm:text-[15px]">
                                 {project.problemSolution}
                               </p>
 
@@ -331,11 +293,7 @@ export function SelectedWorkSection({
                                 {project.techStack.map((tech) => (
                                   <li
                                     key={tech}
-                                    className="rounded-md hairline-border px-2.5 py-1 font-mono text-[11px]"
-                                    style={{
-                                      backgroundColor: 'var(--bg-canvas)',
-                                      color: 'var(--text-primary)',
-                                    }}
+                                    className="rounded-md border border-[#e0b1cb]/16 bg-[#110D1D] px-2.5 py-1 font-mono text-[11px] text-[#F7F4FA]/90"
                                   >
                                     {tech}
                                   </li>
@@ -343,7 +301,7 @@ export function SelectedWorkSection({
                               </ul>
                             </div>
 
-                            <div className="mt-6 flex flex-wrap items-center gap-3 hairline-t pt-5">
+                            <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#e0b1cb]/14 pt-5">
                               {project.liveUrl && (
                                 <Magnetic strength={0.16}>
                                   <a
@@ -352,10 +310,9 @@ export function SelectedWorkSection({
                                     href={project.liveUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="group/btn inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-opacity hover:opacity-90"
-                                    style={{ backgroundColor: accentColor, color: '#110D1D' }}
+                                    className="group/btn inline-flex min-h-10 items-center gap-2 rounded-full bg-[#e0b1cb] px-4 py-2 text-xs font-semibold text-[#110D1D] transition-colors hover:bg-[#edd2e2]"
                                   >
-                                    <span>{project.externalLabel ?? 'Live Showcase'}</span>
+                                    <span>{project.externalLabel ?? 'View Live'}</span>
                                     <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                                   </a>
                                 </Magnetic>
@@ -369,18 +326,11 @@ export function SelectedWorkSection({
                                     href={project.githubUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="group/btn inline-flex items-center gap-2 rounded-full hairline-border px-4 py-2 text-xs font-medium transition-colors"
-                                    style={{
-                                      backgroundColor: 'var(--bg-canvas)',
-                                      color: 'var(--text-primary)',
-                                    }}
+                                    className="group/btn inline-flex min-h-10 items-center gap-2 rounded-full border border-[#e0b1cb]/24 bg-[#110D1D] px-4 py-2 text-xs font-medium text-[#F7F4FA] transition-colors hover:border-[#e0b1cb]/60"
                                   >
-                                    <GitBranch className="h-3.5 w-3.5" style={{ color: accentColor }} />
-                                    <span>Source on GitHub</span>
-                                    <ArrowUpRight
-                                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
-                                      style={{ color: accentColor }}
-                                    />
+                                    <GitBranch className="h-3.5 w-3.5 text-[#e0b1cb]" />
+                                    <span>View Code</span>
+                                    <ArrowUpRight className="h-3.5 w-3.5 text-[#e0b1cb] transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                                   </a>
                                 </Magnetic>
                               )}
@@ -394,11 +344,11 @@ export function SelectedWorkSection({
               )
             })}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
 
-      {/* Desktop Floating Cursor-Following Blueprint Preview Card */}
-      {!prefersReducedMotion && (
+      {/* Desktop Fine-Pointer Floating Blueprint Preview Card */}
+      {!prefersReducedMotion && isFinePointer && (
         <motion.div
           aria-hidden="true"
           style={{ x: smoothPreviewX, y: smoothPreviewY }}
@@ -408,11 +358,11 @@ export function SelectedWorkSection({
             {hoveredProject && expandedId !== hoveredProject.id && (
               <motion.div
                 key={hoveredProject.id}
-                initial={{ opacity: 0, scale: 0.92, y: 10 }}
+                initial={{ opacity: 0, scale: 0.94, y: 8 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.92, y: 8 }}
-                transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
-                className="w-[305px] overflow-hidden rounded-2xl border border-[#e0b1cb]/35 bg-[#231942]/96 p-4 text-[#F7F4FA] shadow-[0_26px_65px_rgba(5,3,12,0.85)] backdrop-blur-md"
+                exit={{ opacity: 0, scale: 0.94, y: 6 }}
+                transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
+                className="w-[305px] overflow-hidden rounded-2xl border border-[#e0b1cb]/32 bg-[#231942]/96 p-4 text-[#F7F4FA] shadow-[0_24px_60px_rgba(5,3,12,0.85)] backdrop-blur-md"
               >
                 <div className="mb-2.5 flex items-center justify-between">
                   <span className="meta-mono text-[#e0b1cb]">
@@ -423,7 +373,7 @@ export function SelectedWorkSection({
                   </span>
                 </div>
 
-                <div className="rounded-xl border border-[#e0b1cb]/18 bg-[#110D1D] p-3">
+                <div className="rounded-xl border border-[#e0b1cb]/16 bg-[#110D1D] p-3">
                   <ProjectBlueprintSchematic projectId={hoveredProject.id} />
                 </div>
 
@@ -461,16 +411,16 @@ function ProjectBlueprintSchematic({ projectId }: { projectId: string }) {
     case 'eventify-microservices':
       return (
         <svg viewBox="0 0 260 105" className="h-24 w-full" fill="none">
-          <rect x="10" y="36" width="58" height="32" rx="6" stroke="#c5b8f8" fill="#231942" />
-          <text x="17" y="55" fill="#c5b8f8" fontSize="8" fontWeight="600" fontFamily="JetBrains Mono, monospace">GATEWAY</text>
-          <path d="M68 52 H96 M96 24 V80 M96 24 H116 M96 52 H116 M96 80 H116" stroke="#c5b8f8" strokeOpacity="0.55" strokeWidth="1.2" />
-          <rect x="116" y="13" width="68" height="22" rx="4" stroke="#c5b8f8" strokeOpacity="0.35" fill="#171128" />
+          <rect x="10" y="36" width="58" height="32" rx="6" stroke="#e0b1cb" fill="#231942" />
+          <text x="17" y="55" fill="#e0b1cb" fontSize="8" fontWeight="600" fontFamily="JetBrains Mono, monospace">GATEWAY</text>
+          <path d="M68 52 H96 M96 24 V80 M96 24 H116 M96 52 H116 M96 80 H116" stroke="#e0b1cb" strokeOpacity="0.55" strokeWidth="1.2" />
+          <rect x="116" y="13" width="68" height="22" rx="4" stroke="#e0b1cb" strokeOpacity="0.35" fill="#171128" />
           <text x="125" y="27" fill="#F7F4FA" fontSize="7.8" fontFamily="JetBrains Mono, monospace">AUTH · JWT</text>
-          <rect x="116" y="41" width="68" height="22" rx="4" stroke="#c5b8f8" strokeOpacity="0.35" fill="#171128" />
+          <rect x="116" y="41" width="68" height="22" rx="4" stroke="#e0b1cb" strokeOpacity="0.35" fill="#171128" />
           <text x="125" y="55" fill="#F7F4FA" fontSize="7.8" fontFamily="JetBrains Mono, monospace">BOOKINGS</text>
-          <rect x="116" y="69" width="68" height="22" rx="4" stroke="#c5b8f8" strokeOpacity="0.35" fill="#171128" />
+          <rect x="116" y="69" width="68" height="22" rx="4" stroke="#e0b1cb" strokeOpacity="0.35" fill="#171128" />
           <text x="125" y="83" fill="#F7F4FA" fontSize="7.8" fontFamily="JetBrains Mono, monospace">EVENTS</text>
-          <rect x="200" y="30" width="50" height="44" rx="6" stroke="#c5b8f8" strokeOpacity="0.5" strokeDasharray="3 3" fill="#231942" />
+          <rect x="200" y="30" width="50" height="44" rx="6" stroke="#e0b1cb" strokeOpacity="0.5" strokeDasharray="3 3" fill="#231942" />
           <text x="208" y="55" fill="#A99FBE" fontSize="7.8" fontFamily="JetBrains Mono, monospace">EUREKA</text>
         </svg>
       )
@@ -511,31 +461,30 @@ function ProjectBlueprintSchematic({ projectId }: { projectId: string }) {
     case 'boolean-rule-compiler':
       return (
         <svg viewBox="0 0 260 105" className="h-24 w-full" fill="none">
-          <rect x="10" y="36" width="56" height="32" rx="6" stroke="#c5b8f8" strokeOpacity="0.45" fill="#171128" />
+          <rect x="10" y="36" width="56" height="32" rx="6" stroke="#e0b1cb" strokeOpacity="0.45" fill="#171128" />
           <text x="19" y="55" fill="#F7F4FA" fontSize="8" fontFamily="JetBrains Mono, monospace">LEXER</text>
-          <path d="M66 52 H92" stroke="#c5b8f8" strokeWidth="1.2" />
-          <rect x="92" y="36" width="64" height="32" rx="6" stroke="#c5b8f8" fill="#231942" />
-          <text x="103" y="55" fill="#c5b8f8" fontSize="8" fontWeight="600" fontFamily="JetBrains Mono, monospace">PARSER</text>
-          <path d="M156 52 H182 M214 34 L196 66 M214 34 L232 66" stroke="#c5b8f8" strokeOpacity="0.7" strokeWidth="1.2" />
-          <circle cx="214" cy="28" r="10" fill="#231942" stroke="#c5b8f8" />
+          <path d="M66 52 H92" stroke="#e0b1cb" strokeWidth="1.2" />
+          <rect x="92" y="36" width="64" height="32" rx="6" stroke="#e0b1cb" fill="#231942" />
+          <text x="103" y="55" fill="#e0b1cb" fontSize="8" fontWeight="600" fontFamily="JetBrains Mono, monospace">PARSER</text>
+          <path d="M156 52 H182 M214 34 L196 66 M214 34 L232 66" stroke="#e0b1cb" strokeOpacity="0.7" strokeWidth="1.2" />
+          <circle cx="214" cy="28" r="10" fill="#231942" stroke="#e0b1cb" />
           <text x="207" y="31" fill="#F7F4FA" fontSize="7" fontFamily="JetBrains Mono, monospace">AND</text>
-          <circle cx="196" cy="72" r="9" fill="#171128" stroke="#c5b8f8" strokeOpacity="0.5" />
-          <circle cx="232" cy="72" r="9" fill="#171128" stroke="#c5b8f8" strokeOpacity="0.5" />
+          <circle cx="196" cy="72" r="9" fill="#171128" stroke="#e0b1cb" strokeOpacity="0.5" />
+          <circle cx="232" cy="72" r="9" fill="#171128" stroke="#e0b1cb" strokeOpacity="0.5" />
         </svg>
       )
     default:
-      // Motion & Film NLE Multi-Track Waveform Blueprint
       return (
         <svg viewBox="0 0 260 105" className="h-24 w-full" fill="none">
-          <rect x="10" y="16" width="240" height="22" rx="4" stroke="#f2c6b8" strokeOpacity="0.45" fill="#231942" />
-          <text x="18" y="30" fill="#f2c6b8" fontSize="7.8" fontWeight="600" fontFamily="JetBrains Mono, monospace">V1 · 3D AI SCENE CUTS // 24 FPS</text>
-          <rect x="10" y="44" width="145" height="18" rx="4" stroke="#e0b1cb" strokeOpacity="0.35" fill="#171128" />
+          <rect x="10" y="16" width="240" height="22" rx="4" stroke="#e0b1cb" strokeOpacity="0.5" fill="#231942" />
+          <text x="18" y="30" fill="#e0b1cb" fontSize="7.8" fontWeight="600" fontFamily="JetBrains Mono, monospace">V1 · 3D AI SCENE CUTS // 24 FPS</text>
+          <rect x="10" y="44" width="145" height="18" rx="4" stroke="#e0b1cb" strokeOpacity="0.32" fill="#171128" />
           <text x="18" y="56" fill="#F7F4FA" fontSize="7.4" fontFamily="JetBrains Mono, monospace">V2 · KINETIC TYPE &amp; GRADE</text>
-          <rect x="162" y="44" width="88" height="18" rx="4" stroke="#e0b1cb" strokeOpacity="0.35" fill="#171128" />
+          <rect x="162" y="44" width="88" height="18" rx="4" stroke="#e0b1cb" strokeOpacity="0.32" fill="#171128" />
           <text x="170" y="56" fill="#A99FBE" fontSize="7.4" fontFamily="JetBrains Mono, monospace">VFX COMP</text>
-          <rect x="10" y="68" width="240" height="22" rx="4" stroke="#f2c6b8" strokeOpacity="0.3" fill="#171128" />
-          <path d="M20 79 Q 35 69, 50 79 T 80 79 T 110 79 T 140 79 T 170 79 T 200 79 T 238 79" stroke="#f2c6b8" strokeWidth="1.4" />
-          <line x1="128" y1="10" x2="128" y2="95" stroke="#f2c6b8" strokeWidth="1.3" />
+          <rect x="10" y="68" width="240" height="22" rx="4" stroke="#e0b1cb" strokeOpacity="0.28" fill="#171128" />
+          <path d="M20 79 Q 35 69, 50 79 T 80 79 T 110 79 T 140 79 T 170 79 T 200 79 T 238 79" stroke="#e0b1cb" strokeWidth="1.3" />
+          <line x1="128" y1="10" x2="128" y2="95" stroke="#e0b1cb" strokeWidth="1.2" />
         </svg>
       )
   }
