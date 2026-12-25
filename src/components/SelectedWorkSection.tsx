@@ -7,19 +7,39 @@ import {
 } from 'framer-motion'
 import { ArrowUpRight, GitBranch, Plus } from 'lucide-react'
 import { useState, type MouseEvent } from 'react'
-import { PROJECTS, type EngineeringProject, type ProjectCategory } from '../data/projects'
+import {
+  PROJECTS,
+  TRACK_LENSES,
+  TRACK_ORDER,
+  type EngineeringProject,
+  type ProjectCategory,
+  type TrackLensId,
+} from '../data/projects'
 import { EDITORIAL_EASE, SCROLL_VIEWPORT } from '../lib/motion'
 import { Magnetic } from './Magnetic'
 
-type FilterOption = 'All' | ProjectCategory
+interface SelectedWorkSectionProps {
+  activeTrack: TrackLensId
+  expandedId: string | null
+  onSelectTrack: (track: TrackLensId) => void
+  onToggleProject: (id: string) => void
+}
 
-const FILTERS: FilterOption[] = ['All', 'AI', 'Software']
+function trackCssColor(category: ProjectCategory): string {
+  if (category === 'AI') return 'var(--track-ai)'
+  if (category === 'Software') return 'var(--track-swe)'
+  return 'var(--track-motion)'
+}
 
-export function SelectedWorkSection() {
-  const [activeFilter, setActiveFilter] = useState<FilterOption>('All')
-  const [expandedId, setExpandedId] = useState<string | null>(PROJECTS[0]?.id ?? null)
+export function SelectedWorkSection({
+  activeTrack,
+  expandedId,
+  onSelectTrack,
+  onToggleProject,
+}: SelectedWorkSectionProps) {
   const [hoveredProject, setHoveredProject] = useState<EngineeringProject | null>(null)
   const prefersReducedMotion = useReducedMotion()
+  const lens = TRACK_LENSES[activeTrack]
 
   const previewX = useMotionValue(0)
   const previewY = useMotionValue(0)
@@ -27,305 +47,362 @@ export function SelectedWorkSection() {
   const smoothPreviewY = useSpring(previewY, { stiffness: 300, damping: 28, mass: 0.45 })
 
   const filteredProjects =
-    activeFilter === 'All'
+    activeTrack === 'all'
       ? PROJECTS
-      : PROJECTS.filter((project) => project.category === activeFilter)
+      : PROJECTS.filter((project) => project.tracks.includes(activeTrack))
 
   const handleListMouseMove = (event: MouseEvent<HTMLDivElement>) => {
     if (prefersReducedMotion) return
-    // Offset floating card neatly to the upper-right of the cursor so it never blocks clicks
     const clampedX = Math.min(event.clientX + 28, window.innerWidth - 340)
     const clampedY = Math.max(24, event.clientY - 120)
     previewX.set(clampedX)
     previewY.set(clampedY)
   }
 
-  const handleFilterChange = (filter: FilterOption) => {
-    setActiveFilter(filter)
-    setHoveredProject(null)
-    const nextList =
-      filter === 'All' ? PROJECTS : PROJECTS.filter((project) => project.category === filter)
-    if (!nextList.some((p) => p.id === expandedId)) {
-      setExpandedId(nextList[0]?.id ?? null)
-    }
-  }
-
-  const toggleProject = (id: string) => {
-    setExpandedId((current) => (current === id ? null : id))
-  }
-
   return (
     <section
       id="work"
       aria-labelledby="selected-work-heading"
-      className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28"
+      className="relative hairline-b px-4 py-16 sm:px-8 lg:px-12 lg:py-24"
     >
-      {/* Section Header + Animated Filter Tabs (layoutId) */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={SCROLL_VIEWPORT}
-        transition={{ duration: 0.7, ease: EDITORIAL_EASE }}
-        className="mb-12 flex flex-col justify-between gap-6 border-b border-[#e0b1cb]/[0.16] pb-8 sm:mb-14 md:flex-row md:items-end"
-      >
-        <div>
-          <span className="meta-mono text-[#e0b1cb]">01 / Selected Work</span>
-          <h2
-            id="selected-work-heading"
-            className="font-syne mt-3 text-3xl font-extrabold tracking-[-0.035em] text-[#F7F4FA] sm:text-5xl"
-          >
-            Index of shipped systems.
-          </h2>
-        </div>
-
-        {/* Interactive Filter Tabs with Framer Motion layoutId */}
-        <div
-          role="tablist"
-          aria-label="Filter projects by discipline"
-          className="inline-flex self-start rounded-full border border-[#e0b1cb]/[0.18] bg-[#231942] p-1 md:self-auto"
+      <div className="mx-auto max-w-5xl">
+        {/* Section Header + Synced Multi-Track Filter Pills */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={SCROLL_VIEWPORT}
+          transition={{ duration: 0.7, ease: EDITORIAL_EASE }}
+          className="mb-10 flex flex-col justify-between gap-6 hairline-b pb-7 sm:mb-12 xl:flex-row xl:items-end"
         >
-          {FILTERS.map((filter) => {
-            const isSelected = activeFilter === filter
-            const count =
-              filter === 'All'
-                ? PROJECTS.length
-                : PROJECTS.filter((p) => p.category === filter).length
+          <div>
+            <span className="meta-mono" style={{ color: 'var(--accent-active)' }}>
+              01 / Selected Work
+            </span>
+            <h2
+              id="selected-work-heading"
+              className="font-syne mt-2.5 text-3xl font-extrabold tracking-[-0.035em] sm:text-4xl"
+            >
+              {lens.worksHeading}
+            </h2>
+          </div>
 
-            return (
-              <button
-                key={filter}
-                id={`work-filter-${filter.toLowerCase()}`}
-                role="tab"
-                type="button"
-                aria-selected={isSelected}
-                onClick={() => handleFilterChange(filter)}
-                className={`relative inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-colors duration-200 sm:px-5 ${
-                  isSelected ? 'text-[#110D1D]' : 'text-[#A99FBE] hover:text-[#F7F4FA]'
-                }`}
-              >
-                {isSelected && (
-                  <motion.span
-                    layoutId="selectedWorkActiveTab"
-                    transition={{ duration: 0.42, ease: EDITORIAL_EASE }}
-                    className="absolute inset-0 rounded-full bg-[#e0b1cb]"
-                  />
-                )}
-                <span className="relative z-10">{filter}</span>
-                <span
-                  className={`relative z-10 font-mono text-[10px] ${
-                    isSelected ? 'text-[#110D1D]/75' : 'text-[#A99FBE]/70'
-                  }`}
-                >
-                  {String(count).padStart(2, '0')}
-                </span>
-              </button>
-            )
-          })}
-        </div>
-      </motion.div>
+          {/* Interactive Filter Tabs synced with Multi-Track Timeline */}
+          <div
+            role="tablist"
+            aria-label="Filter projects by track"
+            className="inline-flex max-w-full self-start overflow-x-auto rounded-full hairline-border p-1 whitespace-nowrap xl:self-auto"
+            style={{ backgroundColor: 'var(--bg-surface)' }}
+          >
+            {TRACK_ORDER.map((trackId) => {
+              const isSelected = activeTrack === trackId
+              const count =
+                trackId === 'all'
+                  ? PROJECTS.length
+                  : PROJECTS.filter((p) => p.tracks.includes(trackId)).length
+              const label = trackId === 'all' ? 'All' : TRACK_LENSES[trackId].shortLabel
 
-      {/* Oversized Editorial Index List (Desktop) / Stacked Editorial Cards (Mobile) */}
-      <motion.div
-        layout
-        onMouseMove={handleListMouseMove}
-        onMouseLeave={() => setHoveredProject(null)}
-        className="space-y-4 md:space-y-0 md:divide-y md:divide-[#e0b1cb]/[0.16] md:border-b md:border-[#e0b1cb]/[0.16]"
-      >
-        <AnimatePresence mode="popLayout">
-          {filteredProjects.map((project) => {
-            const isOpen = expandedId === project.id
-            const [shortName, subtitle] = project.title.split(' — ')
-
-            return (
-              <motion.article
-                layout
-                key={project.id}
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
-                onMouseEnter={() => setHoveredProject(project)}
-                className="rounded-2xl border border-[#e0b1cb]/[0.16] bg-[#231942]/75 p-5 transition-colors duration-300 md:rounded-none md:border-0 md:bg-transparent md:p-0"
-              >
-                {/* Interactive Index Row Trigger */}
+              return (
                 <button
-                  id={`project-row-${project.id}`}
+                  key={trackId}
+                  id={`work-filter-${trackId.toLowerCase()}`}
+                  role="tab"
                   type="button"
-                  data-cursor="VIEW"
-                  aria-expanded={isOpen}
-                  aria-controls={`project-panel-${project.id}`}
-                  onClick={() => toggleProject(project.id)}
-                  className="group flex w-full cursor-pointer flex-col justify-between gap-4 text-left md:flex-row md:items-center md:py-8"
+                  aria-selected={isSelected}
+                  onClick={() => {
+                    setHoveredProject(null)
+                    onSelectTrack(trackId)
+                  }}
+                  className="relative inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide transition-colors duration-200 sm:px-4"
+                  style={{ color: isSelected ? '#110D1D' : 'var(--text-muted)' }}
                 >
-                  {/* Left: Index Number + Oversized Shifting Editorial Title */}
-                  <div className="flex items-baseline gap-4 sm:gap-7">
-                    <span className="font-mono text-xs font-medium tracking-[0.16em] text-[#e0b1cb] tabular-nums">
-                      /{project.index}
-                    </span>
-
-                    <div>
-                      <h3
-                        className={`font-syne text-2xl leading-[1.08] font-bold tracking-[-0.03em] transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] sm:text-4xl lg:text-[2.6rem] ${
-                          isOpen
-                            ? 'text-[#e0b1cb]'
-                            : 'text-[#F7F4FA] md:group-hover:translate-x-3.5 md:group-hover:text-[#e0b1cb]'
-                        }`}
-                      >
-                        {shortName}
-                      </h3>
-                      {subtitle && (
-                        <p className="mt-1 text-sm font-medium text-[#A99FBE] transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] md:group-hover:translate-x-3.5">
-                          {subtitle}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Right: Category Metadata + UI Badge + Expand Icon */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 pl-9 md:justify-end md:pl-0">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      {project.uiDesignedByMe && (
-                        <span className="inline-flex items-center rounded-full border border-[#e0b1cb]/28 bg-[#e0b1cb]/[0.09] px-2.5 py-0.5 font-mono text-[10px] tracking-[0.12em] text-[#e0b1cb] uppercase">
-                          UI Designed by Me
-                        </span>
-                      )}
-                      <span className="meta-mono text-[#A99FBE]">{project.categoryLabel}</span>
-                    </div>
-
-                    <span
-                      aria-hidden="true"
-                      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
-                        isOpen
-                          ? 'rotate-45 border-[#e0b1cb] bg-[#e0b1cb] text-[#110D1D]'
-                          : 'border-[#e0b1cb]/24 bg-[#231942] text-[#F7F4FA] group-hover:border-[#e0b1cb]/60'
-                      }`}
-                    >
-                      <Plus className="h-4 w-4" />
-                    </span>
-                  </div>
+                  {isSelected && (
+                    <motion.span
+                      layoutId="selectedWorkActiveTab"
+                      transition={{ duration: 0.4, ease: EDITORIAL_EASE }}
+                      className="absolute inset-0 rounded-full"
+                      style={{ backgroundColor: 'var(--accent-active)' }}
+                    />
+                  )}
+                  <span className="relative z-10">{label}</span>
+                  <span
+                    className="relative z-10 font-mono text-[10px]"
+                    style={{
+                      color: isSelected ? 'rgba(17,13,29,0.72)' : 'var(--text-faint)',
+                    }}
+                  >
+                    {String(count).padStart(2, '0')}
+                  </span>
                 </button>
+              )
+            })}
+          </div>
+        </motion.div>
 
-                {/* Mobile Compact Preview Summary when collapsed */}
-                {!isOpen && (
-                  <p className="mt-3 line-clamp-2 pl-9 text-xs leading-relaxed text-[#A99FBE] md:hidden">
-                    {project.problemSolution}
-                  </p>
-                )}
+        {/* Editorial Index Rows */}
+        <motion.div
+          layout
+          onMouseMove={handleListMouseMove}
+          onMouseLeave={() => setHoveredProject(null)}
+          className="space-y-4 md:space-y-0"
+        >
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project) => {
+              const isOpen = expandedId === project.id
+              const [shortName, subtitle] = project.title.split(' — ')
+              const accentColor = trackCssColor(project.category)
 
-                {/* Sleek Inline Accordion Drawer */}
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={`project-panel-${project.id}`}
-                      role="region"
-                      aria-labelledby={`project-row-${project.id}`}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.46, ease: EDITORIAL_EASE }}
-                      className="overflow-hidden"
+              return (
+                <motion.article
+                  layout
+                  key={project.id}
+                  id={`project-card-${project.id}`}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.4, ease: EDITORIAL_EASE }}
+                  onMouseEnter={() => setHoveredProject(project)}
+                  className="rounded-2xl hairline-border p-5 transition-colors duration-300 md:rounded-none md:border-x-0 md:border-t-0 md:bg-transparent md:p-0"
+                  style={{
+                    backgroundColor: 'transparent',
+                    borderBottomColor: 'var(--border-hairline)',
+                  }}
+                >
+                  {/* Row Trigger */}
+                  <button
+                    id={`project-row-${project.id}`}
+                    type="button"
+                    data-cursor="VIEW"
+                    aria-expanded={isOpen}
+                    aria-controls={`project-panel-${project.id}`}
+                    onClick={() => onToggleProject(project.id)}
+                    className="group flex w-full cursor-pointer flex-col justify-between gap-4 text-left md:flex-row md:items-center md:py-7"
+                  >
+                    <div className="flex items-baseline gap-4 sm:gap-6">
+                      <span
+                        className="font-mono text-xs font-medium tracking-[0.14em] tabular-nums"
+                        style={{ color: accentColor }}
+                      >
+                        /{project.index}
+                      </span>
+
+                      <div>
+                        <h3
+                          className="font-syne text-xl leading-[1.1] font-bold tracking-[-0.03em] transition-transform duration-300 sm:text-3xl lg:text-[2.15rem] md:group-hover:translate-x-2.5"
+                          style={{
+                            color: isOpen ? accentColor : 'var(--text-primary)',
+                          }}
+                        >
+                          {shortName}
+                        </h3>
+                        {subtitle && (
+                          <p
+                            className="mt-1 text-xs font-medium transition-transform duration-300 sm:text-sm md:group-hover:translate-x-2.5"
+                            style={{ color: 'var(--text-muted)' }}
+                          >
+                            {subtitle}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-3 pl-9 md:justify-end md:pl-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className="rounded-md hairline-border px-2 py-0.5 font-mono text-[10px]"
+                          style={{
+                            backgroundColor: 'var(--bg-surface)',
+                            color: accentColor,
+                          }}
+                        >
+                          {project.clipCode} · {project.duration}
+                        </span>
+                        {project.uiDesignedByMe && (
+                          <span
+                            className="inline-flex items-center rounded-full hairline-border px-2.5 py-0.5 font-mono text-[10px] tracking-[0.1em] uppercase"
+                            style={{ color: accentColor }}
+                          >
+                            Crafted by Me
+                          </span>
+                        )}
+                        <span className="meta-mono" style={{ color: 'var(--text-muted)' }}>
+                          {project.categoryLabel}
+                        </span>
+                      </div>
+
+                      <span
+                        aria-hidden="true"
+                        className={`inline-flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-full hairline-border transition-all duration-300 ${
+                          isOpen ? 'rotate-45' : ''
+                        }`}
+                        style={{
+                          backgroundColor: isOpen ? accentColor : 'var(--bg-surface)',
+                          color: isOpen ? '#110D1D' : 'var(--text-primary)',
+                        }}
+                      >
+                        <Plus className="h-4 w-4" />
+                      </span>
+                    </div>
+                  </button>
+
+                  {!isOpen && (
+                    <p
+                      className="mt-2.5 line-clamp-2 pl-9 text-xs leading-relaxed md:hidden"
+                      style={{ color: 'var(--text-muted)' }}
                     >
-                      <div className="mt-4 grid grid-cols-1 gap-6 rounded-2xl border border-[#e0b1cb]/[0.16] bg-[#231942] p-5 sm:p-7 md:mt-0 md:mb-8 lg:grid-cols-12 lg:gap-8">
-                        {/* System Architecture Blueprint Card */}
-                        <div className="lg:col-span-5">
-                          <div className="overflow-hidden rounded-xl border border-[#e0b1cb]/[0.18] bg-[#110D1D] p-4">
-                            <div className="mb-3 flex items-center justify-between">
-                              <span className="meta-mono text-[#e0b1cb]">
-                                SYS.{project.index} // TELEMETRY
-                              </span>
-                              <span className="h-1.5 w-1.5 rounded-full bg-[#e0b1cb]" />
+                      {project.problemSolution}
+                    </p>
+                  )}
+
+                  {/* Inline Case Study & System Blueprint Drawer */}
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        id={`project-panel-${project.id}`}
+                        role="region"
+                        aria-labelledby={`project-row-${project.id}`}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.42, ease: EDITORIAL_EASE }}
+                        className="overflow-hidden"
+                      >
+                        <div
+                          className="mt-4 grid grid-cols-1 gap-6 rounded-2xl hairline-border p-5 sm:p-7 md:mt-0 md:mb-7 lg:grid-cols-12 lg:gap-8"
+                          style={{ backgroundColor: 'var(--bg-surface)' }}
+                        >
+                          {/* Left: Architecture Schematic + Metrics */}
+                          <div className="space-y-3 lg:col-span-5">
+                            <div
+                              className="overflow-hidden rounded-xl hairline-border p-4"
+                              style={{ backgroundColor: '#110D1D' }}
+                            >
+                              <div className="mb-3 flex items-center justify-between">
+                                <span className="meta-mono text-[#e0b1cb]">
+                                  {project.clipCode} // BLUEPRINT
+                                </span>
+                                <span className="h-1.5 w-1.5 rounded-full bg-[#e0b1cb]" />
+                              </div>
+                              <ProjectBlueprintSchematic projectId={project.id} />
+                              <div className="mt-3 border-t border-[#e0b1cb]/15 pt-2.5 font-mono text-[10.5px] tracking-[0.05em] text-[#A99FBE]">
+                                {project.architectureNote}
+                              </div>
                             </div>
-                            <ProjectBlueprintSchematic projectId={project.id} />
-                            <div className="mt-3 border-t border-[#e0b1cb]/[0.14] pt-2.5 font-mono text-[11px] tracking-[0.06em] text-[#A99FBE]">
-                              {project.architectureNote}
+
+                            {/* 3 Key Metrics */}
+                            <div className="grid grid-cols-3 gap-2">
+                              {project.metrics.map((m) => (
+                                <div
+                                  key={m.label}
+                                  className="rounded-xl hairline-border p-2.5"
+                                  style={{ backgroundColor: 'var(--bg-canvas)' }}
+                                >
+                                  <div
+                                    className="font-mono text-[9.5px] tracking-wider uppercase"
+                                    style={{ color: 'var(--text-faint)' }}
+                                  >
+                                    {m.label}
+                                  </div>
+                                  <div className="mt-0.5 text-xs font-semibold">{m.value}</div>
+                                </div>
+                              ))}
                             </div>
                           </div>
-                        </div>
 
-                        {/* Problem -> Solution, Stack Pills & Action Links */}
-                        <div className="flex flex-col justify-between lg:col-span-7">
-                          <div>
-                            <div className="flex flex-wrap items-center gap-2.5">
-                              <span className="meta-mono text-[#e0b1cb]">
-                                Problem → Solution
-                              </span>
-                              {project.uiDesignedByMe && (
-                                <span className="inline-flex items-center rounded-full border border-[#e0b1cb]/25 bg-[#110D1D]/75 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.1em] text-[#e0b1cb] uppercase">
-                                  End-to-End UI &amp; Systems
+                          {/* Right: Problem -> Solution, Stack & Links */}
+                          <div className="flex flex-col justify-between lg:col-span-7">
+                            <div>
+                              <div className="flex flex-wrap items-center gap-2.5">
+                                <span className="meta-mono" style={{ color: accentColor }}>
+                                  Context → Execution
                                 </span>
+                              </div>
+
+                              <p
+                                className="mt-3 text-sm leading-[1.78] sm:text-[15px]"
+                                style={{ color: 'var(--text-primary)' }}
+                              >
+                                {project.problemSolution}
+                              </p>
+
+                              <ul
+                                aria-label="Technologies used"
+                                className="mt-5 flex flex-wrap gap-1.5"
+                              >
+                                {project.techStack.map((tech) => (
+                                  <li
+                                    key={tech}
+                                    className="rounded-md hairline-border px-2.5 py-1 font-mono text-[11px]"
+                                    style={{
+                                      backgroundColor: 'var(--bg-canvas)',
+                                      color: 'var(--text-primary)',
+                                    }}
+                                  >
+                                    {tech}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            <div className="mt-6 flex flex-wrap items-center gap-3 hairline-t pt-5">
+                              {project.liveUrl && (
+                                <Magnetic strength={0.16}>
+                                  <a
+                                    id={`project-live-${project.id}`}
+                                    data-cursor="OPEN"
+                                    href={project.liveUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="group/btn inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-opacity hover:opacity-90"
+                                    style={{ backgroundColor: accentColor, color: '#110D1D' }}
+                                  >
+                                    <span>{project.externalLabel ?? 'Live Showcase'}</span>
+                                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                                  </a>
+                                </Magnetic>
+                              )}
+
+                              {project.githubUrl && (
+                                <Magnetic strength={0.16}>
+                                  <a
+                                    id={`project-github-${project.id}`}
+                                    data-cursor="OPEN"
+                                    href={project.githubUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="group/btn inline-flex items-center gap-2 rounded-full hairline-border px-4 py-2 text-xs font-medium transition-colors"
+                                    style={{
+                                      backgroundColor: 'var(--bg-canvas)',
+                                      color: 'var(--text-primary)',
+                                    }}
+                                  >
+                                    <GitBranch className="h-3.5 w-3.5" style={{ color: accentColor }} />
+                                    <span>Source on GitHub</span>
+                                    <ArrowUpRight
+                                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                                      style={{ color: accentColor }}
+                                    />
+                                  </a>
+                                </Magnetic>
                               )}
                             </div>
-
-                            <p className="mt-3 text-sm leading-[1.78] text-[#F7F4FA]/90 sm:text-[15px]">
-                              {project.problemSolution}
-                            </p>
-
-                            <ul
-                              aria-label="Technologies used"
-                              className="mt-5 flex flex-wrap gap-1.5"
-                            >
-                              {project.techStack.map((tech) => (
-                                <li
-                                  key={tech}
-                                  className="rounded-md border border-[#e0b1cb]/[0.16] bg-[#110D1D]/85 px-2.5 py-1 font-mono text-[11px] tracking-wide text-[#F7F4FA]/90"
-                                >
-                                  {tech}
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-
-                          <div className="mt-7 flex flex-wrap items-center gap-3.5 border-t border-[#e0b1cb]/[0.14] pt-5">
-                            {project.liveUrl && (
-                              <Magnetic strength={0.16}>
-                                <a
-                                  id={`project-live-${project.id}`}
-                                  data-cursor="OPEN"
-                                  href={project.liveUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="group/btn inline-flex items-center gap-2 rounded-full bg-[#e0b1cb] px-4 py-2 text-xs font-semibold text-[#110D1D] transition-colors duration-200 hover:bg-[#edd2e2]"
-                                >
-                                  <span>Live Demo</span>
-                                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                                </a>
-                              </Magnetic>
-                            )}
-
-                            {project.githubUrl && (
-                              <Magnetic strength={0.16}>
-                                <a
-                                  id={`project-github-${project.id}`}
-                                  data-cursor="OPEN"
-                                  href={project.githubUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="group/btn inline-flex items-center gap-2 rounded-full border border-[#e0b1cb]/26 bg-[#110D1D]/80 px-4 py-2 text-xs font-medium text-[#F7F4FA] transition-colors duration-200 hover:border-[#e0b1cb]/60"
-                                >
-                                  <GitBranch className="h-3.5 w-3.5 text-[#e0b1cb]" />
-                                  <span>Source on GitHub</span>
-                                  <ArrowUpRight className="h-3.5 w-3.5 text-[#e0b1cb] transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                                </a>
-                              </Magnetic>
-                            )}
                           </div>
                         </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.article>
-            )
-          })}
-        </AnimatePresence>
-      </motion.div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.article>
+              )
+            })}
+          </AnimatePresence>
+        </motion.div>
+      </div>
 
-      {/* Desktop Floating Cursor-Following Preview Card */}
+      {/* Desktop Floating Cursor-Following Blueprint Preview Card */}
       {!prefersReducedMotion && (
         <motion.div
           aria-hidden="true"
           style={{ x: smoothPreviewX, y: smoothPreviewY }}
-          className="pointer-events-none fixed top-0 left-0 z-40 hidden lg:block"
+          className="pointer-events-none fixed top-0 left-0 z-40 hidden xl:block"
         >
           <AnimatePresence>
             {hoveredProject && expandedId !== hoveredProject.id && (
@@ -334,38 +411,25 @@ export function SelectedWorkSection() {
                 initial={{ opacity: 0, scale: 0.92, y: 10 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.92, y: 8 }}
-                transition={{ duration: 0.24, ease: EDITORIAL_EASE }}
-                className="w-[310px] overflow-hidden rounded-2xl border border-[#e0b1cb]/35 bg-[#231942]/96 p-4 shadow-[0_26px_65px_rgba(5,3,12,0.85)] backdrop-blur-md"
+                transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
+                className="w-[305px] overflow-hidden rounded-2xl border border-[#e0b1cb]/35 bg-[#231942]/96 p-4 text-[#F7F4FA] shadow-[0_26px_65px_rgba(5,3,12,0.85)] backdrop-blur-md"
               >
                 <div className="mb-2.5 flex items-center justify-between">
                   <span className="meta-mono text-[#e0b1cb]">
-                    /{hoveredProject.index} · {hoveredProject.categoryLabel}
+                    {hoveredProject.clipCode} · {hoveredProject.duration}
                   </span>
-                  {hoveredProject.uiDesignedByMe && (
-                    <span className="font-mono text-[9px] tracking-[0.12em] text-[#e0b1cb] uppercase">
-                      ✦ UI CRAFT
-                    </span>
-                  )}
+                  <span className="font-mono text-[9.5px] text-[#A99FBE]">
+                    /{hoveredProject.index}
+                  </span>
                 </div>
 
                 <div className="rounded-xl border border-[#e0b1cb]/18 bg-[#110D1D] p-3">
                   <ProjectBlueprintSchematic projectId={hoveredProject.id} />
                 </div>
 
-                <p className="mt-3 font-mono text-[10.5px] leading-snug tracking-[0.04em] text-[#F7F4FA]">
+                <p className="mt-2.5 font-mono text-[10.5px] leading-snug text-[#F7F4FA]">
                   {hoveredProject.architectureNote}
                 </p>
-
-                <div className="mt-2.5 flex flex-wrap gap-1">
-                  {hoveredProject.techStack.slice(0, 4).map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded border border-[#e0b1cb]/15 bg-[#110D1D]/80 px-2 py-0.5 font-mono text-[10px] text-[#A99FBE]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
               </motion.div>
             )}
           </AnimatePresence>
@@ -377,92 +441,101 @@ export function SelectedWorkSection() {
 
 function ProjectBlueprintSchematic({ projectId }: { projectId: string }) {
   switch (projectId) {
-    case 'kora-rag-platform':
+    case 'kbm-platform':
+    case 'ai-lms-graduation':
       return (
         <svg viewBox="0 0 260 105" className="h-24 w-full" fill="none">
-          <rect x="8" y="18" width="66" height="28" rx="6" stroke="#e0b1cb" strokeOpacity="0.45" fill="#231942" />
-          <text x="16" y="35" fill="#F7F4FA" fontSize="8.5" fontFamily="JetBrains Mono, monospace">BM25 + VEC</text>
-          <rect x="8" y="58" width="66" height="28" rx="6" stroke="#e0b1cb" strokeOpacity="0.28" fill="#171128" />
-          <text x="16" y="75" fill="#A99FBE" fontSize="8.5" fontFamily="JetBrains Mono, monospace">CHROMADB</text>
-          <path d="M74 32 H102 V52 H116 M74 72 H102 V52" stroke="#e0b1cb" strokeOpacity="0.6" strokeWidth="1.2" />
-          <rect x="116" y="36" width="62" height="32" rx="6" stroke="#e0b1cb" fill="#231942" />
-          <text x="125" y="55" fill="#e0b1cb" fontSize="8.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">RERANKER</text>
-          <path d="M178 52 H198" stroke="#e0b1cb" strokeWidth="1.2" />
-          <rect x="198" y="28" width="54" height="48" rx="6" stroke="#e0b1cb" strokeOpacity="0.4" fill="#171128" />
-          <text x="206" y="48" fill="#F7F4FA" fontSize="8" fontFamily="JetBrains Mono, monospace">CITED</text>
-          <text x="206" y="62" fill="#e0b1cb" fontSize="8" fontFamily="JetBrains Mono, monospace">[0.96]</text>
-        </svg>
-      )
-    case 'vigil-agent-triage':
-      return (
-        <svg viewBox="0 0 260 105" className="h-24 w-full" fill="none">
-          <circle cx="34" cy="52" r="18" stroke="#e0b1cb" strokeOpacity="0.5" fill="#231942" />
-          <text x="21" y="55" fill="#F7F4FA" fontSize="8" fontFamily="JetBrains Mono, monospace">LOGS</text>
-          <path d="M52 46 L102 26 M52 58 L102 78" stroke="#e0b1cb" strokeOpacity="0.6" strokeWidth="1.2" />
-          <rect x="102" y="14" width="64" height="24" rx="5" stroke="#e0b1cb" strokeOpacity="0.4" fill="#171128" />
-          <text x="111" y="29" fill="#A99FBE" fontSize="8" fontFamily="JetBrains Mono, monospace">GIT DIFF</text>
-          <rect x="102" y="66" width="64" height="24" rx="5" stroke="#e0b1cb" strokeOpacity="0.4" fill="#171128" />
-          <text x="111" y="81" fill="#A99FBE" fontSize="8" fontFamily="JetBrains Mono, monospace">RUNBOOK</text>
-          <path d="M166 26 L196 48 M166 78 L196 56" stroke="#e0b1cb" strokeWidth="1.2" />
-          <rect x="196" y="36" width="56" height="32" rx="6" stroke="#e0b1cb" fill="#231942" />
-          <text x="205" y="55" fill="#e0b1cb" fontSize="8.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">RCA BRIEF</text>
+          <rect x="8" y="16" width="66" height="28" rx="6" stroke="#e0b1cb" strokeOpacity="0.5" fill="#231942" />
+          <text x="15" y="33" fill="#F7F4FA" fontSize="8.2" fontFamily="JetBrains Mono, monospace">PDF CHUNKS</text>
+          <rect x="8" y="58" width="66" height="28" rx="6" stroke="#e0b1cb" strokeOpacity="0.3" fill="#171128" />
+          <text x="15" y="75" fill="#A99FBE" fontSize="8.2" fontFamily="JetBrains Mono, monospace">CHROMADB</text>
+          <path d="M74 30 H100 V52 H114 M74 72 H100 V52" stroke="#e0b1cb" strokeOpacity="0.65" strokeWidth="1.2" />
+          <rect x="114" y="35" width="66" height="34" rx="6" stroke="#e0b1cb" fill="#231942" />
+          <text x="122" y="55" fill="#e0b1cb" fontSize="8.2" fontWeight="600" fontFamily="JetBrains Mono, monospace">RAG ENGINE</text>
+          <path d="M180 52 H198" stroke="#e0b1cb" strokeWidth="1.2" />
+          <rect x="198" y="26" width="54" height="52" rx="6" stroke="#e0b1cb" strokeOpacity="0.45" fill="#171128" />
+          <text x="205" y="48" fill="#F7F4FA" fontSize="8" fontFamily="JetBrains Mono, monospace">.NET 10</text>
+          <text x="205" y="62" fill="#e0b1cb" fontSize="7.8" fontFamily="JetBrains Mono, monospace">REACT UI</text>
         </svg>
       )
     case 'eventify-microservices':
       return (
         <svg viewBox="0 0 260 105" className="h-24 w-full" fill="none">
-          <rect x="10" y="36" width="58" height="32" rx="6" stroke="#e0b1cb" fill="#231942" />
-          <text x="17" y="55" fill="#e0b1cb" fontSize="8" fontWeight="600" fontFamily="JetBrains Mono, monospace">GATEWAY</text>
-          <path d="M68 52 H96 M96 24 V80 M96 24 H116 M96 52 H116 M96 80 H116" stroke="#e0b1cb" strokeOpacity="0.55" strokeWidth="1.2" />
-          <rect x="116" y="13" width="68" height="22" rx="4" stroke="#e0b1cb" strokeOpacity="0.35" fill="#171128" />
+          <rect x="10" y="36" width="58" height="32" rx="6" stroke="#c5b8f8" fill="#231942" />
+          <text x="17" y="55" fill="#c5b8f8" fontSize="8" fontWeight="600" fontFamily="JetBrains Mono, monospace">GATEWAY</text>
+          <path d="M68 52 H96 M96 24 V80 M96 24 H116 M96 52 H116 M96 80 H116" stroke="#c5b8f8" strokeOpacity="0.55" strokeWidth="1.2" />
+          <rect x="116" y="13" width="68" height="22" rx="4" stroke="#c5b8f8" strokeOpacity="0.35" fill="#171128" />
           <text x="125" y="27" fill="#F7F4FA" fontSize="7.8" fontFamily="JetBrains Mono, monospace">AUTH · JWT</text>
-          <rect x="116" y="41" width="68" height="22" rx="4" stroke="#e0b1cb" strokeOpacity="0.35" fill="#171128" />
+          <rect x="116" y="41" width="68" height="22" rx="4" stroke="#c5b8f8" strokeOpacity="0.35" fill="#171128" />
           <text x="125" y="55" fill="#F7F4FA" fontSize="7.8" fontFamily="JetBrains Mono, monospace">BOOKINGS</text>
-          <rect x="116" y="69" width="68" height="22" rx="4" stroke="#e0b1cb" strokeOpacity="0.35" fill="#171128" />
+          <rect x="116" y="69" width="68" height="22" rx="4" stroke="#c5b8f8" strokeOpacity="0.35" fill="#171128" />
           <text x="125" y="83" fill="#F7F4FA" fontSize="7.8" fontFamily="JetBrains Mono, monospace">EVENTS</text>
-          <rect x="200" y="30" width="50" height="44" rx="6" stroke="#e0b1cb" strokeOpacity="0.45" strokeDasharray="3 3" fill="#231942" />
+          <rect x="200" y="30" width="50" height="44" rx="6" stroke="#c5b8f8" strokeOpacity="0.5" strokeDasharray="3 3" fill="#231942" />
           <text x="208" y="55" fill="#A99FBE" fontSize="7.8" fontFamily="JetBrains Mono, monospace">EUREKA</text>
         </svg>
       )
-    case 'meridian-contract-studio':
+    case 'retinal-eye-classification':
       return (
         <svg viewBox="0 0 260 105" className="h-24 w-full" fill="none">
-          <rect x="10" y="16" width="108" height="72" rx="6" stroke="#e0b1cb" strokeOpacity="0.35" fill="#171128" />
-          <text x="20" y="34" fill="#A99FBE" fontSize="8" fontFamily="JetBrains Mono, monospace">OpenAPI v3.1</text>
-          <line x1="20" y1="46" x2="96" y2="46" stroke="#e0b1cb" strokeOpacity="0.35" strokeWidth="2" />
-          <line x1="20" y1="58" x2="82" y2="58" stroke="#e0b1cb" strokeWidth="2" />
-          <line x1="20" y1="70" x2="102" y2="70" stroke="#e0b1cb" strokeOpacity="0.25" strokeWidth="2" />
-          <path d="M118 52 H144" stroke="#e0b1cb" strokeWidth="1.4" />
-          <rect x="144" y="24" width="106" height="56" rx="6" stroke="#e0b1cb" fill="#231942" />
-          <text x="154" y="45" fill="#e0b1cb" fontSize="8.2" fontWeight="600" fontFamily="JetBrains Mono, monospace">AST DIFF: SAFE</text>
-          <text x="154" y="63" fill="#F7F4FA" fontSize="7.8" fontFamily="JetBrains Mono, monospace">SDK → client.ts</text>
+          <rect x="12" y="16" width="76" height="72" rx="6" stroke="#e0b1cb" strokeOpacity="0.4" fill="#171128" />
+          <circle cx="50" cy="48" r="17" stroke="#e0b1cb" strokeDasharray="3 2" fill="#e0b1cb" fillOpacity="0.14" />
+          <circle cx="50" cy="48" r="6" fill="#e0b1cb" />
+          <text x="20" y="81" fill="#A99FBE" fontSize="7.4" fontFamily="JetBrains Mono, monospace">4,217 SCANS</text>
+          <path d="M88 52 H112" stroke="#e0b1cb" strokeWidth="1.2" />
+          <rect x="112" y="28" width="76" height="48" rx="6" stroke="#e0b1cb" fill="#231942" />
+          <text x="119" y="49" fill="#e0b1cb" fontSize="7.8" fontWeight="600" fontFamily="JetBrains Mono, monospace">MOBILENETV2</text>
+          <text x="119" y="63" fill="#F7F4FA" fontSize="7.4" fontFamily="JetBrains Mono, monospace">FINE-TUNED</text>
+          <path d="M188 52 H204" stroke="#e0b1cb" strokeWidth="1.2" />
+          <rect x="204" y="28" width="46" height="48" rx="6" stroke="#e0b1cb" strokeOpacity="0.4" fill="#171128" />
+          <text x="211" y="55" fill="#F7F4FA" fontSize="8" fontFamily="JetBrains Mono, monospace">4-CLS</text>
         </svg>
       )
-    case 'opticqc-vision-pipeline':
+    case 'cardio-stacked-ensemble':
       return (
         <svg viewBox="0 0 260 105" className="h-24 w-full" fill="none">
-          <rect x="14" y="14" width="114" height="76" rx="6" stroke="#e0b1cb" strokeOpacity="0.35" fill="#171128" />
-          <rect x="42" y="28" width="56" height="44" stroke="#e0b1cb" strokeWidth="1.3" strokeDasharray="4 2" />
-          <circle cx="70" cy="50" r="10" fill="#e0b1cb" fillOpacity="0.28" stroke="#e0b1cb" />
-          <text x="22" y="83" fill="#e0b1cb" fontSize="7.5" fontFamily="JetBrains Mono, monospace">45 FPS · INT8</text>
-          <path d="M128 52 H154" stroke="#e0b1cb" strokeWidth="1.2" />
-          <rect x="154" y="26" width="94" height="52" rx="6" stroke="#e0b1cb" strokeOpacity="0.5" fill="#231942" />
-          <text x="164" y="47" fill="#F7F4FA" fontSize="8" fontFamily="JetBrains Mono, monospace">ONNX STREAM</text>
-          <text x="164" y="63" fill="#e0b1cb" fontSize="8" fontFamily="JetBrains Mono, monospace">CONF: 99.2%</text>
+          <rect x="10" y="14" width="66" height="20" rx="4" stroke="#e0b1cb" strokeOpacity="0.35" fill="#171128" />
+          <text x="18" y="27" fill="#F7F4FA" fontSize="7.6" fontFamily="JetBrains Mono, monospace">XGBOOST</text>
+          <rect x="10" y="42" width="66" height="20" rx="4" stroke="#e0b1cb" strokeOpacity="0.35" fill="#171128" />
+          <text x="18" y="55" fill="#F7F4FA" fontSize="7.6" fontFamily="JetBrains Mono, monospace">LIGHTGBM</text>
+          <rect x="10" y="70" width="66" height="20" rx="4" stroke="#e0b1cb" strokeOpacity="0.35" fill="#171128" />
+          <text x="18" y="83" fill="#F7F4FA" fontSize="7.6" fontFamily="JetBrains Mono, monospace">CATBOOST</text>
+          <path d="M76 24 L112 52 M76 52 H112 M76 80 L112 52" stroke="#e0b1cb" strokeOpacity="0.6" strokeWidth="1.2" />
+          <rect x="112" y="34" width="70" height="36" rx="6" stroke="#e0b1cb" fill="#231942" />
+          <text x="120" y="55" fill="#e0b1cb" fontSize="8" fontWeight="600" fontFamily="JetBrains Mono, monospace">STACKED ML</text>
+          <path d="M182 52 H198" stroke="#e0b1cb" strokeWidth="1.2" />
+          <rect x="198" y="28" width="52" height="48" rx="6" stroke="#e0b1cb" strokeOpacity="0.45" fill="#171128" />
+          <text x="205" y="49" fill="#F7F4FA" fontSize="8" fontFamily="JetBrains Mono, monospace">84.4%</text>
+          <text x="205" y="63" fill="#e0b1cb" fontSize="7.5" fontFamily="JetBrains Mono, monospace">PREC.</text>
+        </svg>
+      )
+    case 'boolean-rule-compiler':
+      return (
+        <svg viewBox="0 0 260 105" className="h-24 w-full" fill="none">
+          <rect x="10" y="36" width="56" height="32" rx="6" stroke="#c5b8f8" strokeOpacity="0.45" fill="#171128" />
+          <text x="19" y="55" fill="#F7F4FA" fontSize="8" fontFamily="JetBrains Mono, monospace">LEXER</text>
+          <path d="M66 52 H92" stroke="#c5b8f8" strokeWidth="1.2" />
+          <rect x="92" y="36" width="64" height="32" rx="6" stroke="#c5b8f8" fill="#231942" />
+          <text x="103" y="55" fill="#c5b8f8" fontSize="8" fontWeight="600" fontFamily="JetBrains Mono, monospace">PARSER</text>
+          <path d="M156 52 H182 M214 34 L196 66 M214 34 L232 66" stroke="#c5b8f8" strokeOpacity="0.7" strokeWidth="1.2" />
+          <circle cx="214" cy="28" r="10" fill="#231942" stroke="#c5b8f8" />
+          <text x="207" y="31" fill="#F7F4FA" fontSize="7" fontFamily="JetBrains Mono, monospace">AND</text>
+          <circle cx="196" cy="72" r="9" fill="#171128" stroke="#c5b8f8" strokeOpacity="0.5" />
+          <circle cx="232" cy="72" r="9" fill="#171128" stroke="#c5b8f8" strokeOpacity="0.5" />
         </svg>
       )
     default:
+      // Motion & Film NLE Multi-Track Waveform Blueprint
       return (
         <svg viewBox="0 0 260 105" className="h-24 w-full" fill="none">
-          <rect x="10" y="34" width="66" height="36" rx="6" stroke="#e0b1cb" strokeOpacity="0.4" fill="#171128" />
-          <text x="19" y="55" fill="#F7F4FA" fontSize="8" fontFamily="JetBrains Mono, monospace">WEBHOOK</text>
-          <path d="M76 52 H100" stroke="#e0b1cb" strokeWidth="1.2" />
-          <rect x="100" y="28" width="72" height="48" rx="6" stroke="#e0b1cb" fill="#231942" />
-          <text x="110" y="49" fill="#e0b1cb" fontSize="8" fontWeight="600" fontFamily="JetBrains Mono, monospace">OUTBOX TX</text>
-          <text x="110" y="63" fill="#A99FBE" fontSize="7.5" fontFamily="JetBrains Mono, monospace">IDEMPOTENT</text>
-          <path d="M172 52 H196" stroke="#e0b1cb" strokeWidth="1.2" />
-          <rect x="196" y="34" width="54" height="36" rx="6" stroke="#e0b1cb" strokeOpacity="0.45" fill="#171128" />
-          <text x="204" y="55" fill="#F7F4FA" fontSize="8" fontFamily="JetBrains Mono, monospace">LEDGER</text>
+          <rect x="10" y="16" width="240" height="22" rx="4" stroke="#f2c6b8" strokeOpacity="0.45" fill="#231942" />
+          <text x="18" y="30" fill="#f2c6b8" fontSize="7.8" fontWeight="600" fontFamily="JetBrains Mono, monospace">V1 · 3D AI SCENE CUTS // 24 FPS</text>
+          <rect x="10" y="44" width="145" height="18" rx="4" stroke="#e0b1cb" strokeOpacity="0.35" fill="#171128" />
+          <text x="18" y="56" fill="#F7F4FA" fontSize="7.4" fontFamily="JetBrains Mono, monospace">V2 · KINETIC TYPE &amp; GRADE</text>
+          <rect x="162" y="44" width="88" height="18" rx="4" stroke="#e0b1cb" strokeOpacity="0.35" fill="#171128" />
+          <text x="170" y="56" fill="#A99FBE" fontSize="7.4" fontFamily="JetBrains Mono, monospace">VFX COMP</text>
+          <rect x="10" y="68" width="240" height="22" rx="4" stroke="#f2c6b8" strokeOpacity="0.3" fill="#171128" />
+          <path d="M20 79 Q 35 69, 50 79 T 80 79 T 110 79 T 140 79 T 170 79 T 200 79 T 238 79" stroke="#f2c6b8" strokeWidth="1.4" />
+          <line x1="128" y1="10" x2="128" y2="95" stroke="#f2c6b8" strokeWidth="1.3" />
         </svg>
       )
   }
