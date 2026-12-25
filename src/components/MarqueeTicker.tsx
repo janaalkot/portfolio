@@ -2,11 +2,12 @@ import { useAnimationFrame, useReducedMotion } from 'framer-motion'
 import { useRef } from 'react'
 
 const MARQUEE_ITEMS = [
-  'AI SYSTEMS',
-  'FULL-STACK',
-  'BACKEND',
-  'DEVOPS',
-  'PRODUCT MINDED',
+  'RAG & APPLIED AI',
+  '.NET 10 & SPRING CLOUD',
+  'PYTORCH VISION',
+  'MOTION & 3D FILM',
+  'FL STUDIO SOUND',
+  'PRODUCT CRAFT',
 ] as const
 
 export function MarqueeTicker() {
@@ -14,14 +15,13 @@ export function MarqueeTicker() {
   const trackRef = useRef<HTMLDivElement>(null)
   const isHoveredRef = useRef(false)
   const offsetPercentRef = useRef(0)
-  const currentVelocityRef = useRef(0.0042) // % of half-track per ms
+  const currentVelocityRef = useRef(0.004)
 
   useAnimationFrame((_, delta) => {
     if (prefersReducedMotion || !trackRef.current) return
 
-    // Clamp delta so background tab switches never jump
     const safeDelta = Math.min(delta, 40)
-    const targetVelocity = isHoveredRef.current ? 0.0012 : 0.0042
+    const targetVelocity = isHoveredRef.current ? 0.0012 : 0.004
     currentVelocityRef.current += (targetVelocity - currentVelocityRef.current) * 0.08
 
     offsetPercentRef.current -= currentVelocityRef.current * safeDelta
@@ -40,10 +40,17 @@ export function MarqueeTicker() {
     >
       {MARQUEE_ITEMS.map((item, idx) => (
         <span key={`${groupKey}-${item}-${idx}`} className="inline-flex items-center gap-7 sm:gap-10">
-          <span className="font-syne text-sm font-bold tracking-[0.16em] text-[#F7F4FA]/90 uppercase sm:text-base">
+          <span
+            className="font-syne text-xs font-bold tracking-[0.16em] uppercase sm:text-sm"
+            style={{ color: 'var(--text-primary)' }}
+          >
             {item}
           </span>
-          <span className="text-sm text-[#e0b1cb]" aria-hidden="true">
+          <span
+            className="text-sm"
+            style={{ color: 'var(--accent-active)' }}
+            aria-hidden="true"
+          >
             ✦
           </span>
         </span>
@@ -53,20 +60,17 @@ export function MarqueeTicker() {
 
   return (
     <div
-      aria-label="Core engineering disciplines"
+      aria-label="Core disciplines"
       onMouseEnter={() => {
         isHoveredRef.current = true
       }}
       onMouseLeave={() => {
         isHoveredRef.current = false
       }}
-      className="relative w-full overflow-hidden border-y border-[#e0b1cb]/[0.16] bg-[#171128] py-4 select-none"
+      className="relative w-full overflow-hidden hairline-b py-3.5 select-none"
+      style={{ backgroundColor: 'var(--bg-surface)' }}
     >
-      <div
-        ref={trackRef}
-        className="flex w-max will-change-transform"
-      >
-        {/* Repeat twice per half so wide viewports never show a seam */}
+      <div ref={trackRef} className="flex w-max will-change-transform">
         <div className="flex shrink-0">
           {renderGroup('half1-a')}
           {renderGroup('half1-b', true)}

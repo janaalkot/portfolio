@@ -13,8 +13,9 @@ export function ScrollProgressBar() {
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed top-0 right-0 left-0 z-[70] h-[2px] origin-left bg-[#e0b1cb]"
+      className="fixed top-0 right-0 left-0 z-[70] h-[2px] origin-left"
       style={{
+        backgroundColor: 'var(--accent-active)',
         scaleX: prefersReducedMotion ? scrollYProgress : smoothProgress,
       }}
     />
