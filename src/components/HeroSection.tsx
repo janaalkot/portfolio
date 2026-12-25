@@ -24,16 +24,15 @@ export function HeroSection({ activeTrack, onOpenKB }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null)
   const cardRef = useRef<HTMLDivElement>(null)
 
-  // Scroll-linked horizontal parallax for kinetic Syne display lines
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
   })
 
-  const lineOneX = useTransform(scrollYProgress, [0, 1], [0, prefersReducedMotion ? 0 : -36])
-  const lineTwoX = useTransform(scrollYProgress, [0, 1], [0, prefersReducedMotion ? 0 : 40])
+  const lineOneX = useTransform(scrollYProgress, [0, 1], [0, prefersReducedMotion ? 0 : -28])
+  const lineTwoX = useTransform(scrollYProgress, [0, 1], [0, prefersReducedMotion ? 0 : 32])
 
-  // 3D mouse-tilt springs for the editorial portrait card
+  // 3D mouse-tilt springs for the portrait card
   const rawRotateX = useMotionValue(0)
   const rawRotateY = useMotionValue(0)
   const rotateX = useSpring(rawRotateX, { stiffness: 220, damping: 24, mass: 0.5 })
@@ -44,8 +43,8 @@ export function HeroSection({ activeTrack, onOpenKB }: HeroSectionProps) {
     const rect = cardRef.current.getBoundingClientRect()
     const normX = (event.clientX - rect.left) / rect.width - 0.5
     const normY = (event.clientY - rect.top) / rect.height - 0.5
-    rawRotateY.set(normX * 13)
-    rawRotateX.set(-normY * 11)
+    rawRotateY.set(normX * 12)
+    rawRotateX.set(-normY * 10)
   }
 
   const handleCardMouseLeave = () => {
@@ -58,128 +57,113 @@ export function HeroSection({ activeTrack, onOpenKB }: HeroSectionProps) {
       ref={sectionRef}
       id="top"
       aria-label="Introduction"
-      className="relative hairline-b px-4 pt-10 pb-14 sm:px-8 sm:pt-14 sm:pb-20 lg:px-12"
+      className="relative border-b border-[#e0b1cb]/16 px-4 pt-8 pb-14 sm:px-8 sm:pt-12 sm:pb-20 lg:px-12"
     >
       <div className="mx-auto max-w-5xl">
-        {/* Top Telemetry Masthead */}
+        {/* Top Telemetry Strip */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
-          className="mb-6 flex flex-wrap items-center justify-between gap-3 hairline-b pb-3.5 sm:mb-8"
+          className="mb-7 flex flex-wrap items-center justify-between gap-3 border-b border-[#e0b1cb]/16 pb-3.5 sm:mb-9"
         >
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="meta-mono" style={{ color: 'var(--accent-active)' }}>
-              {lens.fullLabel}
-            </span>
-            <span
-              className="h-3 w-px"
-              style={{ backgroundColor: 'var(--border-strong)' }}
-              aria-hidden="true"
-            />
-            <span className="meta-mono" style={{ color: 'var(--text-muted)' }}>
+            <span className="meta-mono text-[#e0b1cb]">{lens.fullLabel}</span>
+            <span className="h-3 w-px bg-[#e0b1cb]/25" aria-hidden="true" />
+            <span className="meta-mono text-[#A99FBE]">
               {PROFILE.coordinates} · {PROFILE.location}
             </span>
           </div>
 
           <div className="inline-flex items-center gap-2">
             <span className="relative flex h-2 w-2">
-              <span
-                className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-65"
-                style={{ backgroundColor: 'var(--accent-active)' }}
-              />
-              <span
-                className="relative inline-flex h-2 w-2 rounded-full"
-                style={{ backgroundColor: 'var(--accent-active)' }}
-              />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#e0b1cb] opacity-65" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#e0b1cb]" />
             </span>
-            <span className="meta-mono" style={{ color: 'var(--text-primary)' }}>
-              {lens.statusBadge}
-            </span>
+            <span className="meta-mono text-[#F7F4FA]">{lens.statusBadge}</span>
           </div>
         </motion.div>
 
-        {/* Kinetic Display Masthead — Syne Extra-Bold */}
-        <div className="relative z-20 mb-8 select-none sm:mb-10">
-          <h1
-            style={{ fontSize: 'clamp(2.85rem, 7.6vw, 6.9rem)' }}
-            className="font-syne leading-[0.92] font-extrabold tracking-[-0.04em]"
-          >
-            <motion.span style={{ x: lineOneX }} className="block overflow-hidden pb-1">
-              <motion.span
-                custom={0}
-                variants={maskedLineVariants}
-                initial={prefersReducedMotion ? 'visible' : 'hidden'}
-                animate="visible"
-                className="block"
-              >
-                Code, <span style={{ color: 'var(--accent-active)' }}>AI</span>
-              </motion.span>
-            </motion.span>
-
-            <motion.span
-              style={{ x: lineTwoX }}
-              className="block overflow-hidden pb-2 lg:pl-5"
-            >
-              <motion.span
-                custom={1}
-                variants={maskedLineVariants}
-                initial={prefersReducedMotion ? 'visible' : 'hidden'}
-                animate="visible"
-                className="block"
-              >
-                &amp; Motion<span style={{ color: 'var(--accent-active)' }}>.</span>
-              </motion.span>
-            </motion.span>
-          </h1>
-        </div>
-
-        {/* Lower Asymmetric Editorial Split: Two-Tone Statement & CTAs (Left) + 3D Pop-Out Portrait (Right) */}
-        <div className="grid grid-cols-1 items-start gap-12 xl:grid-cols-12 xl:gap-10">
-          {/* Left Column (7 cols) */}
-          <div className="flex flex-col justify-between xl:col-span-7 xl:pr-4">
+        {/* Balanced Split Grid — Zero negative-margin collisions at 1280px & 1440px */}
+        <div className="grid grid-cols-1 items-center gap-12 xl:grid-cols-12 xl:gap-10">
+          {/* Left Column: Kinetic Masthead + Direct Positioning Copy + CTAs (7 cols) */}
+          <div className="flex flex-col justify-between xl:col-span-7">
             <div>
-              {/* Swiss Two-Tone Editorial Positioning Statement (brandon.wtf inspired) */}
+              <div className="mb-7 select-none">
+                <h1
+                  style={{ fontSize: 'clamp(2.35rem, 4.75vw, 4.9rem)' }}
+                  className="font-syne leading-[0.95] font-extrabold tracking-[-0.04em] text-[#F7F4FA]"
+                >
+                  <motion.span
+                    style={{ x: lineOneX }}
+                    className="block overflow-hidden pb-1 whitespace-nowrap"
+                  >
+                    <motion.span
+                      custom={0}
+                      variants={maskedLineVariants}
+                      initial={prefersReducedMotion ? 'visible' : 'hidden'}
+                      animate="visible"
+                      className="block"
+                    >
+                      Code, <span className="text-[#e0b1cb]">AI</span>
+                    </motion.span>
+                  </motion.span>
+
+                  <motion.span
+                    style={{ x: lineTwoX }}
+                    className="block overflow-hidden pb-1.5 whitespace-nowrap sm:pl-3"
+                  >
+                    <motion.span
+                      custom={1}
+                      variants={maskedLineVariants}
+                      initial={prefersReducedMotion ? 'visible' : 'hidden'}
+                      animate="visible"
+                      className="block"
+                    >
+                      &amp; Motion<span className="text-[#e0b1cb]">.</span>
+                    </motion.span>
+                  </motion.span>
+                </h1>
+              </div>
+
+              {/* Two-Tone Direct Positioning Statement */}
               <motion.p
                 key={activeTrack}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
-                className="text-xl leading-[1.34] font-semibold tracking-[-0.025em] sm:text-2xl"
+                transition={{ duration: 0.42, ease: EDITORIAL_EASE }}
+                className="max-w-xl text-lg leading-[1.42] font-semibold tracking-[-0.02em] sm:text-xl"
               >
-                <span style={{ color: 'var(--text-muted)' }}>{lens.editorialMuted}</span>
-                <span style={{ color: 'var(--text-primary)' }}>{lens.editorialHighlight}</span>
+                <span className="text-[#A99FBE]">{lens.editorialMuted}</span>
+                <span className="text-[#F7F4FA]">{lens.editorialHighlight}</span>
               </motion.p>
 
               <motion.p
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.68, delay: 0.25, ease: EDITORIAL_EASE }}
-                className="mt-5 max-w-xl text-sm leading-[1.78] sm:text-[15.5px]"
-                style={{ color: 'var(--text-muted)' }}
+                transition={{ duration: 0.65, delay: 0.22, ease: EDITORIAL_EASE }}
+                className="mt-4 max-w-xl text-sm leading-[1.75] text-[#A99FBE] sm:text-[15px]"
               >
-                I&apos;m <strong className="font-semibold" style={{ color: 'var(--text-primary)' }}>{PROFILE.name}</strong>
-                —final-year CS &amp; AI student at Helwan University, former SWE Intern at{' '}
-                <span style={{ color: 'var(--text-primary)' }}>INTRO Technology</span>, and VP at{' '}
-                <span style={{ color: 'var(--text-primary)' }}>180Daraga</span>. {PROFILE.shortBio}
+                I&apos;m <strong className="font-semibold text-[#F7F4FA]">{PROFILE.name}</strong>, a{' '}
+                <span className="text-[#F7F4FA]">{PROFILE.title}</span> based in Cairo.{' '}
+                {PROFILE.shortBio}
               </motion.p>
 
               {/* Magnetic Primary CTA Buttons */}
               <motion.div
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.68, delay: 0.34, ease: EDITORIAL_EASE }}
+                transition={{ duration: 0.65, delay: 0.3, ease: EDITORIAL_EASE }}
                 className="mt-7 flex flex-wrap items-center gap-3"
               >
                 <Magnetic strength={0.2}>
                   <a
                     id="hero-view-work-cta"
-                    data-cursor="SCRUB"
+                    data-cursor="VIEW"
                     href="#timeline"
-                    className="group inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-semibold tracking-wide uppercase transition-opacity hover:opacity-90 sm:text-[13px]"
-                    style={{ backgroundColor: 'var(--accent-active)', color: '#110D1D' }}
+                    className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-[#e0b1cb] px-5 py-3 text-xs font-semibold tracking-wide text-[#110D1D] uppercase transition-colors hover:bg-[#edd2e2] sm:text-[13px]"
                   >
-                    <span>Scrub Timeline</span>
+                    <span>Explore Timeline</span>
                     <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
                   </a>
                 </Magnetic>
@@ -188,17 +172,13 @@ export function HeroSection({ activeTrack, onOpenKB }: HeroSectionProps) {
                   <button
                     id="hero-kb-cta"
                     type="button"
-                    data-cursor="QUERY"
+                    data-cursor="SEARCH"
                     onClick={onOpenKB}
-                    className="group inline-flex cursor-pointer items-center gap-2 rounded-full hairline-border px-5 py-3 font-mono text-xs font-medium tracking-wider uppercase transition-colors"
-                    style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+                    className="group inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-[#e0b1cb]/24 bg-[#231942] px-5 py-3 font-mono text-xs font-medium tracking-wider text-[#F7F4FA] uppercase transition-colors hover:border-[#e0b1cb]/60"
                   >
-                    <Command className="h-3.5 w-3.5" style={{ color: 'var(--accent-active)' }} />
-                    <span>Ask My KB</span>
-                    <span
-                      className="rounded px-1.5 py-0.5 text-[10px]"
-                      style={{ backgroundColor: 'var(--bg-canvas)', color: 'var(--text-muted)' }}
-                    >
+                    <Command className="h-3.5 w-3.5 text-[#e0b1cb]" />
+                    <span>Quick Q&amp;A</span>
+                    <span className="rounded bg-[#110D1D] px-1.5 py-0.5 text-[10px] text-[#A99FBE]">
                       ⌘K
                     </span>
                   </button>
@@ -209,57 +189,47 @@ export function HeroSection({ activeTrack, onOpenKB }: HeroSectionProps) {
                     id="hero-contact-cta"
                     data-cursor="OPEN"
                     href="#contact"
-                    className="group inline-flex items-center gap-2 rounded-full hairline-border px-5 py-3 text-xs font-medium tracking-wide transition-colors sm:text-[13px]"
-                    style={{ color: 'var(--text-muted)' }}
+                    className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-[#e0b1cb]/18 px-5 py-3 text-xs font-medium tracking-wide text-[#A99FBE] transition-colors hover:border-[#e0b1cb]/45 hover:text-[#F7F4FA] sm:text-[13px]"
                   >
-                    <span>Get in Touch</span>
-                    <ArrowUpRight
-                      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      style={{ color: 'var(--accent-active)' }}
-                    />
+                    <span>Contact</span>
+                    <ArrowUpRight className="h-4 w-4 text-[#e0b1cb] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
                 </Magnetic>
               </motion.div>
             </div>
 
-            {/* Swiss Technical Specification Rail */}
+            {/* 3-Column Discipline Summary Rail */}
             <motion.dl
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.68, delay: 0.44, ease: EDITORIAL_EASE }}
-              className="mt-10 grid grid-cols-3 gap-4 hairline-t pt-5"
+              transition={{ duration: 0.65, delay: 0.38, ease: EDITORIAL_EASE }}
+              className="mt-10 grid grid-cols-3 gap-4 border-t border-[#e0b1cb]/16 pt-5"
             >
               <div>
-                <dt className="meta-mono" style={{ color: 'var(--track-ai)' }}>
-                  01 / AI &amp; RAG
-                </dt>
-                <dd className="mt-1 text-xs font-medium sm:text-sm">
-                  LangChain · PyTorch
+                <dt className="meta-mono text-[#e0b1cb]">01 / AI &amp; ML</dt>
+                <dd className="mt-1 text-xs font-medium text-[#F7F4FA] sm:text-sm">
+                  RAG · PyTorch
                 </dd>
               </div>
               <div>
-                <dt className="meta-mono" style={{ color: 'var(--track-swe)' }}>
-                  02 / Backends
-                </dt>
-                <dd className="mt-1 text-xs font-medium sm:text-sm">
-                  .NET 10 · Spring Cloud
+                <dt className="meta-mono text-[#e0b1cb]">02 / Backends</dt>
+                <dd className="mt-1 text-xs font-medium text-[#F7F4FA] sm:text-sm">
+                  .NET 10 · Spring
                 </dd>
               </div>
               <div>
-                <dt className="meta-mono" style={{ color: 'var(--track-motion)' }}>
-                  03 / Motion
-                </dt>
-                <dd className="mt-1 text-xs font-medium sm:text-sm">
+                <dt className="meta-mono text-[#e0b1cb]">03 / Motion</dt>
+                <dd className="mt-1 text-xs font-medium text-[#F7F4FA] sm:text-sm">
                   Premiere · FL Studio
                 </dd>
               </div>
             </motion.dl>
           </div>
 
-          {/* Right Column — 3D Mouse-Tilt Pop-Out Editorial Portrait Card + Rotating Sticker (5 cols) */}
-          <div className="xl:col-span-5 xl:-mt-20">
+          {/* Right Column: 3D Pop-Out Portrait Card + Non-Overlapping Bottom-Right Rotating Badge (5 cols) */}
+          <div className="xl:col-span-5">
             <div
-              className="relative mx-auto max-w-xs sm:max-w-[340px]"
+              className="relative mx-auto max-w-[300px] sm:max-w-[336px] pb-3 pr-2"
               style={{ perspective: '1100px' }}
             >
               <motion.div
@@ -276,18 +246,18 @@ export function HeroSection({ activeTrack, onOpenKB }: HeroSectionProps) {
                     ? { opacity: 1 }
                     : { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }
                 }
-                transition={{ duration: 0.96, delay: 0.14, ease: EDITORIAL_EASE }}
+                transition={{ duration: 0.92, delay: 0.14, ease: EDITORIAL_EASE }}
                 style={{
                   rotateX: prefersReducedMotion ? 0 : rotateX,
                   rotateY: prefersReducedMotion ? 0 : rotateY,
                   transformStyle: 'preserve-3d',
                 }}
-                className="group relative aspect-[4/4.75] w-full pt-8 sm:pt-10"
+                className="group relative aspect-[4/4.75] w-full pt-8 sm:pt-9"
               >
-                <div className="portrait-studio-surface absolute inset-x-0 top-8 bottom-0 overflow-hidden rounded-2xl border border-[#e0b1cb]/25 shadow-[0_28px_70px_rgba(6,4,13,0.62)] transition-colors duration-500 group-hover:border-[#e0b1cb]/45 sm:top-10">
+                <div className="portrait-studio-surface absolute inset-x-0 top-8 bottom-0 overflow-hidden rounded-2xl border border-[#e0b1cb]/24 shadow-[0_26px_64px_rgba(6,4,13,0.65)] transition-colors duration-500 group-hover:border-[#e0b1cb]/48 sm:top-9">
                   <div className="pointer-events-none absolute inset-x-4 top-3.5 z-10 flex items-center justify-between">
                     <span className="meta-mono text-[#F7F4FA]/70">FIG. 01</span>
-                    <span className="meta-mono text-[#A99FBE]/80">DIRECTOR&apos;S CUT</span>
+                    <span className="meta-mono text-[#A99FBE]/80">CAIRO · EET</span>
                   </div>
 
                   <span
@@ -300,17 +270,17 @@ export function HeroSection({ activeTrack, onOpenKB }: HeroSectionProps) {
                   />
                 </div>
 
-                <div className="pointer-events-none relative z-20 -mt-8 h-[calc(100%+2rem)] w-full overflow-hidden rounded-b-2xl sm:-mt-10 sm:h-[calc(100%+2.5rem)]">
+                <div className="pointer-events-none relative z-20 -mt-8 h-[calc(100%+2rem)] w-full overflow-hidden rounded-b-2xl sm:-mt-9 sm:h-[calc(100%+2.25rem)]">
                   <EditorialImage
                     src={PROFILE.portraitSrc}
                     alt={`${PROFILE.name} — ${PROFILE.title}`}
                     loading="eager"
                     decoding="async"
-                    className="h-full w-full origin-bottom object-cover object-top saturate-[0.84] contrast-[1.03] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.028] group-hover:saturate-100 group-hover:contrast-100"
+                    className="h-full w-full origin-bottom object-cover object-top saturate-[0.84] contrast-[1.03] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.026] group-hover:saturate-100 group-hover:contrast-100"
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-8 bottom-0 bg-[#231942]/15 mix-blend-color opacity-100 transition-opacity duration-500 group-hover:opacity-0 sm:top-10"
+                    className="pointer-events-none absolute inset-x-0 top-8 bottom-0 bg-[#231942]/15 mix-blend-color opacity-100 transition-opacity duration-500 group-hover:opacity-0 sm:top-9"
                   />
                   <div
                     aria-hidden="true"
@@ -319,14 +289,13 @@ export function HeroSection({ activeTrack, onOpenKB }: HeroSectionProps) {
                 </div>
               </motion.div>
 
-              {/* Rotating Circular Sticker Badge */}
+              {/* Rotating Circular #e0b1cb Badge anchored bottom-right so it never collides with left copy */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.75 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.7, delay: 0.5, ease: EDITORIAL_EASE }}
+                transition={{ duration: 0.7, delay: 0.45, ease: EDITORIAL_EASE }}
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-4 -left-3 z-30 flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#110D1D] text-[#110D1D] shadow-[0_14px_36px_rgba(7,5,15,0.58)] sm:-left-5 sm:h-26 sm:w-26"
-                style={{ backgroundColor: 'var(--accent-active)' }}
+                className="pointer-events-none absolute -right-1 -bottom-3 z-30 flex h-22 w-22 items-center justify-center rounded-full border-2 border-[#110D1D] bg-[#e0b1cb] text-[#110D1D] shadow-[0_14px_34px_rgba(7,5,15,0.62)] sm:-right-3 sm:h-24 sm:w-24"
               >
                 <svg viewBox="0 0 120 120" className="animate-sticker-spin h-full w-full p-1.5">
                   <defs>
@@ -348,7 +317,7 @@ export function HeroSection({ activeTrack, onOpenKB }: HeroSectionProps) {
                     </textPath>
                   </text>
                 </svg>
-                <span className="font-syne absolute text-base font-extrabold text-[#110D1D]">
+                <span className="font-syne absolute text-sm font-extrabold text-[#110D1D]">
                   ✦
                 </span>
               </motion.div>

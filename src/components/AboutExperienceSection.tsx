@@ -13,7 +13,7 @@ export function AboutExperienceSection() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="hairline-b px-4 py-16 sm:px-8 lg:px-12 lg:py-24"
+      className="border-b border-[#e0b1cb]/16 px-4 py-16 sm:px-8 lg:px-12 lg:py-24"
     >
       <div className="mx-auto max-w-5xl">
         {/* Section Header */}
@@ -24,20 +24,17 @@ export function AboutExperienceSection() {
           transition={{ duration: 0.7, ease: EDITORIAL_EASE }}
           className="mb-12"
         >
-          <span className="meta-mono" style={{ color: 'var(--accent-active)' }}>
-            04 / About &amp; Experience
-          </span>
+          <span className="meta-mono text-[#e0b1cb]">04 / About &amp; Experience</span>
           <h2
             id="about-heading"
-            className="font-syne mt-2.5 max-w-4xl text-3xl font-extrabold tracking-[-0.035em] sm:text-4xl"
+            className="font-syne mt-2.5 max-w-4xl text-3xl font-extrabold tracking-[-0.035em] text-[#F7F4FA] sm:text-4xl"
           >
             {PROFILE.aboutLead}
           </h2>
         </motion.div>
 
-        {/* Asymmetric Split: Left Editorial Bio / Right Expandable Swiss Experience Accordion */}
+        {/* Left Bio + Portrait Detail / Right Expandable Experience Timeline */}
         <div className="grid grid-cols-1 gap-10 xl:grid-cols-12 xl:gap-12">
-          {/* Left Column (5 cols) */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -48,47 +45,37 @@ export function AboutExperienceSection() {
             {PROFILE.aboutParagraphs.map((paragraph) => (
               <p
                 key={paragraph.slice(0, 24)}
-                className="text-sm leading-[1.8]"
-                style={{ color: 'var(--text-muted)' }}
+                className="text-sm leading-[1.8] text-[#A99FBE] sm:text-[15px]"
               >
                 {paragraph}
               </p>
             ))}
 
-            {/* Portrait Detail Ethos Card */}
-            <div
-              className="mt-6 flex items-center gap-4 rounded-2xl hairline-border p-4"
-              style={{ backgroundColor: 'var(--bg-surface)' }}
-            >
+            <div className="mt-6 flex items-center gap-4 rounded-2xl border border-[#e0b1cb]/16 bg-[#231942] p-4">
               <div className="group portrait-studio-surface relative h-20 w-16 shrink-0 overflow-hidden rounded-xl border border-[#e0b1cb]/25">
                 <EditorialImage
                   src={PROFILE.portraitSrc}
-                  alt={`${PROFILE.name} editorial portrait crop`}
+                  alt={`${PROFILE.name} portrait crop`}
                   loading="lazy"
-                  className="h-full w-full scale-110 object-cover object-top pt-1 saturate-[0.82] contrast-[1.03] transition-all duration-500 group-hover:scale-[1.15] group-hover:saturate-100"
+                  className="h-full w-full scale-110 object-cover object-top pt-1 saturate-[0.84] contrast-[1.03] transition-all duration-500 group-hover:scale-[1.15] group-hover:saturate-100"
                 />
               </div>
 
               <div className="min-w-0">
-                <div className="meta-mono" style={{ color: 'var(--accent-active)' }}>
-                  Engineering Ethos
-                </div>
-                <p className="mt-1 text-sm font-medium">
-                  Make it correct first. Then make it feel unforgettable.
-                </p>
+                <div className="meta-mono text-[#e0b1cb]">How I Work</div>
+                <p className="mt-1 text-sm font-medium text-[#F7F4FA]">{PROFILE.ethosLine}</p>
               </div>
             </div>
           </motion.div>
 
-          {/* Right Column — Expandable Experience Accordion (brandon.wtf inspired) */}
           <div className="xl:col-span-7">
-            <div className="hairline-t">
+            <div className="border-t border-[#e0b1cb]/16">
               {EXPERIENCE.map((item, idx) => {
                 const isOpen = openIndex === idx
                 return (
                   <div
                     key={`${item.period}-${item.role}`}
-                    className="hairline-b py-5"
+                    className="border-b border-[#e0b1cb]/16 py-5"
                   >
                     <button
                       type="button"
@@ -101,36 +88,32 @@ export function AboutExperienceSection() {
                     >
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="meta-mono" style={{ color: 'var(--accent-active)' }}>
-                            {item.period}
-                          </span>
-                          <span
-                            className="rounded px-1.5 py-0.5 font-mono text-[9.5px] uppercase"
-                            style={{
-                              backgroundColor: 'var(--bg-surface)',
-                              color: 'var(--text-muted)',
-                            }}
-                          >
+                          <span className="meta-mono text-[#e0b1cb]">{item.period}</span>
+                          <span className="rounded bg-[#231942] px-1.5 py-0.5 font-mono text-[9.5px] text-[#A99FBE] uppercase">
                             {item.trackTag}
                           </span>
                         </div>
-                        <h3 className="mt-1.5 text-base font-semibold tracking-[-0.02em] group-hover:underline sm:text-lg">
+                        <h3 className="mt-1.5 text-base font-semibold tracking-[-0.02em] text-[#F7F4FA] group-hover:text-[#e0b1cb] sm:text-lg">
                           {item.role}
                         </h3>
-                        <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+                        <div className="text-xs font-medium text-[#A99FBE]">
                           {item.organization} · {item.location}
                         </div>
                       </div>
 
                       <span
                         aria-hidden="true"
-                        className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full hairline-border self-end sm:self-center"
-                        style={{
-                          backgroundColor: isOpen ? 'var(--accent-active)' : 'var(--bg-surface)',
-                          color: isOpen ? '#110D1D' : 'var(--text-muted)',
-                        }}
+                        className={`inline-flex h-8 w-8 shrink-0 items-center justify-center self-end rounded-full border transition-colors sm:self-center ${
+                          isOpen
+                            ? 'border-[#e0b1cb] bg-[#e0b1cb] text-[#110D1D]'
+                            : 'border-[#e0b1cb]/20 bg-[#231942] text-[#A99FBE]'
+                        }`}
                       >
-                        {isOpen ? <Minus className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
+                        {isOpen ? (
+                          <Minus className="h-3.5 w-3.5" />
+                        ) : (
+                          <Plus className="h-3.5 w-3.5" />
+                        )}
                       </span>
                     </button>
 
@@ -140,26 +123,22 @@ export function AboutExperienceSection() {
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: 'auto', opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.32, ease: EDITORIAL_EASE }}
+                          transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
                           className="overflow-hidden"
                         >
                           <div className="pt-3.5">
-                            <p
-                              className="text-xs leading-[1.7] sm:text-sm"
-                              style={{ color: 'var(--text-muted)' }}
-                            >
+                            <p className="text-xs leading-[1.7] text-[#A99FBE] sm:text-sm">
                               {item.description}
                             </p>
                             <ul className="mt-3 space-y-1.5">
                               {item.highlights.map((highlight) => (
                                 <li
                                   key={highlight}
-                                  className="flex items-start gap-2.5 text-xs leading-relaxed sm:text-[13px]"
+                                  className="flex items-start gap-2.5 text-xs leading-relaxed text-[#F7F4FA]/90 sm:text-[13px]"
                                 >
                                   <span
                                     aria-hidden="true"
-                                    className="mt-2 h-1 w-1 shrink-0 rounded-full"
-                                    style={{ backgroundColor: 'var(--accent-active)' }}
+                                    className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#e0b1cb]"
                                   />
                                   <span>{highlight}</span>
                                 </li>
@@ -176,36 +155,27 @@ export function AboutExperienceSection() {
           </div>
         </div>
 
-        {/* "Off the Clock" Interactive 3-Card Creative Strip */}
+        {/* Off the Clock 3-Card Strip */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={SCROLL_VIEWPORT}
           transition={{ duration: 0.72, delay: 0.1, ease: EDITORIAL_EASE }}
-          className="mt-14 hairline-t pt-8"
+          className="mt-14 border-t border-[#e0b1cb]/16 pt-8"
         >
           <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
-            <span className="meta-mono" style={{ color: 'var(--accent-active)' }}>
-              Off the Clock // Creative Outlets
-            </span>
-            <span className="meta-mono" style={{ color: 'var(--text-muted)' }}>
-              What I do after the last commit
-            </span>
+            <span className="meta-mono text-[#e0b1cb]">Off the Clock</span>
+            <span className="meta-mono text-[#A99FBE]">What I do after closing the IDE</span>
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            {/* 1. FL Studio & Music Production */}
             <div
               id="offclock-fl-studio"
-              className="group relative flex flex-col justify-between rounded-2xl hairline-border p-5 transition-all duration-300"
-              style={{ backgroundColor: 'var(--bg-surface)' }}
+              className="group relative flex flex-col justify-between rounded-2xl border border-[#e0b1cb]/16 bg-[#231942] p-5 transition-colors duration-300 hover:border-[#e0b1cb]/42"
             >
               <div className="flex items-center justify-between">
-                <span
-                  className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] uppercase"
-                  style={{ color: 'var(--text-muted)' }}
-                >
-                  <Music2 className="h-3.5 w-3.5" style={{ color: 'var(--accent-active)' }} />
+                <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-[#A99FBE] uppercase">
+                  <Music2 className="h-3.5 w-3.5 text-[#e0b1cb]" />
                   <span>01 / Audio</span>
                 </span>
 
@@ -216,87 +186,71 @@ export function AboutExperienceSection() {
                       style={{
                         height: `${restHeight}%`,
                         transitionDelay: `${barIdx * 35}ms`,
-                        backgroundColor: 'var(--accent-active)',
                       }}
-                      className="w-[2.5px] origin-bottom rounded-full opacity-55 transition-all duration-300 group-hover:animate-pulse group-hover:scale-y-110 group-hover:opacity-100"
+                      className="w-[2.5px] origin-bottom rounded-full bg-[#e0b1cb]/45 transition-all duration-300 group-hover:animate-pulse group-hover:scale-y-110 group-hover:bg-[#e0b1cb]"
                     />
                   ))}
                 </div>
               </div>
 
               <div className="mt-4">
-                <h3 className="text-base font-semibold tracking-[-0.02em]">
+                <h3 className="text-base font-semibold tracking-[-0.02em] text-[#F7F4FA]">
                   FL Studio &amp; Music Production
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-                  Making beats, layering synths, and fussing over the mix way longer than I should.
+                <p className="mt-1 text-xs leading-relaxed text-[#A99FBE]">
+                  Making beats, layering synths, and spending way too long tweaking the mix.
                 </p>
               </div>
             </div>
 
-            {/* 2. Video Editing & 3D Storytelling */}
             <div
               id="offclock-video-3d"
-              className="group relative flex flex-col justify-between rounded-2xl hairline-border p-5 transition-all duration-300"
-              style={{ backgroundColor: 'var(--bg-surface)' }}
+              className="group relative flex flex-col justify-between rounded-2xl border border-[#e0b1cb]/16 bg-[#231942] p-5 transition-colors duration-300 hover:border-[#e0b1cb]/42"
             >
               <div className="flex items-center justify-between">
-                <span
-                  className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] uppercase"
-                  style={{ color: 'var(--text-muted)' }}
-                >
-                  <Film className="h-3.5 w-3.5" style={{ color: 'var(--track-motion)' }} />
+                <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-[#A99FBE] uppercase">
+                  <Film className="h-3.5 w-3.5 text-[#e0b1cb]" />
                   <span>02 / Motion</span>
                 </span>
 
-                <span
-                  className="inline-flex items-center gap-1.5 rounded-full hairline-border px-2.5 py-0.5 font-mono text-[10px] tracking-[0.1em] transition-transform duration-300 group-hover:translate-x-1"
-                  style={{ backgroundColor: 'var(--bg-canvas)', color: 'var(--text-muted)' }}
-                >
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e0b1cb]/16 bg-[#110D1D] px-2.5 py-0.5 font-mono text-[10px] tracking-[0.1em] text-[#A99FBE] transition-transform duration-300 group-hover:translate-x-1 group-hover:text-[#e0b1cb]">
                   <Play className="h-2.5 w-2.5 fill-current" />
                   <span>24 FPS</span>
                 </span>
               </div>
 
               <div className="mt-4">
-                <h3 className="text-base font-semibold tracking-[-0.02em]">
-                  Video Editing &amp; 3D Storytelling
+                <h3 className="text-base font-semibold tracking-[-0.02em] text-[#F7F4FA]">
+                  Video Editing &amp; 3D Shorts
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-                  Cutting videos and animating 3D AI scenes. Timing is everything, same as in UI.
+                <p className="mt-1 text-xs leading-relaxed text-[#A99FBE]">
+                  Cutting short films and 3D scenes. Good pacing works the same way in video and UI.
                 </p>
               </div>
             </div>
 
-            {/* 3. Baking from Scratch */}
             <div
               id="offclock-baking"
-              className="group relative flex flex-col justify-between rounded-2xl hairline-border p-5 transition-all duration-300"
-              style={{ backgroundColor: 'var(--bg-surface)' }}
+              className="group relative flex flex-col justify-between rounded-2xl border border-[#e0b1cb]/16 bg-[#231942] p-5 transition-colors duration-300 hover:border-[#e0b1cb]/42"
             >
               <div className="flex items-center justify-between">
-                <span
-                  className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] uppercase"
-                  style={{ color: 'var(--text-muted)' }}
-                >
-                  <Croissant className="h-3.5 w-3.5" style={{ color: 'var(--track-motion)' }} />
-                  <span>03 / Craft</span>
+                <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-[#A99FBE] uppercase">
+                  <Croissant className="h-3.5 w-3.5 text-[#e0b1cb]" />
+                  <span>03 / Kitchen</span>
                 </span>
 
-                <span
-                  className="rounded-full hairline-border px-2.5 py-0.5 font-mono text-[10px] tracking-[0.1em]"
-                  style={{ backgroundColor: 'var(--bg-canvas)', color: 'var(--text-muted)' }}
-                >
+                <span className="rounded-full border border-[#e0b1cb]/16 bg-[#110D1D] px-2.5 py-0.5 font-mono text-[10px] tracking-[0.1em] text-[#A99FBE]">
                   190°C · BATCH
                 </span>
               </div>
 
               <div className="mt-4">
-                <h3 className="text-base font-semibold tracking-[-0.02em]">
+                <h3 className="text-base font-semibold tracking-[-0.02em] text-[#F7F4FA]">
                   Baking from Scratch
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-                  Weighing flour to the gram and debugging recipes. The only bugs you get to eat.
+                <p className="mt-1 text-xs leading-relaxed text-[#A99FBE]">
+                  Weighing flour to the gram and testing dough hydration. At least you can eat the
+                  mistakes.
                 </p>
               </div>
             </div>

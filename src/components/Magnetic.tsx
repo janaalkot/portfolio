@@ -1,5 +1,5 @@
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
-import { useRef, type MouseEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 
 interface MagneticProps {
   children: ReactNode
@@ -9,11 +9,20 @@ interface MagneticProps {
 
 /**
  * Subtle tactile magnetic wrapper for primary CTAs.
- * Automatically disabled when prefers-reduced-motion is enabled.
+ * Automatically disabled on touch/coarse pointers and when prefers-reduced-motion is enabled.
  */
 export function Magnetic({ children, strength = 0.18, className = '' }: MagneticProps) {
   const ref = useRef<HTMLDivElement>(null)
   const prefersReducedMotion = useReducedMotion()
+  const [isFinePointer, setIsFinePointer] = useState(false)
+
+  useEffect(() => {
+    const mq = window.matchMedia('(pointer: fine)')
+    const sync = () => setIsFinePointer(mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
 
   const x = useMotionValue(0)
   const y = useMotionValue(0)
@@ -22,7 +31,7 @@ export function Magnetic({ children, strength = 0.18, className = '' }: Magnetic
   const springY = useSpring(y, { stiffness: 260, damping: 22, mass: 0.4 })
 
   const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion || !ref.current) return
+    if (prefersReducedMotion || !isFinePointer || !ref.current) return
     const rect = ref.current.getBoundingClientRect()
     const offsetX = event.clientX - (rect.left + rect.width / 2)
     const offsetY = event.clientY - (rect.top + rect.height / 2)
@@ -35,7 +44,7 @@ export function Magnetic({ children, strength = 0.18, className = '' }: Magnetic
     y.set(0)
   }
 
-  if (prefersReducedMotion) {
+  if (prefersReducedMotion || !isFinePointer) {
     return <div className={className}>{children}</div>
   }
 

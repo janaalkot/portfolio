@@ -10,12 +10,11 @@ export function CustomCursor() {
   const [cursorLabel, setCursorLabel] = useState<string | null>(null)
   const [isHoveringInteractive, setIsHoveringInteractive] = useState(false)
   const [isPressed, setIsPressed] = useState(false)
-  // Ref mirror so the global listeners don't re-subscribe every time visibility flips
   const isVisibleRef = useRef(false)
+  const activeTargetRef = useRef<HTMLElement | null>(null)
   const { pathname } = useLocation()
   const [lastPathname, setLastPathname] = useState(pathname)
 
-  // Clear any label left behind by an element that unmounted during navigation
   if (pathname !== lastPathname) {
     setLastPathname(pathname)
     setCursorLabel(null)
@@ -39,6 +38,29 @@ export function CustomCursor() {
   useEffect(() => {
     if (!isFinePointer || prefersReducedMotion) return
 
+    const syncTarget = (target: HTMLElement | null) => {
+      if (!target || !target.isConnected) {
+        activeTargetRef.current = null
+        setCursorLabel(null)
+        setIsHoveringInteractive(false)
+        return
+      }
+
+      const labeledEl = target.closest<HTMLElement>('[data-cursor]')
+      if (labeledEl) {
+        activeTargetRef.current = labeledEl
+        const label = labeledEl.getAttribute('data-cursor')
+        setCursorLabel(label && label.trim().length > 0 ? label : null)
+        setIsHoveringInteractive(true)
+        return
+      }
+
+      const interactiveEl = target.closest<HTMLElement>('a, button, [role="button"], [role="tab"]')
+      activeTargetRef.current = interactiveEl
+      setCursorLabel(null)
+      setIsHoveringInteractive(Boolean(interactiveEl))
+    }
+
     const handlePointerMove = (event: MouseEvent) => {
       pointerX.set(event.clientX)
       pointerY.set(event.clientY)
@@ -46,31 +68,34 @@ export function CustomCursor() {
         isVisibleRef.current = true
         setIsVisible(true)
       }
+      if (activeTargetRef.current && !activeTargetRef.current.isConnected) {
+        const under = document.elementFromPoint(event.clientX, event.clientY) as HTMLElement | null
+        syncTarget(under)
+      }
     }
 
     const handlePointerOver = (event: MouseEvent) => {
-      const target = event.target as HTMLElement | null
-      if (!target) return
-
-      const labeledEl = target.closest<HTMLElement>('[data-cursor]')
-      if (labeledEl) {
-        const label = labeledEl.getAttribute('data-cursor')
-        setCursorLabel(label && label.trim().length > 0 ? label : null)
-        setIsHoveringInteractive(true)
-        return
-      }
-
-      const interactiveEl = target.closest('a, button, [role="button"], [role="tab"]')
-      setCursorLabel(null)
-      setIsHoveringInteractive(Boolean(interactiveEl))
+      syncTarget(event.target as HTMLElement | null)
     }
 
     const handleMouseDown = () => setIsPressed(true)
-    const handleMouseUp = () => setIsPressed(false)
+    const handleMouseUp = () => {
+      setIsPressed(false)
+      if (activeTargetRef.current && !activeTargetRef.current.isConnected) {
+        setCursorLabel(null)
+        setIsHoveringInteractive(false)
+      }
+    }
     const resetHoverState = () => {
+      activeTargetRef.current = null
       setCursorLabel(null)
       setIsHoveringInteractive(false)
       setIsPressed(false)
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        resetHoverState()
+      }
     }
     const handleMouseLeaveWindow = () => {
       isVisibleRef.current = false
@@ -86,6 +111,7 @@ export function CustomCursor() {
     window.addEventListener('mouseover', handlePointerOver, { passive: true })
     window.addEventListener('mousedown', handleMouseDown, { passive: true })
     window.addEventListener('mouseup', handleMouseUp, { passive: true })
+    window.addEventListener('keydown', handleKeyDown)
     document.documentElement.addEventListener('mouseleave', handleMouseLeaveWindow)
     document.documentElement.addEventListener('mouseenter', handleMouseEnterWindow)
     window.addEventListener('blur', resetHoverState)
@@ -95,13 +121,12 @@ export function CustomCursor() {
       window.removeEventListener('mouseover', handlePointerOver)
       window.removeEventListener('mousedown', handleMouseDown)
       window.removeEventListener('mouseup', handleMouseUp)
+      window.removeEventListener('keydown', handleKeyDown)
       document.documentElement.removeEventListener('mouseleave', handleMouseLeaveWindow)
       document.documentElement.removeEventListener('mouseenter', handleMouseEnterWindow)
       window.removeEventListener('blur', resetHoverState)
     }
   }, [isFinePointer, pointerX, pointerY, prefersReducedMotion])
-
-
 
   if (!isFinePointer || prefersReducedMotion) {
     return null
@@ -134,7 +159,7 @@ export function CustomCursor() {
               initial={{ opacity: 0, scale: 0.65 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.65 }}
-              transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
+              transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
               className="flex items-center gap-1.5 rounded-full border border-[#110D1D]/20 bg-[#e0b1cb] px-3.5 py-1.5 shadow-[0_10px_28px_rgba(11,8,20,0.55)]"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[#110D1D]" />
@@ -151,7 +176,7 @@ export function CustomCursor() {
                 scale: isHoveringInteractive ? 1.35 : 1,
               }}
               exit={{ opacity: 0, scale: 0.7 }}
-              transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
+              transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
               className={`flex h-7 w-7 items-center justify-center rounded-full border transition-colors duration-200 ${
                 isHoveringInteractive
                   ? 'border-[#e0b1cb]/75 bg-[#e0b1cb]/14'

@@ -43,7 +43,7 @@ export function KnowledgeBaseModal({
         item.prompt.toLowerCase().includes(trimmed) ||
         item.keywords.some((kw) => trimmed.includes(kw) || kw.includes(trimmed)),
     )
-    return matched ?? KB_QA_ITEMS[3] // Default to comprehensive hire summary
+    return matched ?? KB_QA_ITEMS[3]
   }, [query, selectedId])
 
   return (
@@ -60,35 +60,31 @@ export function KnowledgeBaseModal({
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose()
           }}
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/72 p-4 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/75 p-4 backdrop-blur-md sm:p-6"
         >
           <motion.div
             initial={{ opacity: 0, y: 14, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.97 }}
-            transition={{ duration: 0.26, ease: EDITORIAL_EASE }}
-            className="w-full max-w-xl overflow-hidden rounded-2xl hairline-border shadow-[0_28px_80px_rgba(5,3,14,0.85)]"
-            style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+            transition={{ duration: 0.24, ease: EDITORIAL_EASE }}
+            className="w-full max-w-xl overflow-hidden rounded-2xl border border-[#e0b1cb]/22 bg-[#231942] text-[#F7F4FA] shadow-[0_28px_80px_rgba(5,3,14,0.88)]"
           >
-            {/* Search Input Header */}
-            <div className="flex items-center gap-3 hairline-b px-5 py-4">
-              <Search className="h-4 w-4 shrink-0" style={{ color: 'var(--accent-active)' }} />
+            <div className="flex items-center gap-3 border-b border-[#e0b1cb]/16 px-5 py-4">
+              <Search className="h-4 w-4 shrink-0 text-[#e0b1cb]" />
               <input
                 ref={inputRef}
                 id="kb-query-input"
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Ask Jana's Knowledge Base (e.g., RAG, .NET 10, Spring, Film)..."
-                className="w-full bg-transparent text-sm outline-none placeholder:opacity-55"
-                style={{ color: 'var(--text-primary)' }}
+                placeholder="Search skills or topics (e.g., RAG, .NET 10, Spring, Film)..."
+                className="w-full bg-transparent text-sm text-[#F7F4FA] outline-none placeholder:text-[#A99FBE]/65"
               />
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close Knowledge Base modal"
-                className="inline-flex h-7 items-center gap-1 rounded-md hairline-border px-2 font-mono text-[10px]"
-                style={{ backgroundColor: 'var(--bg-canvas)', color: 'var(--text-muted)' }}
+                aria-label="Close search dialog"
+                className="inline-flex h-8 items-center gap-1 rounded-md border border-[#e0b1cb]/18 bg-[#110D1D] px-2.5 font-mono text-[10px] text-[#A99FBE] hover:text-[#F7F4FA]"
               >
                 <span>ESC</span>
                 <X className="h-3 w-3" />
@@ -96,14 +92,12 @@ export function KnowledgeBaseModal({
             </div>
 
             <div className="space-y-4 p-5">
-              {/* Quick Prompt Chips */}
               <div>
                 <div
                   id="kb-modal-title"
-                  className="mb-2 font-mono text-[10px] tracking-[0.14em] uppercase"
-                  style={{ color: 'var(--text-muted)' }}
+                  className="mb-2 font-mono text-[10px] tracking-[0.14em] text-[#A99FBE] uppercase"
                 >
-                  Indexed Prompts // Inspired by KBM RAG
+                  Quick Questions // Inspired by KBM RAG
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {KB_QA_ITEMS.map((item) => {
@@ -116,13 +110,11 @@ export function KnowledgeBaseModal({
                           setQuery('')
                           setSelectedId(item.id)
                         }}
-                        className="cursor-pointer rounded-full hairline-border px-3 py-1.5 font-mono text-[11px] transition-colors"
-                        style={{
-                          backgroundColor: isSelected
-                            ? 'var(--accent-active)'
-                            : 'var(--bg-canvas)',
-                          color: isSelected ? '#110D1D' : 'var(--text-muted)',
-                        }}
+                        className={`min-h-9 cursor-pointer rounded-full border px-3 py-1.5 font-mono text-[11px] transition-colors ${
+                          isSelected
+                            ? 'border-[#e0b1cb] bg-[#e0b1cb] font-semibold text-[#110D1D]'
+                            : 'border-[#e0b1cb]/16 bg-[#110D1D] text-[#A99FBE] hover:text-[#F7F4FA]'
+                        }`}
                       >
                         {item.prompt}
                       </button>
@@ -131,28 +123,19 @@ export function KnowledgeBaseModal({
                 </div>
               </div>
 
-              {/* Retrieved Answer Box */}
-              <div
-                className="space-y-3 rounded-xl hairline-border p-4"
-                style={{ backgroundColor: 'var(--bg-canvas)' }}
-              >
+              <div className="space-y-3 rounded-xl border border-[#e0b1cb]/16 bg-[#110D1D] p-4">
                 <div className="flex items-center justify-between font-mono text-[10.5px]">
-                  <span
-                    className="inline-flex items-center gap-1.5 tracking-wider uppercase"
-                    style={{ color: 'var(--accent-active)' }}
-                  >
+                  <span className="inline-flex items-center gap-1.5 tracking-wider text-[#e0b1cb] uppercase">
                     <Sparkles className="h-3 w-3" />
                     <span>
-                      SIMILARITY {activeEntry.matchScore} ·{' '}
+                      MATCH {activeEntry.matchScore} ·{' '}
                       {TRACK_LENSES[activeEntry.track].shortLabel}
                     </span>
                   </span>
-                  <span style={{ color: 'var(--text-faint)' }}>GROUNDED</span>
+                  <span className="text-[#7C7096]">INDEXED</span>
                 </div>
 
-                <p className="text-sm leading-[1.72]" style={{ color: 'var(--text-primary)' }}>
-                  {activeEntry.answer}
-                </p>
+                <p className="text-sm leading-[1.72] text-[#F7F4FA]">{activeEntry.answer}</p>
 
                 <div className="pt-1">
                   <button
@@ -161,8 +144,7 @@ export function KnowledgeBaseModal({
                       onJumpToProject(activeEntry.relatedProjectId, activeEntry.track)
                       onClose()
                     }}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider uppercase transition-opacity hover:opacity-90"
-                    style={{ backgroundColor: 'var(--accent-active)', color: '#110D1D' }}
+                    className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full bg-[#e0b1cb] px-4 py-1.5 font-mono text-[11px] font-semibold tracking-wider text-[#110D1D] uppercase transition-colors hover:bg-[#edd2e2]"
                   >
                     <span>{activeEntry.relatedProjectLabel}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />

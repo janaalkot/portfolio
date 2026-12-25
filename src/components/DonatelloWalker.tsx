@@ -8,8 +8,8 @@ interface DonatelloWalkerProps {
 
 const DONATELLO_QUOTES = [
   'Donatello approves this portfolio 🐢',
-  'Donatello vibe-checked the RAG pipeline 🐢💜',
-  'Donatello says: clean backends & warm croissants 🐢🥐',
+  'Donatello checked the RAG citations 🐢💜',
+  'Donatello says: clean APIs and warm croissants 🐢🥐',
   'Donatello is patrolling the microservices 🐢✨',
   'Donatello clocked 24fps on the timeline 🐢🎬',
 ] as const
@@ -20,7 +20,7 @@ export function DonatelloWalker({ onPet }: DonatelloWalkerProps) {
   const walkerRef = useRef<HTMLButtonElement>(null)
 
   const posXRef = useRef<number>(18)
-  const dirRef = useRef<1 | -1>(1) // 1 = walking right, -1 = walking left
+  const dirRef = useRef<1 | -1>(1)
   const maxXRef = useRef<number>(280)
   const isHoveredRef = useRef<boolean>(false)
   const turboUntilRef = useRef<number>(0)
@@ -33,14 +33,13 @@ export function DonatelloWalker({ onPet }: DonatelloWalkerProps) {
   const turboTimerRef = useRef<number | null>(null)
   const heartTimerRef = useRef<number | null>(null)
 
-  // Measure runway width responsively
   useEffect(() => {
     const el = trackRef.current
     if (!el) return
 
     const measure = () => {
       const width = el.getBoundingClientRect().width
-      maxXRef.current = Math.max(48, width - 56)
+      maxXRef.current = Math.max(48, width - 60)
       if (posXRef.current > maxXRef.current) {
         posXRef.current = maxXRef.current
       }
@@ -59,7 +58,6 @@ export function DonatelloWalker({ onPet }: DonatelloWalkerProps) {
     }
   }, [])
 
-  // Smooth 60fps turtle stroll loop
   useAnimationFrame((now, delta) => {
     if (prefersReducedMotion || !walkerRef.current) return
     if (isHoveredRef.current) return
@@ -90,7 +88,6 @@ export function DonatelloWalker({ onPet }: DonatelloWalkerProps) {
     setPetCount((c) => c + 1)
     onPet(DONATELLO_QUOTES[nextIdx])
 
-    // Trigger happy heart bubble & 3.2s turbo trot
     const burst = Date.now()
     setHeartBurstId(burst)
     turboUntilRef.current = performance.now() + 3200
@@ -108,30 +105,24 @@ export function DonatelloWalker({ onPet }: DonatelloWalkerProps) {
   }, [onPet, petCount])
 
   return (
-    <div className="mt-7 pt-4 hairline-t">
-      <div className="mb-1.5 flex items-center justify-between font-mono text-[10px] tracking-[0.13em] uppercase">
-        <span style={{ color: 'var(--text-faint)' }}>
-          DONATELLO&apos;S LANE // {isTurbo ? 'TURBO TROT 💜' : isHovered ? 'PAUSED · SAY HI' : 'ON PATROL'}
+    <div className="mt-7 border-t border-[#e0b1cb]/16 pt-4">
+      <div className="mb-1.5 flex items-center justify-between font-mono text-[10px] tracking-[0.13em] text-[#7C7096] uppercase">
+        <span>
+          DONATELLO&apos;S LANE //{' '}
+          {isTurbo ? 'TURBO TROT 💜' : isHovered ? 'PAUSED · SAY HI' : 'STROLLING'}
         </span>
-        <span style={{ color: 'var(--text-faint)' }}>
-          {petCount > 0 ? `PETS: ${String(petCount).padStart(2, '0')}` : 'CLICK 🐢'}
-        </span>
+        <span>{petCount > 0 ? `PETS: ${String(petCount).padStart(2, '0')}` : 'TAP 🐢'}</span>
       </div>
 
-      {/* Architectural Walking Track */}
       <div
         ref={trackRef}
-        className="relative h-11 w-full overflow-hidden rounded-full hairline-border px-2"
-        style={{ backgroundColor: 'var(--bg-canvas)' }}
+        className="relative h-12 w-full overflow-hidden rounded-full border border-[#e0b1cb]/16 bg-[#110D1D] px-2"
       >
-        {/* Subtle center dashed path line */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-4 top-1/2 -translate-y-1/2 border-b border-dashed opacity-25"
-          style={{ borderColor: 'var(--accent-active)' }}
+          className="pointer-events-none absolute inset-x-4 top-1/2 -translate-y-1/2 border-b border-dashed border-[#e0b1cb]/22"
         />
 
-        {/* Walking Donatello Button */}
         <button
           ref={walkerRef}
           id="footer-turtle-easter-egg"
@@ -146,11 +137,10 @@ export function DonatelloWalker({ onPet }: DonatelloWalkerProps) {
             setIsHovered(false)
           }}
           aria-label="Donatello the walking turtle — click to say hi"
-          title="Donatello 🐢 (Click me!)"
+          title="Donatello 🐢"
           style={{ transform: 'translate3d(18px, 0, 0)' }}
-          className="group absolute top-1/2 left-0 -mt-[18px] inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-2.5 will-change-transform focus-visible:outline-offset-2"
+          className="group absolute top-1/2 left-0 -mt-5 inline-flex h-10 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-full px-2.5 will-change-transform focus-visible:outline-offset-2"
         >
-          {/* Floating purple heart pop when petted */}
           <AnimatePresence>
             {heartBurstId && (
               <motion.span
@@ -167,25 +157,18 @@ export function DonatelloWalker({ onPet }: DonatelloWalkerProps) {
             )}
           </AnimatePresence>
 
-          {/* Subtle trailing footprints behind Donatello when walking right */}
           {facingRight && !prefersReducedMotion && (
             <span
               aria-hidden="true"
-              className="font-mono text-[10px] tracking-widest opacity-45 select-none"
-              style={{ color: 'var(--accent-active)' }}
+              className="font-mono text-[10px] tracking-widest text-[#e0b1cb]/45 select-none"
             >
               ··
             </span>
           )}
 
-          {/* Donatello Turtle Emoji — 🐢 natively faces LEFT, so scaleX(-1) faces RIGHT */}
           <span
             className={`inline-block text-xl leading-none select-none transition-transform duration-200 ${
-              isHovered
-                ? 'scale-125'
-                : isTurbo
-                  ? 'turtle-waddle-fast'
-                  : 'turtle-waddle'
+              isHovered ? 'scale-125' : isTurbo ? 'turtle-waddle-fast' : 'turtle-waddle'
             }`}
           >
             <span
@@ -196,12 +179,10 @@ export function DonatelloWalker({ onPet }: DonatelloWalkerProps) {
             </span>
           </span>
 
-          {/* Subtle trailing footprints behind Donatello when walking left */}
           {!facingRight && !prefersReducedMotion && (
             <span
               aria-hidden="true"
-              className="font-mono text-[10px] tracking-widest opacity-45 select-none"
-              style={{ color: 'var(--accent-active)' }}
+              className="font-mono text-[10px] tracking-widest text-[#e0b1cb]/45 select-none"
             >
               ··
             </span>

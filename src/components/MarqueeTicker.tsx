@@ -2,12 +2,12 @@ import { useAnimationFrame, useReducedMotion } from 'framer-motion'
 import { useRef } from 'react'
 
 const MARQUEE_ITEMS = [
-  'RAG & APPLIED AI',
+  'RAG & PYTHON AI',
   '.NET 10 & SPRING CLOUD',
   'PYTORCH VISION',
-  'MOTION & 3D FILM',
-  'FL STUDIO SOUND',
-  'PRODUCT CRAFT',
+  'MOTION & 3D SHORTS',
+  'FL STUDIO AUDIO',
+  'REACT & TYPESCRIPT',
 ] as const
 
 export function MarqueeTicker() {
@@ -39,18 +39,14 @@ export function MarqueeTicker() {
       className="flex shrink-0 items-center gap-7 pr-7 sm:gap-10 sm:pr-10"
     >
       {MARQUEE_ITEMS.map((item, idx) => (
-        <span key={`${groupKey}-${item}-${idx}`} className="inline-flex items-center gap-7 sm:gap-10">
-          <span
-            className="font-syne text-xs font-bold tracking-[0.16em] uppercase sm:text-sm"
-            style={{ color: 'var(--text-primary)' }}
-          >
+        <span
+          key={`${groupKey}-${item}-${idx}`}
+          className="inline-flex items-center gap-7 sm:gap-10"
+        >
+          <span className="font-syne text-xs font-bold tracking-[0.16em] text-[#F7F4FA]/90 uppercase sm:text-sm">
             {item}
           </span>
-          <span
-            className="text-sm"
-            style={{ color: 'var(--accent-active)' }}
-            aria-hidden="true"
-          >
+          <span className="text-sm text-[#e0b1cb]" aria-hidden="true">
             ✦
           </span>
         </span>
@@ -60,15 +56,14 @@ export function MarqueeTicker() {
 
   return (
     <div
-      aria-label="Core disciplines"
+      aria-label="Core engineering and creative areas"
       onMouseEnter={() => {
         isHoveredRef.current = true
       }}
       onMouseLeave={() => {
         isHoveredRef.current = false
       }}
-      className="relative w-full overflow-hidden hairline-b py-3.5 select-none"
-      style={{ backgroundColor: 'var(--bg-surface)' }}
+      className="relative w-full overflow-hidden border-b border-[#e0b1cb]/16 bg-[#231942] py-3.5 select-none"
     >
       <div ref={trackRef} className="flex w-max will-change-transform">
         <div className="flex shrink-0">

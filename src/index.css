@@ -8,7 +8,7 @@
   --color-ink: #F7F4FA;
   --color-muted: #A99FBE;
   --color-hairline: rgba(224, 177, 203, 0.16);
-  --color-hairline-strong: rgba(224, 177, 203, 0.3);
+  --color-hairline-strong: rgba(224, 177, 203, 0.32);
 
   --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
   --font-editorial: "Syne", "Plus Jakarta Sans", system-ui, sans-serif;
@@ -17,23 +17,18 @@
 }
 
 @layer base {
-  :root,
-  [data-theme="dark"] {
+  :root {
     color-scheme: dark;
     --bg-canvas: #110D1D;
     --bg-recessed: #171128;
     --bg-surface: #231942;
     --bg-elevated: #2b1f50;
-    --bg-rail: rgba(23, 17, 40, 0.86);
+    --bg-rail: rgba(23, 17, 40, 0.9);
     --accent-lilac: #e0b1cb;
-    --track-all: #e0b1cb;
-    --track-ai: #e0b1cb;
-    --track-swe: #c5b8f8;
-    --track-motion: #f2c6b8;
     --accent-active: #e0b1cb;
     --text-primary: #F7F4FA;
     --text-muted: #A99FBE;
-    --text-faint: #776B92;
+    --text-faint: #7C7096;
     --border-hairline: rgba(224, 177, 203, 0.16);
     --border-strong: rgba(224, 177, 203, 0.34);
     --heat-0: #1a132d;
@@ -43,34 +38,9 @@
     --heat-4: #e0b1cb;
   }
 
-  [data-theme="light"] {
-    color-scheme: light;
-    --bg-canvas: #F6F3F9;
-    --bg-recessed: #EDE7F4;
-    --bg-surface: #FFFFFF;
-    --bg-elevated: #FAF8FC;
-    --bg-rail: rgba(246, 243, 249, 0.92);
-    --accent-lilac: #8E3F6F;
-    --track-all: #8E3F6F;
-    --track-ai: #8E3F6F;
-    --track-swe: #56439E;
-    --track-motion: #A84C3A;
-    --accent-active: #8E3F6F;
-    --text-primary: #171128;
-    --text-muted: #5A4E74;
-    --text-faint: #877BA1;
-    --border-hairline: rgba(35, 25, 66, 0.13);
-    --border-strong: rgba(35, 25, 66, 0.28);
-    --heat-0: #E6DFEE;
-    --heat-1: #D4BBD6;
-    --heat-2: #BC8FB9;
-    --heat-3: #A46596;
-    --heat-4: #8E3F6F;
-  }
-
   html {
-    background-color: var(--bg-canvas);
-    color: var(--text-primary);
+    background-color: #110D1D;
+    color: #F7F4FA;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
@@ -80,12 +50,10 @@
   }
 
   body {
-    background-color: var(--bg-canvas);
-    color: var(--text-primary);
-    /* clip (not hidden) keeps position: sticky working while blocking sideways scroll */
+    background-color: #110D1D;
+    color: #F7F4FA;
     overflow-x: clip;
     min-height: 100vh;
-    transition: background-color 0.28s ease, color 0.28s ease;
   }
 
   h1, h2, h3, h4 {
@@ -99,23 +67,22 @@
   }
 
   :focus-visible {
-    outline: 1px solid var(--accent-active);
+    outline: 1px solid #e0b1cb;
     outline-offset: 3px;
   }
 }
 
-/* Display Syne utility for kinetic Carbon editorial headers */
 .font-syne {
   font-family: var(--font-editorial);
 }
 
-/* Subtle film-grain overlay at 0.035 opacity */
+/* Subtle matte film-grain overlay at 0.032 opacity */
 .noise-overlay {
   position: fixed;
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.035;
+  opacity: 0.032;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 180px 180px;
@@ -123,26 +90,26 @@
 
 /* Crisp 1px architectural hairline rules */
 .hairline-border {
-  border: 1px solid var(--border-hairline);
+  border: 1px solid rgba(224, 177, 203, 0.16);
 }
 
 .hairline-t {
-  border-top: 1px solid var(--border-hairline);
+  border-top: 1px solid rgba(224, 177, 203, 0.16);
 }
 
 .hairline-b {
-  border-bottom: 1px solid var(--border-hairline);
+  border-bottom: 1px solid rgba(224, 177, 203, 0.16);
 }
 
 .hairline-r {
-  border-right: 1px solid var(--border-hairline);
+  border-right: 1px solid rgba(224, 177, 203, 0.16);
 }
 
-/* Editorial studio backdrop for portrait card */
+/* Matte studio backdrop for portrait card */
 .portrait-studio-surface {
   background-color: #231942;
   background-image:
-    radial-gradient(84% 76% at 52% 36%, rgba(224, 177, 203, 0.18) 0%, rgba(35, 25, 66, 0.82) 56%, rgba(17, 13, 29, 0.98) 100%);
+    radial-gradient(84% 76% at 52% 36%, rgba(224, 177, 203, 0.15) 0%, rgba(35, 25, 66, 0.84) 56%, rgba(17, 13, 29, 0.98) 100%);
 }
 
 /* Technical metadata tag styling */
@@ -169,7 +136,7 @@
   animation: soundwavePulse 1.25s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
-/* Rotating circular sticker badge */
+/* Rotating circular #e0b1cb sticker badge */
 @keyframes stickerSpin {
   from {
     transform: rotate(0deg);
@@ -201,14 +168,14 @@
   animation: turtleWaddle 0.24s ease-in-out infinite;
 }
 
-/* Oversized Footer "LET'S TALK" smooth accent hover fill sweep */
+/* Oversized Footer "LET'S TALK" smooth #e0b1cb hover fill sweep */
 .lets-talk-heading {
   background-image: linear-gradient(
     90deg,
-    var(--accent-active) 0%,
-    var(--accent-active) 50%,
-    var(--text-primary) 50.1%,
-    var(--text-primary) 100%
+    #e0b1cb 0%,
+    #e0b1cb 50%,
+    #F7F4FA 50.1%,
+    #F7F4FA 100%
   );
   background-size: 202% 100%;
   background-position: 100% 0;
@@ -230,16 +197,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-canvas);
+  background: #110D1D;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(224, 177, 203, 0.26);
+  background: rgba(224, 177, 203, 0.24);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(224, 177, 203, 0.46);
+  background: rgba(224, 177, 203, 0.44);
 }
 
 @media (prefers-reduced-motion: reduce) {
