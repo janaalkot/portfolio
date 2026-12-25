@@ -247,7 +247,7 @@ export function SelectedWorkSection() {
                           <div>
                             <div className="flex flex-wrap items-center gap-2.5">
                               <span className="meta-mono text-[#e0b1cb]">
-                                Problem → Engineered Solution
+                                Problem → Solution
                               </span>
                               {project.uiDesignedByMe && (
                                 <span className="inline-flex items-center rounded-full border border-[#e0b1cb]/25 bg-[#110D1D]/75 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.1em] text-[#e0b1cb] uppercase">

@@ -24,7 +24,7 @@ export function AboutExperienceSection() {
           id="about-heading"
           className="font-syne mt-3 max-w-4xl text-3xl font-extrabold tracking-[-0.035em] text-[#F7F4FA] sm:text-5xl"
         >
-          {PROFILE.aboutLead.trim()}
+          {PROFILE.aboutLead}
         </h2>
       </motion.div>
 
@@ -65,7 +65,7 @@ export function AboutExperienceSection() {
             <div className="min-w-0">
               <div className="meta-mono text-[#e0b1cb]">Engineering Ethos</div>
               <p className="mt-1 text-sm font-medium text-[#F7F4FA]">
-                Deterministic domain logic underneath; calm, tactile clarity on top.
+                Make it correct first. Then make it feel good.
               </p>
             </div>
           </div>
@@ -128,7 +128,7 @@ export function AboutExperienceSection() {
       >
         <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
           <span className="meta-mono text-[#e0b1cb]">Off the Clock // Creative Outlets</span>
-          <span className="meta-mono text-[#A99FBE]">What keeps the craft sharp after commits</span>
+          <span className="meta-mono text-[#A99FBE]">What I do after the last commit</span>
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -155,7 +155,7 @@ export function AboutExperienceSection() {
                       height: `${restHeight}%`,
                       transitionDelay: `${barIdx * 35}ms`,
                     }}
-                    className="w-[2.5px] origin-bottom rounded-full bg-[#e0b1cb]/45 transition-all duration-300 group-hover:animate-pulse group-hover:scale-y-110 group-hover:bg-[#e0b1cb]"
+                    className="w-[2.5px] origin-bottom rounded-full bg-[#e0b1cb]/45 transition-all duration-300 group-hover:animate-pulse group-hover:scale-y-110 motion-reduce:group-hover:animate-none group-hover:bg-[#e0b1cb]"
                   />
                 ))}
               </div>
@@ -166,7 +166,7 @@ export function AboutExperienceSection() {
                 FL Studio &amp; Music Production
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-[#A99FBE]">
-                Arranging synths, percussive grooves, and clean mixdowns inside the piano roll.
+                Making beats, layering synths, and fussing over the mix way longer than I should.
               </p>
             </div>
           </div>
@@ -194,7 +194,7 @@ export function AboutExperienceSection() {
                 Video Editing &amp; 3D Storytelling
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-[#A99FBE]">
-                Pacing cuts, camera arcs, and spatial keyframes where timing does the talking.
+                Cutting videos and animating 3D scenes. Timing is everything, same as in UI.
               </p>
             </div>
           </div>
@@ -220,7 +220,7 @@ export function AboutExperienceSection() {
                 Baking from Scratch
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-[#A99FBE]">
-                Exact gram ratios, fermentation patience, and offline debugging you can actually share.
+                Weighing flour to the gram and debugging recipes. The only bugs you get to eat.
               </p>
             </div>
           </div>

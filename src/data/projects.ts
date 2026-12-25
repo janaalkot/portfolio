@@ -64,12 +64,12 @@ export const PROFILE = {
   location: 'Cairo, Egypt',
   availability: 'Available for opportunities',
   shortBio:
-    'I architect resilient backends and grounded AI pipelines that keep their composure when real traffic hits—paired with a designer’s eye for motion, typography, and software that feels effortless.',
+    'I build backends that stay calm under real traffic and AI systems that show their sources. I also care a lot about how the result looks, moves, and feels to use.',
   aboutLead:
-    ' Rigorous backend architecture underneath; human-first craft, motion, and storytelling on the surface.',
+    'Solid engineering underneath. Thoughtful design on top.',
   aboutParagraphs: [
-    'By training, I live deep in Clean Architecture .NET services, Spring Cloud microservices, and retrieval-augmented AI systems—making sure vector pipelines stay grounded in real citations, latency budgets hold firm, and domain boundaries stay clean.',
-    'By instinct, I care just as much about what happens after the API responds. Whether I am tuning an LLM evaluation harness or shaving 40ms off an interaction curve, I build software meant to be trusted by engineers and genuinely enjoyed by humans.',
+    'Most of my days go into .NET services, Spring Cloud microservices, and RAG systems. I like clear boundaries, honest citations, and APIs that answer fast.',
+    'I care just as much about what happens after the API responds. Some days that means testing an LLM against a stubborn eval set. Other days it means shaving 40ms off an animation. Either way, I want engineers to trust it and people to enjoy using it.',
   ],
   // Update to ganaashraf2512006@gmail.com whenever ready for live mail delivery
   email: 'ganaashraf2512006@email.com',
@@ -94,7 +94,7 @@ export const PROJECTS: EngineeringProject[] = [
     category: 'AI',
     categoryLabel: 'AI · RAG Systems',
     problemSolution:
-      'Static keyword search buried critical engineering lessons across fragmented PDFs and internal docs. Architected a hybrid dense-sparse RAG pipeline with grounded inline citations and Clean Architecture APIs.',
+      'Useful engineering lessons were lost in scattered PDFs that keyword search couldn’t find. I built a hybrid search RAG platform that answers questions and cites the exact source passage.',
     architectureNote: 'Hybrid BM25 + Vector Retrieval · Versioned JWT API',
     techStack: ['.NET 10', 'FastAPI', 'LangChain', 'ChromaDB', 'React', 'TypeScript'],
     uiDesignedByMe: true,
@@ -108,7 +108,7 @@ export const PROJECTS: EngineeringProject[] = [
     category: 'AI',
     categoryLabel: 'AI · Agents',
     problemSolution:
-      'On-call teams lose crucial recovery minutes correlating noisy stack traces against recent deployments. Built a stateful LangGraph agent pipeline that cross-references logs, git diffs, and runbooks into verifiable root-cause briefs.',
+      'On-call engineers waste time matching stack traces to recent deploys by hand. I built a LangGraph agent that reads logs, git diffs, and runbooks, then writes a root-cause brief you can check.',
     architectureNote: 'Stateful Tool Graph · Deterministic Eval Harness',
     techStack: ['Python', 'LangGraph', 'FastAPI', 'PostgreSQL', 'pgvector', 'Docker'],
     githubUrl: 'https://github.com/janaalkot',
@@ -120,7 +120,7 @@ export const PROJECTS: EngineeringProject[] = [
     category: 'Software',
     categoryLabel: 'Software · Microservices',
     problemSolution:
-      'Monolithic ticketing backends bottleneck under concurrent booking bursts and cross-domain auth rules. Engineered an isolated Spring Cloud microservices architecture with API Gateway routing, Eureka discovery, and stateless RBAC.',
+      'A single ticketing backend slows down when everyone books at once. I split it into Spring Cloud services behind an API Gateway, with Eureka discovery and stateless role-based auth.',
     architectureNote: 'Service Discovery · AOP Telemetry & Gateway Security',
     techStack: ['Java 17', 'Spring Boot 3', 'Spring Cloud', 'MySQL', 'JWT', 'Docker'],
     githubUrl: 'https://github.com/janaalkot/Eventify',
@@ -132,8 +132,8 @@ export const PROJECTS: EngineeringProject[] = [
     category: 'Software',
     categoryLabel: 'Software · SaaS',
     problemSolution:
-      'Frontend and backend teams drift out of sync when OpenAPI specs and database schemas evolve separately. Built a full-stack contract workspace featuring AST breaking-change detection and automated TypeScript client generation.',
-    architectureNote: 'Zero-Drift AST Diffing · Real-Time Collaborative Specs',
+      'Frontend and backend teams drift apart when API specs and schemas change separately. I built a shared workspace that flags breaking changes and generates typed TypeScript clients.',
+    architectureNote: 'AST Diffing · Live Collaborative Specs',
     techStack: ['TypeScript', 'React', 'ASP.NET Core', 'PostgreSQL', 'Redis', 'Tailwind CSS'],
     uiDesignedByMe: true,
     liveUrl: 'https://github.com/janaalkot',
@@ -146,7 +146,7 @@ export const PROJECTS: EngineeringProject[] = [
     category: 'AI',
     categoryLabel: 'AI · Vision',
     problemSolution:
-      'Manual visual QA misses micro-surface anomalies while introducing inconsistent human fatigue thresholds. Deployed an INT8-quantized ONNX inference pipeline streaming calibrated anomaly heatmaps over WebSockets at 45 FPS.',
+      'Manual inspection misses tiny surface defects, especially late in a shift. I shipped a quantized ONNX model that streams defect heatmaps over WebSockets at 45 FPS.',
     architectureNote: '45 FPS INT8 Inference · Calibrated Anomaly Heatmaps',
     techStack: ['Python', 'PyTorch', 'ONNX Runtime', 'OpenCV', 'WebSockets', 'React'],
     liveUrl: 'https://github.com/janaalkot',
@@ -159,7 +159,7 @@ export const PROJECTS: EngineeringProject[] = [
     category: 'Software',
     categoryLabel: 'Software · Backend',
     problemSolution:
-      'Out-of-order payment webhooks frequently cause duplicate postings and race conditions in SaaS billing ledgers. Designed a double-entry ledger service with transactional outbox workers, dead-letter replay, and an audit console.',
+      'Payment webhooks that arrive out of order can post the same charge twice. I built a double-entry ledger with an outbox, safe replays, and an audit console to see what happened.',
     architectureNote: 'Transactional Outbox · Deterministic Event Replay',
     techStack: ['C#', '.NET', 'EF Core', 'SQL Server', 'RabbitMQ', 'xUnit'],
     uiDesignedByMe: true,
@@ -172,7 +172,7 @@ export const CAPABILITIES: CapabilityGroup[] = [
     index: '01',
     discipline: 'AI & Machine Learning',
     summary:
-      'Production-minded AI pipelines focused on retrieval accuracy, deterministic tool orchestration, and measurable evaluation rather than brittle prompt demos.',
+      'AI that holds up outside a demo. I focus on good retrieval, predictable tool use, and evals that tell me when something breaks.',
     areas: [
       {
         label: 'LLM Orchestration & RAG',
@@ -192,7 +192,7 @@ export const CAPABILITIES: CapabilityGroup[] = [
     index: '02',
     discipline: 'Software Engineering',
     summary:
-      'Cleanly layered backend systems paired with responsive, high-contrast interfaces engineered for maintainability, strict typing, and low latency.',
+      'Backends with clear layers and strict types, plus fast interfaces people can actually read.',
     areas: [
       {
         label: 'Backend & Architecture',
@@ -217,10 +217,10 @@ export const EXPERIENCE: ExperienceItem[] = [
     organization: 'Knowledge Systems & Applied AI',
     location: 'Cairo, EG',
     description:
-      'Engineered an end-to-end Knowledge Base Management and semantic RAG platform uniting a Clean Architecture .NET backend, React/TypeScript workspace, and FastAPI + LangChain vector service.',
+      'Built a knowledge base and RAG platform end to end: a .NET backend, a React/TypeScript workspace, and a FastAPI + LangChain search service.',
     highlights: [
-      'Implemented versioned REST endpoints, JWT role authorization, and structured PDF/lesson ingestion.',
-      'Designed the operator UI and citation UX to surface source confidence without visual clutter.',
+      'Wrote versioned REST endpoints, JWT role auth, and the PDF and lesson import pipeline.',
+      'Designed the main UI and the citation view, so users can see how sure the system is without extra noise.',
     ],
   },
   {
@@ -229,10 +229,10 @@ export const EXPERIENCE: ExperienceItem[] = [
     organization: 'Selected Engineering & Product Projects',
     location: 'Cairo, EG',
     description:
-      'Architected distributed backend microservices, relational data platforms, and component-driven web interfaces from initial system specification through deployment.',
+      'Took projects from first spec to deployment: microservices, relational databases, and component-based web apps.',
     highlights: [
-      'Built Spring Cloud microservices with Eureka service discovery, API Gateway routing, and AOP observability.',
-      'Bridged Figma design tokens directly into accessible, strictly typed React + Tailwind component libraries.',
+      'Built Spring Cloud services with Eureka discovery, gateway routing, and AOP logging.',
+      'Turned Figma design tokens into accessible, typed React + Tailwind components.',
     ],
   },
   {
@@ -241,9 +241,9 @@ export const EXPERIENCE: ExperienceItem[] = [
     organization: 'Faculty of Computers & Artificial Intelligence',
     location: 'Egypt',
     description:
-      'Senior-year undergraduate grounding applied engineering in algorithms, data structures, compiler construction, database internals, and evolutionary/AI search.',
+      'Senior year. Favorite courses so far: algorithms, compilers, database internals, and AI search.',
     highlights: [
-      'Built handwritten lexical scanners, recursive-descent parsers, and functional domain engines in Java, F#, and Python.',
+      'Wrote scanners, recursive-descent parsers, and small functional engines by hand in Java, F#, and Python.',
     ],
   },
 ]
@@ -256,19 +256,19 @@ export const DESIGN_CASE_STUDIES: DesignCaseStudy[] = [
     id: 'aethel-semantic-workspace',
     index: '01',
     title: 'Aethel — Semantic Research & RAG Workspace',
-    subtitle: 'Designing trust and verifiable provenance for AI-assisted technical synthesis.',
+    subtitle: 'An AI research tool where every claim links back to its source.',
     year: '2026',
     role: 'Lead Product Designer & Design Engineer',
     platform: 'Web Application · Desktop-First SaaS',
     previewImage: '/images/design/aethel-rag.jpg',
     previewAlt: 'Aethel semantic research workspace interface showing split-pane document editor and citation graph',
     summary:
-      'Most AI research tools trap users in linear chat threads where claims cannot be audited against primary literature. Aethel reframes RAG around a calm manuscript canvas paired with a live semantic provenance inspector.',
+      'Most AI research tools keep you in a chat thread where you can’t check claims against the papers. Aethel puts a quiet writing canvas next to a panel that shows where each claim came from.',
     deliverables: ['Information Architecture', 'Interaction Model', 'Token System', 'React Prototype'],
     processHighlights: [
       {
         phase: '01 / Framing',
-        title: 'Eliminating Chat Fatigue',
+        title: 'Getting Out of the Chat Box',
         detail:
           'Contextual inquiry with 14 researchers showed 70% of verification time was spent cross-checking cited passages across tabs.',
       },
@@ -276,13 +276,13 @@ export const DESIGN_CASE_STUDIES: DesignCaseStudy[] = [
         phase: '02 / System Craft',
         title: 'Bi-Directional Footnote Anchors',
         detail:
-          'Replaced floating AI popovers with inline editorial reference markers [12] synchronized directly to confidence-scored source cards.',
+          'Swapped floating AI popovers for inline footnotes [12] that link straight to source cards with confidence scores.',
       },
       {
         phase: '03 / Outcome',
         title: 'Sub-3s Citation Verification',
         detail:
-          'Reduced source-audit friction from multi-tab searches to a single hover/focus state while preserving long-form reading calm.',
+          'Checking a source went from hunting across tabs to a single hover, without breaking up long reads.',
       },
     ],
     figmaUrl: 'https://www.behance.net/jinashraf',
@@ -292,33 +292,33 @@ export const DESIGN_CASE_STUDIES: DesignCaseStudy[] = [
     id: 'meridian-token-ops',
     index: '02',
     title: 'Meridian — Design Token & Treasury Console',
-    subtitle: 'Swiss typographic precision for high-density operational telemetry and multi-brand governance.',
+    subtitle: 'A dense ops console that stays readable, plus the token system behind it.',
     year: '2025',
     role: 'UI/UX Designer · Design Systems Architecture',
     platform: 'Enterprise Console · Design System',
     previewImage: '/images/design/meridian-ops.jpg',
     previewAlt: 'Meridian operations console featuring stepped metric charts and structured tabular token governance',
     summary:
-      'High-density operational dashboards often collapse into rainbow chart visual noise. Meridian applies strict Swiss tabular hierarchy, stepped time-series geometry, and restrained semantic accents so anomalies stand out immediately.',
+      'Busy dashboards often turn into rainbow noise. Meridian uses strict tables, stepped charts, and very few accent colors, so problems stand out right away.',
     deliverables: ['Design Token Taxonomy', 'Data Visualization Specs', 'WCAG AAA Contrast Audit'],
     processHighlights: [
       {
         phase: '01 / Audit',
         title: 'Hierarchy Through Restraint',
         detail:
-          'Stripped 11 competing status colors down to a disciplined 3-tier tonal scale reserved exclusively for actionable state shifts.',
+          'Cut 11 competing status colors down to 3 tones, used only when someone needs to act.',
       },
       {
         phase: '02 / Typography',
         title: 'Monospace Tabular Alignment',
         detail:
-          'Paired tight editorial headings with aligned JetBrains Mono figures so operators scan 1,000+ rows without horizontal eye drift.',
+          'Used aligned JetBrains Mono numbers so operators can scan 1,000+ rows without losing their place.',
       },
       {
         phase: '03 / Handoff',
         title: '1:1 CSS Variable Parity',
         detail:
-          'Authored semantic Figma variable collections mirroring production CSS custom properties for zero-ambiguity engineering handoff.',
+          'Built Figma variables that match the production CSS variables one to one, so handoff has no guesswork.',
       },
     ],
     figmaUrl: 'https://www.behance.net/jinashraf',
@@ -328,27 +328,27 @@ export const DESIGN_CASE_STUDIES: DesignCaseStudy[] = [
     id: 'synapse-clinical-workflow',
     index: '03',
     title: 'Synapse — Diagnostic Scheduling & Triage Matrix',
-    subtitle: 'Zero-clutter multi-modality clinical coordination built for time-critical radiology teams.',
+    subtitle: 'Scheduling and triage for radiology teams who can’t afford delays.',
     year: '2025',
     role: 'Product Designer · UX Research & Prototyping',
     platform: 'Clinical Web Platform · 1440px+ Workstation',
     previewImage: '/images/design/synapse-clinical.jpg',
     previewAlt: 'Synapse clinical diagnostic scheduling matrix with intake queue, modality timeline, and protocol inspector',
     summary:
-      'Radiology coordinators juggle emergency add-ons, prep protocols, and scanner occupancy across legacy spreadsheets. Synapse unifies intake triage, live modality timelines, and step-by-step protocol checklists on a single non-scrolling viewport.',
+      'Radiology coordinators track emergency add-ons, prep steps, and scanner time across old spreadsheets. Synapse puts intake, live scanner timelines, and protocol checklists on one screen.',
     deliverables: ['Workflow Mapping', 'Timeline Matrix UI', 'Interactive Figma Prototype', 'Usability Testing'],
     processHighlights: [
       {
         phase: '01 / Discovery',
         title: 'Cognitive Load Under Triage',
         detail:
-          'Mapped handoff bottlenecks between intake nurses and scan technologists to surface prep blockers before room turnover.',
+          'Mapped the handoffs between intake nurses and technologists to catch prep problems before a room frees up.',
       },
       {
         phase: '02 / Spatial Grid',
         title: 'Three-Pane Persistent Context',
         detail:
-          'Anchored patient queue, live temporal scan lanes, and active protocol inspector simultaneously—eliminating modal context loss.',
+          'Kept the patient queue, scan timeline, and protocol panel visible together, so nobody loses context in a modal.',
       },
       {
         phase: '03 / Validation',

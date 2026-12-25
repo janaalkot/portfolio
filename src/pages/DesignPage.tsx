@@ -117,9 +117,9 @@ export function DesignPage() {
               className="lg:col-span-4"
             >
               <p className="text-sm leading-[1.75] text-[#A99FBE] sm:text-[15px]">
-                A curated UI/UX archive by <strong className="font-medium text-[#F7F4FA]">{PROFILE.name}</strong>.
-                Because I also engineer production frontends and AI backends, my design work prioritizes
-                information density, token parity, and zero-friction interaction states.
+                UI/UX work by <strong className="font-medium text-[#F7F4FA]">{PROFILE.name}</strong>. I also
+                build the frontends and backends behind screens like these, so I design for real data,
+                real edge cases, and a clean handoff to code.
               </p>
             </motion.div>
           </div>

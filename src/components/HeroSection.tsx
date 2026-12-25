@@ -182,8 +182,8 @@ export function HeroSection() {
               transition={{ duration: 0.72, delay: 0.36, ease: EDITORIAL_EASE }}
               className="max-w-xl text-base leading-[1.76] text-[#A99FBE] sm:text-[1.1rem]"
             >
-              I&apos;m <strong className="font-semibold text-[#F7F4FA]">{PROFILE.name}</strong> — a{' '}
-              <span className="text-[#F7F4FA]">{PROFILE.title}</span>. {PROFILE.shortBio}
+              I&apos;m <strong className="font-semibold text-[#F7F4FA]">{PROFILE.name}</strong>, a{' '}
+              <span className="text-[#F7F4FA]">{PROFILE.title}</span> in Cairo. {PROFILE.shortBio}
             </motion.p>
 
             {/* Magnetic Primary CTA Buttons */}

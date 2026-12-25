@@ -1,5 +1,6 @@
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { EDITORIAL_EASE } from '../lib/motion'
 
 export function CustomCursor() {
@@ -9,6 +10,17 @@ export function CustomCursor() {
   const [cursorLabel, setCursorLabel] = useState<string | null>(null)
   const [isHoveringInteractive, setIsHoveringInteractive] = useState(false)
   const [isPressed, setIsPressed] = useState(false)
+  // Ref mirror so the global listeners don't re-subscribe every time visibility flips
+  const isVisibleRef = useRef(false)
+  const { pathname } = useLocation()
+  const [lastPathname, setLastPathname] = useState(pathname)
+
+  // Clear any label left behind by an element that unmounted during navigation
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname)
+    setCursorLabel(null)
+    setIsHoveringInteractive(false)
+  }
 
   const pointerX = useMotionValue(-100)
   const pointerY = useMotionValue(-100)
@@ -30,7 +42,8 @@ export function CustomCursor() {
     const handlePointerMove = (event: MouseEvent) => {
       pointerX.set(event.clientX)
       pointerY.set(event.clientY)
-      if (!isVisible) {
+      if (!isVisibleRef.current) {
+        isVisibleRef.current = true
         setIsVisible(true)
       }
     }
@@ -54,8 +67,20 @@ export function CustomCursor() {
 
     const handleMouseDown = () => setIsPressed(true)
     const handleMouseUp = () => setIsPressed(false)
-    const handleMouseLeaveWindow = () => setIsVisible(false)
-    const handleMouseEnterWindow = () => setIsVisible(true)
+    const resetHoverState = () => {
+      setCursorLabel(null)
+      setIsHoveringInteractive(false)
+      setIsPressed(false)
+    }
+    const handleMouseLeaveWindow = () => {
+      isVisibleRef.current = false
+      setIsVisible(false)
+      resetHoverState()
+    }
+    const handleMouseEnterWindow = () => {
+      isVisibleRef.current = true
+      setIsVisible(true)
+    }
 
     window.addEventListener('mousemove', handlePointerMove, { passive: true })
     window.addEventListener('mouseover', handlePointerOver, { passive: true })
@@ -63,6 +88,7 @@ export function CustomCursor() {
     window.addEventListener('mouseup', handleMouseUp, { passive: true })
     document.documentElement.addEventListener('mouseleave', handleMouseLeaveWindow)
     document.documentElement.addEventListener('mouseenter', handleMouseEnterWindow)
+    window.addEventListener('blur', resetHoverState)
 
     return () => {
       window.removeEventListener('mousemove', handlePointerMove)
@@ -71,8 +97,11 @@ export function CustomCursor() {
       window.removeEventListener('mouseup', handleMouseUp)
       document.documentElement.removeEventListener('mouseleave', handleMouseLeaveWindow)
       document.documentElement.removeEventListener('mouseenter', handleMouseEnterWindow)
+      window.removeEventListener('blur', resetHoverState)
     }
-  }, [isFinePointer, isVisible, pointerX, pointerY, prefersReducedMotion])
+  }, [isFinePointer, pointerX, pointerY, prefersReducedMotion])
+
+
 
   if (!isFinePointer || prefersReducedMotion) {
     return null

@@ -27,8 +27,7 @@ export function CapabilitiesSection() {
           </h2>
         </div>
         <p className="max-w-md text-sm leading-relaxed text-[#A99FBE]">
-          Production-minded AI pipelines paired with strictly typed, cleanly layered backend and
-          frontend engineering—zero progress-bar theatre.
+          The tools I reach for and actually ship with. No skill bars, just the list.
         </p>
       </motion.div>
 

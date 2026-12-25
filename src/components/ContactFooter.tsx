@@ -125,8 +125,8 @@ export function ContactFooter({ includeBehance = false }: ContactFooterProps) {
           </button>
 
           <p className="mt-5 max-w-xl text-sm leading-[1.76] text-[#A99FBE] sm:text-base">
-            Hiring for a Software or AI Engineering role—or building a product that deserves solid
-            architecture and real design craft? Grab my email in one click.
+            Hiring a Software or AI Engineer? Building something that needs a sturdy backend and a
+            good-looking front? Click the heading to copy my email. I reply fast.
           </p>
         </div>
 
@@ -206,7 +206,7 @@ export function ContactFooter({ includeBehance = false }: ContactFooterProps) {
                   : undefined
               }
               transition={{ duration: 0.48, ease: EDITORIAL_EASE }}
-              className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-[#A99FBE]/40 transition-colors duration-250 hover:bg-[#110D1D]/70 hover:text-[#e0b1cb]"
+              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-[#A99FBE]/40 transition-colors duration-250 hover:bg-[#110D1D]/70 hover:text-[#e0b1cb]"
             >
               <MinimalTurtleIcon />
             </motion.button>

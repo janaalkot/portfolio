@@ -35,12 +35,14 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
   }
 
   body {
     background-color: #110D1D;
     color: #F7F4FA;
-    overflow-x: hidden;
+    /* clip (not hidden) keeps position: sticky working while blocking sideways scroll */
+    overflow-x: clip;
     min-height: 100vh;
   }
 
