@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, Command, FileText, Menu, Volume2, VolumeX, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import {
@@ -59,6 +59,7 @@ export function StudioSidebar({
   onOpenResumeModal,
 }: StudioSidebarProps) {
   const lens = TRACK_LENSES[activeTrack]
+  const prefersReducedMotion = useReducedMotion()
   const [cairoClock, setCairoClock] = useState<string>(() => formatCairoClock())
   const [timecode, setTimecode] = useState<string>('00:00:00:00')
   const [activeSection, setActiveSection] = useState<string>('timeline')
@@ -104,6 +105,7 @@ export function StudioSidebar({
   }, [])
 
   useEffect(() => {
+    if (prefersReducedMotion) return
     const target = lens.roleReadout
     let frame = 0
     const totalFrames = 12
@@ -125,7 +127,9 @@ export function StudioSidebar({
     }, 24)
 
     return () => window.clearInterval(interval)
-  }, [lens.roleReadout])
+  }, [lens.roleReadout, prefersReducedMotion])
+
+  const displayedRole = prefersReducedMotion ? lens.roleReadout : scrambledRole
 
   const projectCount =
     activeTrack === 'all'
@@ -283,7 +287,7 @@ export function StudioSidebar({
                   id="rail-scrambled-role"
                   className="truncate font-mono text-[10.5px] font-medium tracking-[0.12em] text-[#e0b1cb]"
                 >
-                  {scrambledRole}
+                  {displayedRole}
                 </div>
               </div>
             </a>
@@ -342,7 +346,7 @@ export function StudioSidebar({
             </div>
 
             <p className="text-xs leading-relaxed text-[#A99FBE]">
-              Updates automatically when you switch tracks, or browse all 4 versions.
+              Syncs with the active track, or browse all 4 editions.
             </p>
 
             <div className="flex items-center gap-2">

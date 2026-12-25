@@ -127,12 +127,9 @@ export function KnowledgeBaseModal({
                 <div className="flex items-center justify-between font-mono text-[10.5px]">
                   <span className="inline-flex items-center gap-1.5 tracking-wider text-[#e0b1cb] uppercase">
                     <Sparkles className="h-3 w-3" />
-                    <span>
-                      MATCH {activeEntry.matchScore} ·{' '}
-                      {TRACK_LENSES[activeEntry.track].shortLabel}
-                    </span>
+                    <span>TOPIC · {TRACK_LENSES[activeEntry.track].shortLabel}</span>
                   </span>
-                  <span className="text-[#7C7096]">INDEXED</span>
+                  <span className="text-[#7C7096]">KBM QUICK INDEX</span>
                 </div>
 
                 <p className="text-sm leading-[1.72] text-[#F7F4FA]">{activeEntry.answer}</p>

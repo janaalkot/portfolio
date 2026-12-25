@@ -52,15 +52,21 @@ export function HomePage() {
     [expandedProjectId],
   )
 
-  const handleSelectClip = useCallback((project: EngineeringProject) => {
-    playStudioClick(610)
-    setExpandedProjectId(project.id)
-    window.setTimeout(() => {
-      const target =
-        document.getElementById(`project-card-${project.id}`) ?? document.getElementById('work')
-      target?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-    }, 60)
-  }, [])
+  const handleSelectClip = useCallback(
+    (project: EngineeringProject) => {
+      playStudioClick(610)
+      if (activeTrack !== 'all' && !project.tracks.includes(activeTrack)) {
+        setActiveTrack(project.category)
+      }
+      setExpandedProjectId(project.id)
+      window.setTimeout(() => {
+        const target =
+          document.getElementById(`project-card-${project.id}`) ?? document.getElementById('work')
+        target?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      }, 80)
+    },
+    [activeTrack],
+  )
 
   const handleJumpToProjectFromKB = useCallback((projectId: string, track: TrackLensId) => {
     playStudioClick(630)
@@ -105,7 +111,7 @@ export function HomePage() {
         return
       }
 
-      if (isInput) return
+      if (isInput || kbOpen || resumeModalOpen || e.altKey || e.ctrlKey || e.metaKey) return
 
       if (e.key === 'ArrowRight') {
         const idx = TRACK_ORDER.indexOf(activeTrack)
@@ -120,10 +126,16 @@ export function HomePage() {
 
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [activeTrack, handleSelectTrack, handleToggleSound])
+  }, [activeTrack, handleSelectTrack, handleToggleSound, kbOpen, resumeModalOpen])
 
   return (
     <div className="min-h-screen bg-[#110D1D] text-[#F7F4FA]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-[#e0b1cb] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-[#110D1D]"
+      >
+        Skip to content
+      </a>
       <div className="mx-auto max-w-[1480px] lg:grid lg:grid-cols-[308px_minmax(0,1fr)]">
         <StudioSidebar
           activeTrack={activeTrack}
@@ -140,7 +152,7 @@ export function HomePage() {
         />
 
         <div className="min-w-0">
-          <main>
+          <main id="main-content">
             <HeroSection
               activeTrack={activeTrack}
               onOpenKB={() => {

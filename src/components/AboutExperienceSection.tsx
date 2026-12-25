@@ -80,6 +80,7 @@ export function AboutExperienceSection() {
                     <button
                       type="button"
                       aria-expanded={isOpen}
+                      aria-controls={`exp-panel-${idx}`}
                       onClick={() => {
                         playStudioClick(isOpen ? 390 : 510)
                         setOpenIndex(isOpen ? null : idx)
@@ -120,6 +121,7 @@ export function AboutExperienceSection() {
                     <AnimatePresence initial={false}>
                       {isOpen && (
                         <motion.div
+                          id={`exp-panel-${idx}`}
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: 'auto', opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}

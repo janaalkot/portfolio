@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, FileText, X } from 'lucide-react'
+import { useEffect, useRef } from 'react'
 import { TRACK_LENSES, TRACK_ORDER, type TrackLensId } from '../data/projects'
 import { EDITORIAL_EASE } from '../lib/motion'
 
@@ -21,6 +22,14 @@ export function ResumeSelectorModal({
   activeTrack,
   onClose,
 }: ResumeSelectorModalProps) {
+  const closeBtnRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const timer = window.setTimeout(() => closeBtnRef.current?.focus(), 60)
+    return () => window.clearTimeout(timer)
+  }, [open])
+
   return (
     <AnimatePresence>
       {open && (
@@ -47,18 +56,19 @@ export function ResumeSelectorModal({
             <div className="flex items-start justify-between gap-4 border-b border-[#e0b1cb]/16 pb-4">
               <div>
                 <span className="meta-mono text-[#e0b1cb]">Tailored Resumes</span>
-                <h3
+                <h2
                   id="resume-modal-title"
                   className="mt-1 text-lg font-semibold tracking-tight text-[#F7F4FA]"
                 >
                   Pick the CV version that fits your team
-                </h3>
+                </h2>
               </div>
               <button
+                ref={closeBtnRef}
                 type="button"
                 onClick={onClose}
                 aria-label="Close resume selector"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#e0b1cb]/18 bg-[#110D1D] text-[#A99FBE] hover:text-[#F7F4FA]"
+                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#e0b1cb]/18 bg-[#110D1D] text-[#A99FBE] hover:text-[#F7F4FA]"
               >
                 <X className="h-4 w-4" />
               </button>

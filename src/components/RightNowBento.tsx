@@ -12,13 +12,21 @@ interface RightNowBentoProps {
 interface HeatmapCell {
   index: number
   level: 0 | 1 | 2 | 3 | 4
-  commits: number
+  focus: string
 }
+
+const REPO_FOCUS_LABELS = [
+  'KBM · .NET 10 + RAG',
+  'Eventify · Spring Cloud',
+  'AI LMS · FastAPI + Docker',
+  'Retinal MobileNetV2 · PyTorch',
+  'Boolean Rule Compiler · Java',
+] as const
 
 export function RightNowBento({ soundOn, onToggleSound }: RightNowBentoProps) {
   const prefersReducedMotion = useReducedMotion()
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const [hoveredCellText, setHoveredCellText] = useState<string>('Hover cells to inspect')
+  const [hoveredCellText, setHoveredCellText] = useState<string>('Hover cells to inspect focus')
 
   const heatmapCells = useMemo<HeatmapCell[]>(() => {
     const weeks = 24
@@ -29,8 +37,9 @@ export function RightNowBento({ soundOn, onToggleSound }: RightNowBentoProps) {
       const frac = wave - Math.floor(wave)
       const level: 0 | 1 | 2 | 3 | 4 =
         frac > 0.83 ? 4 : frac > 0.64 ? 3 : frac > 0.44 ? 2 : frac > 0.25 ? 1 : 0
-      const commits = level === 0 ? 0 : level * 2 + (i % 3)
-      list.push({ index: i, level, commits })
+      const focus =
+        level === 0 ? 'Quiet build window' : REPO_FOCUS_LABELS[i % REPO_FOCUS_LABELS.length]
+      list.push({ index: i, level, focus })
     }
     return list
   }, [])
@@ -40,6 +49,7 @@ export function RightNowBento({ soundOn, onToggleSound }: RightNowBentoProps) {
     if (!canvas) return
     let rafId = 0
     let phase = 0
+    let isInView = true
 
     const draw = () => {
       const dpr = window.devicePixelRatio || 1
@@ -75,14 +85,30 @@ export function RightNowBento({ soundOn, onToggleSound }: RightNowBentoProps) {
       }
       ctx.globalAlpha = 1
 
-      if (!prefersReducedMotion) {
+      if (!prefersReducedMotion && isInView) {
         phase += soundOn ? 0.07 : 0.014
         rafId = window.requestAnimationFrame(draw)
       }
     }
 
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((entry) => entry.isIntersecting)
+        isInView = visible
+        if (visible && !prefersReducedMotion && !rafId) {
+          rafId = window.requestAnimationFrame(draw)
+        } else if (!visible && rafId) {
+          window.cancelAnimationFrame(rafId)
+          rafId = 0
+        }
+      },
+      { threshold: 0.05 },
+    )
+
+    observer.observe(canvas)
     draw()
     return () => {
+      observer.disconnect()
       if (rafId) window.cancelAnimationFrame(rafId)
     }
   }, [prefersReducedMotion, soundOn])
@@ -107,14 +133,14 @@ export function RightNowBento({ soundOn, onToggleSound }: RightNowBentoProps) {
               id="right-now-heading"
               className="font-syne mt-2.5 text-3xl font-extrabold tracking-[-0.035em] text-[#F7F4FA] sm:text-4xl"
             >
-              What I&apos;m building and practicing this semester.
+              What I&apos;m building this semester.
             </h2>
           </div>
           <span className="meta-mono text-[#A99FBE]">Cairo · 2026 / 2027</span>
         </motion.div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
-          {/* 1. GitHub Activity Heatmap (7 cols) */}
+          {/* 1. GitHub Activity & Repo Focus Grid (7 cols) */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -125,7 +151,7 @@ export function RightNowBento({ soundOn, onToggleSound }: RightNowBentoProps) {
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-[#A99FBE] uppercase">
                 <GitCommitHorizontal className="h-3.5 w-3.5 text-[#e0b1cb]" />
-                <span>GitHub Commits</span>
+                <span>GitHub Activity</span>
               </span>
               <a
                 href={PROFILE.socials.github}
@@ -143,18 +169,12 @@ export function RightNowBento({ soundOn, onToggleSound }: RightNowBentoProps) {
               <div
                 className="grid w-max grid-flow-col gap-[4px]"
                 style={{ gridTemplateRows: 'repeat(7, 11px)' }}
-                onMouseLeave={() => setHoveredCellText('Hover cells to inspect')}
+                onMouseLeave={() => setHoveredCellText('Hover cells to inspect focus')}
               >
                 {heatmapCells.map((cell) => (
                   <span
                     key={cell.index}
-                    onMouseEnter={() =>
-                      setHoveredCellText(
-                        cell.commits === 0
-                          ? 'Rest day · 0 commits'
-                          : `${cell.commits} commits pushed`,
-                      )
-                    }
+                    onMouseEnter={() => setHoveredCellText(cell.focus)}
                     className="h-[11px] w-[11px] rounded-[2.5px] transition-transform duration-150 hover:scale-125"
                     style={{ backgroundColor: `var(--heat-${cell.level})` }}
                   />
@@ -163,7 +183,7 @@ export function RightNowBento({ soundOn, onToggleSound }: RightNowBentoProps) {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#A99FBE]">
-              <span>Active in KBM, Eventify, and PyTorch notebooks</span>
+              <span>Active across KBM, Eventify, and PyTorch notebooks</span>
               <span className="font-mono text-[10.5px] text-[#e0b1cb]">{hoveredCellText}</span>
             </div>
           </motion.div>

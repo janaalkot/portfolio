@@ -31,7 +31,7 @@ export function CapabilitiesSection({ activeTrack = 'all' }: CapabilitiesSection
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-[#A99FBE]">
-            No percentage bars—just the languages, frameworks, and editing suites I use regularly.
+            No skill bars. Just the languages, frameworks, and editing tools I use regularly.
           </p>
         </motion.div>
 
