@@ -54,9 +54,6 @@ export interface DesignCaseStudy {
   behanceUrl: string
 }
 
-/**
- * Central profile configuration — edit your bio, links, or contact info here.
- */
 export const PROFILE = {
   name: 'Jana Alkot',
   monogram: 'JA',
@@ -64,15 +61,14 @@ export const PROFILE = {
   location: 'Cairo, Egypt',
   availability: 'Available for opportunities',
   shortBio:
-    'I build backends that stay calm under real traffic and AI systems that show their sources. I also care a lot about how the result looks, moves, and feels to use.',
+    'I build clean backend systems and applied AI projects—and I care just as much about how the final product looks, moves, and feels to use.',
   aboutLead:
     'Solid engineering underneath. Thoughtful design on top.',
   aboutParagraphs: [
-    'Most of my days go into .NET services, Spring Cloud microservices, and RAG systems. I like clear boundaries, honest citations, and APIs that answer fast.',
-    'I care just as much about what happens after the API responds. Some days that means testing an LLM against a stubborn eval set. Other days it means shaving 40ms off an animation. Either way, I want engineers to trust it and people to enjoy using it.',
+    'Most of my work lives in backend architecture (.NET, Spring Boot, SQL) and applied AI—from deep learning models to RAG-powered learning systems. I like clear boundaries, maintainable code, and APIs that do their job without drama.',
+    'Because I also have a background in UI/UX and video editing, I don’t stop at the API response. I care about the layout, the micro-interactions, and whether a real person actually enjoys using what I built.',
   ],
-  // Update to ganaashraf2512006@gmail.com whenever ready for live mail delivery
-  email: 'ganaashraf2512006@email.com',
+  email: 'ganaashraf2512006@gmail.com',
   resumeUrl: '/resume.html',
   portraitSrc: '/images/jana-portrait.png',
   socials: {
@@ -82,109 +78,76 @@ export const PROFILE = {
   },
 } as const
 
-/**
- * Selected Software & AI Engineering Projects.
- * Swap titles, descriptions, stacks, and URLs here as new projects ship.
- */
 export const PROJECTS: EngineeringProject[] = [
   {
-    id: 'kora-rag-platform',
+    id: 'ai-lms-graduation',
     index: '01',
-    title: 'Kora — Enterprise Knowledge & Semantic RAG Platform',
+    title: 'AI-Powered Track-Based LMS (Graduation Project)',
     category: 'AI',
-    categoryLabel: 'AI · RAG Systems',
+    categoryLabel: 'AI · Full-Stack & DevOps',
     problemSolution:
-      'Useful engineering lessons were lost in scattered PDFs that keyword search couldn’t find. I built a hybrid search RAG platform that answers questions and cites the exact source passage.',
-    architectureNote: 'Hybrid BM25 + Vector Retrieval · Versioned JWT API',
-    techStack: ['.NET 10', 'FastAPI', 'LangChain', 'ChromaDB', 'React', 'TypeScript'],
-    uiDesignedByMe: true,
-    liveUrl: 'https://github.com/janaalkot/KBM',
-    githubUrl: 'https://github.com/janaalkot/KBM',
+      'Built in partnership with YAT Learning Solutions to organize structured learning tracks with AI-assisted study tools. I lead the backend, DevOps, and AI/RAG architecture across a 5-engineer team.',
+    architectureNote: 'Track-Based LMS · RAG Architecture & CI/CD Pipeline',
+    techStack: ['Python', 'RAG', 'Backend APIs', 'Docker', 'PostgreSQL', 'Git'],
+    githubUrl: 'https://github.com/janaalkot',
   },
   {
-    id: 'vigil-agent-triage',
+    id: 'kbm-platform',
     index: '02',
-    title: 'Vigil — Multi-Agent Incident Triage Engine',
-    category: 'AI',
-    categoryLabel: 'AI · Agents',
+    title: 'KBM — Knowledge Base Management System',
+    category: 'Software',
+    categoryLabel: 'Software · Full-Stack',
     problemSolution:
-      'On-call engineers waste time matching stack traces to recent deploys by hand. I built a LangGraph agent that reads logs, git diffs, and runbooks, then writes a root-cause brief you can check.',
-    architectureNote: 'Stateful Tool Graph · Deterministic Eval Harness',
-    techStack: ['Python', 'LangGraph', 'FastAPI', 'PostgreSQL', 'pgvector', 'Docker'],
-    githubUrl: 'https://github.com/janaalkot',
+      'Teams lose time digging through scattered internal docs. I built a full-stack knowledge base with a Clean Architecture .NET backend, versioned JWT APIs, and a fast React/TypeScript workspace.',
+    architectureNote: 'Clean Architecture · Versioned JWT API & Typed Frontend',
+    techStack: ['ASP.NET Core (.NET 10)', 'C#', 'React', 'TypeScript', 'Tailwind CSS', 'JWT'],
+    uiDesignedByMe: true,
+    githubUrl: 'https://github.com/janaalkot/KBM',
   },
   {
     id: 'eventify-microservices',
     index: '03',
-    title: 'Eventify — Distributed Event & Booking Mesh',
+    title: 'Eventify — Distributed Event Planning Platform',
     category: 'Software',
     categoryLabel: 'Software · Microservices',
     problemSolution:
-      'A single ticketing backend slows down when everyone books at once. I split it into Spring Cloud services behind an API Gateway, with Eureka discovery and stateless role-based auth.',
-    architectureNote: 'Service Discovery · AOP Telemetry & Gateway Security',
-    techStack: ['Java 17', 'Spring Boot 3', 'Spring Cloud', 'MySQL', 'JWT', 'Docker'],
+      'A monolithic event backend gets hard to scale when bookings spike. I split the system into Spring Cloud microservices with Eureka service discovery, Spring Security, and AOP logging.',
+    architectureNote: 'Spring Cloud · Netflix Eureka & AOP Telemetry',
+    techStack: ['Java 17', 'Spring Boot 3', 'Spring Cloud', 'Spring Security', 'MySQL', 'AOP'],
     githubUrl: 'https://github.com/janaalkot/Eventify',
   },
   {
-    id: 'meridian-contract-studio',
+    id: 'retinal-eye-classification',
     index: '04',
-    title: 'Meridian — API Contract & Schema Studio',
-    category: 'Software',
-    categoryLabel: 'Software · SaaS',
-    problemSolution:
-      'Frontend and backend teams drift apart when API specs and schemas change separately. I built a shared workspace that flags breaking changes and generates typed TypeScript clients.',
-    architectureNote: 'AST Diffing · Live Collaborative Specs',
-    techStack: ['TypeScript', 'React', 'ASP.NET Core', 'PostgreSQL', 'Redis', 'Tailwind CSS'],
-    uiDesignedByMe: true,
-    liveUrl: 'https://github.com/janaalkot',
-    githubUrl: 'https://github.com/janaalkot',
-  },
-  {
-    id: 'opticqc-vision-pipeline',
-    index: '05',
-    title: 'OpticQC — Real-Time Vision Defect Inspection',
+    title: 'Retinal Eye Disease Classification (MobileNetV2)',
     category: 'AI',
-    categoryLabel: 'AI · Vision',
+    categoryLabel: 'AI · Computer Vision',
     problemSolution:
-      'Manual inspection misses tiny surface defects, especially late in a shift. I shipped a quantized ONNX model that streams defect heatmaps over WebSockets at 45 FPS.',
-    architectureNote: '45 FPS INT8 Inference · Calibrated Anomaly Heatmaps',
-    techStack: ['Python', 'PyTorch', 'ONNX Runtime', 'OpenCV', 'WebSockets', 'React'],
-    liveUrl: 'https://github.com/janaalkot',
-    githubUrl: 'https://github.com/janaalkot',
-  },
-  {
-    id: 'ledgerflow-outbox',
-    index: '06',
-    title: 'LedgerFlow — Idempotent Billing & Outbox Engine',
-    category: 'Software',
-    categoryLabel: 'Software · Backend',
-    problemSolution:
-      'Payment webhooks that arrive out of order can post the same charge twice. I built a double-entry ledger with an outbox, safe replays, and an audit console to see what happened.',
-    architectureNote: 'Transactional Outbox · Deterministic Event Replay',
-    techStack: ['C#', '.NET', 'EF Core', 'SQL Server', 'RabbitMQ', 'xUnit'],
-    uiDesignedByMe: true,
-    githubUrl: 'https://github.com/janaalkot',
+      'Re-implemented and benchmarked MobileNetV2 transfer learning on 4,217 retinal images across 4 classes (cataract, diabetic retinopathy, glaucoma, normal), comparing it against a scratch CNN and a modified architecture.',
+    architectureNote: 'Transfer Learning · 4-Class Medical Image Classification',
+    techStack: ['Python', 'Deep Learning', 'MobileNetV2', 'Computer Vision', 'NumPy', 'Pandas'],
+    githubUrl: 'https://github.com/Shamss05/MobileNetV2-Transfer-Learning-for-Eye-Disease-Classification',
   },
 ]
 
 export const CAPABILITIES: CapabilityGroup[] = [
   {
     index: '01',
-    discipline: 'AI & Machine Learning',
+    discipline: 'AI & Data Science',
     summary:
-      'AI that holds up outside a demo. I focus on good retrieval, predictable tool use, and evals that tell me when something breaks.',
+      'Applied machine learning and LLM workflows focused on clean data, measurable evaluation, and practical integration.',
     areas: [
       {
-        label: 'LLM Orchestration & RAG',
-        items: ['LangChain', 'LangGraph', 'Hybrid BM25 + Dense Search', 'Semantic Chunking', 'Citation Grounding'],
+        label: 'Applied AI & LLMs',
+        items: ['RAG Architectures', 'LLM APIs', 'Prompt Engineering', 'Structured Outputs'],
       },
       {
-        label: 'Vector Stores & Evaluation',
-        items: ['ChromaDB', 'pgvector', 'Retrieval Benchmarking', 'Structured Outputs', 'Guardrails'],
+        label: 'Machine Learning & Vision',
+        items: ['Python', 'PyTorch / TensorFlow', 'Transfer Learning', 'Scikit-learn', 'Pandas & NumPy'],
       },
       {
-        label: 'Applied ML & Inference',
-        items: ['Python', 'PyTorch', 'ONNX Runtime', 'OpenCV', 'FastAPI Async Serving'],
+        label: 'Data & Analytics',
+        items: ['Data Cleaning', 'SQL & PL/SQL Analytics', 'Model Benchmarking'],
       },
     ],
   },
@@ -192,19 +155,19 @@ export const CAPABILITIES: CapabilityGroup[] = [
     index: '02',
     discipline: 'Software Engineering',
     summary:
-      'Backends with clear layers and strict types, plus fast interfaces people can actually read.',
+      'Structured backends with clear layers, paired with clean, responsive interfaces.',
     areas: [
       {
         label: 'Backend & Architecture',
-        items: ['C# / ASP.NET Core', 'Java / Spring Boot', 'Spring Cloud', 'Clean Architecture', 'REST & WebSockets'],
+        items: ['C# / ASP.NET Core', 'Java / Spring Boot', 'Spring Cloud', 'Clean Architecture', 'REST APIs & JWT'],
       },
       {
         label: 'Frontend & Product UI',
-        items: ['React', 'TypeScript', 'Next.js & Vite', 'Tailwind CSS', 'Framer Motion', 'Design Systems'],
+        items: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Figma'],
       },
       {
-        label: 'Data, Testing & Tooling',
-        items: ['PostgreSQL', 'SQL Server', 'MySQL', 'EF Core', 'Docker', 'xUnit & Git Workflows'],
+        label: 'Databases & DevOps',
+        items: ['Oracle SQL / PL/SQL', 'MySQL', 'SQL Server', 'Docker', 'Git & GitHub'],
       },
     ],
   },
@@ -212,152 +175,71 @@ export const CAPABILITIES: CapabilityGroup[] = [
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
-    period: '2025 — Present',
-    role: 'Software & AI Engineering Intern',
-    organization: 'Knowledge Systems & Applied AI',
-    location: 'Cairo, EG',
+    period: 'Aug 2026',
+    role: 'Software Engineering Intern',
+    organization: 'INTRO Technology / Advansys ESC',
+    location: 'Nasr City, Cairo',
     description:
-      'Built a knowledge base and RAG platform end to end: a .NET backend, a React/TypeScript workspace, and a FastAPI + LangChain search service.',
+      'Worked on a Knowledge Base Management (KBM) web application using React, TypeScript, and Tailwind CSS alongside an ASP.NET Core (.NET 10) Clean Architecture backend.',
     highlights: [
-      'Wrote versioned REST endpoints, JWT role auth, and the PDF and lesson import pipeline.',
-      'Designed the main UI and the citation view, so users can see how sure the system is without extra noise.',
+      'Built frontend views and integrated versioned REST APIs with JWT authentication.',
+      'Collaborated in a hybrid engineering environment following clean code and modular architecture standards.',
     ],
   },
   {
-    period: '2024 — 2025',
-    role: 'Full-Stack & Product-Minded Software Engineer',
-    organization: 'Selected Engineering & Product Projects',
-    location: 'Cairo, EG',
+    period: '2025 — 2026',
+    role: 'Data Science & UI/UX Trainee',
+    organization: 'DEPI (Data Science) & NTI (UI/UX)',
+    location: 'Cairo, Egypt',
     description:
-      'Took projects from first spec to deployment: microservices, relational databases, and component-based web apps.',
+      'Completed a 6-month Digital Egypt Pioneers Initiative (DEPI) Data Science track and a 2-month National Telecommunication Institute (NTI) UI/UX design track.',
     highlights: [
-      'Built Spring Cloud services with Eureka discovery, gateway routing, and AOP logging.',
-      'Turned Figma design tokens into accessible, typed React + Tailwind components.',
+      'Built end-to-end data cleaning, analysis, and machine learning projects.',
+      'Designed user flows, wireframes, and interactive prototypes in Figma.',
     ],
   },
   {
     period: '2023 — 2027',
-    role: 'B.Sc. in Computer Science',
-    organization: 'Faculty of Computers & Artificial Intelligence',
-    location: 'Egypt',
+    role: 'B.Sc. in Computer Science & AI',
+    organization: 'Helwan University',
+    location: 'Cairo, Egypt',
     description:
-      'Senior year. Favorite courses so far: algorithms, compilers, database internals, and AI search.',
+      'Final-year student focusing on software engineering, databases, and artificial intelligence. Active ICPC / Codeforces contestant.',
     highlights: [
-      'Wrote scanners, recursive-descent parsers, and small functional engines by hand in Java, F#, and Python.',
+      'Leading Backend, DevOps, and AI tracks for the graduation project in partnership with YAT Learning Solutions.',
     ],
   },
 ]
 
 /**
- * Unlisted UI/UX Case Studies rendered exclusively on `/design`.
+ * TODO: Replace these with your real Behance / NTI UI/UX projects before sharing the `/design` link.
  */
 export const DESIGN_CASE_STUDIES: DesignCaseStudy[] = [
   {
-    id: 'aethel-semantic-workspace',
+    id: 'kbm-interface-design',
     index: '01',
-    title: 'Aethel — Semantic Research & RAG Workspace',
-    subtitle: 'An AI research tool where every claim links back to its source.',
+    title: 'KBM — Knowledge Base Workspace UI',
+    subtitle: 'A calm, structured interface for searching and managing internal team docs.',
     year: '2026',
-    role: 'Lead Product Designer & Design Engineer',
-    platform: 'Web Application · Desktop-First SaaS',
+    role: 'UI/UX Designer & Frontend Engineer',
+    platform: 'Web Application',
     previewImage: '/images/design/aethel-rag.jpg',
-    previewAlt: 'Aethel semantic research workspace interface showing split-pane document editor and citation graph',
+    previewAlt: 'KBM workspace interface preview',
     summary:
-      'Most AI research tools keep you in a chat thread where you can’t check claims against the papers. Aethel puts a quiet writing canvas next to a panel that shows where each claim came from.',
-    deliverables: ['Information Architecture', 'Interaction Model', 'Token System', 'React Prototype'],
+      'Designed and implemented the frontend experience for a Knowledge Base Management system, focusing on fast scanning, clear hierarchy, and frictionless document navigation.',
+    deliverables: ['UI Design', 'Component System', 'React + Tailwind Implementation'],
     processHighlights: [
       {
-        phase: '01 / Framing',
-        title: 'Getting Out of the Chat Box',
-        detail:
-          'Contextual inquiry with 14 researchers showed 70% of verification time was spent cross-checking cited passages across tabs.',
+        phase: '01 / Structure',
+        title: 'Clear Information Hierarchy',
+        detail: 'Organized articles, categories, and search states so users find answers in seconds.',
       },
       {
-        phase: '02 / System Craft',
-        title: 'Bi-Directional Footnote Anchors',
-        detail:
-          'Swapped floating AI popovers for inline footnotes [12] that link straight to source cards with confidence scores.',
-      },
-      {
-        phase: '03 / Outcome',
-        title: 'Sub-3s Citation Verification',
-        detail:
-          'Checking a source went from hunting across tabs to a single hover, without breaking up long reads.',
+        phase: '02 / Build',
+        title: 'Design-to-Code Parity',
+        detail: 'Translated the layout directly into reusable React, TypeScript, and Tailwind CSS components.',
       },
     ],
-    figmaUrl: 'https://www.behance.net/jinashraf',
-    behanceUrl: 'https://www.behance.net/jinashraf',
-  },
-  {
-    id: 'meridian-token-ops',
-    index: '02',
-    title: 'Meridian — Design Token & Treasury Console',
-    subtitle: 'A dense ops console that stays readable, plus the token system behind it.',
-    year: '2025',
-    role: 'UI/UX Designer · Design Systems Architecture',
-    platform: 'Enterprise Console · Design System',
-    previewImage: '/images/design/meridian-ops.jpg',
-    previewAlt: 'Meridian operations console featuring stepped metric charts and structured tabular token governance',
-    summary:
-      'Busy dashboards often turn into rainbow noise. Meridian uses strict tables, stepped charts, and very few accent colors, so problems stand out right away.',
-    deliverables: ['Design Token Taxonomy', 'Data Visualization Specs', 'WCAG AAA Contrast Audit'],
-    processHighlights: [
-      {
-        phase: '01 / Audit',
-        title: 'Hierarchy Through Restraint',
-        detail:
-          'Cut 11 competing status colors down to 3 tones, used only when someone needs to act.',
-      },
-      {
-        phase: '02 / Typography',
-        title: 'Monospace Tabular Alignment',
-        detail:
-          'Used aligned JetBrains Mono numbers so operators can scan 1,000+ rows without losing their place.',
-      },
-      {
-        phase: '03 / Handoff',
-        title: '1:1 CSS Variable Parity',
-        detail:
-          'Built Figma variables that match the production CSS variables one to one, so handoff has no guesswork.',
-      },
-    ],
-    figmaUrl: 'https://www.behance.net/jinashraf',
-    behanceUrl: 'https://www.behance.net/jinashraf',
-  },
-  {
-    id: 'synapse-clinical-workflow',
-    index: '03',
-    title: 'Synapse — Diagnostic Scheduling & Triage Matrix',
-    subtitle: 'Scheduling and triage for radiology teams who can’t afford delays.',
-    year: '2025',
-    role: 'Product Designer · UX Research & Prototyping',
-    platform: 'Clinical Web Platform · 1440px+ Workstation',
-    previewImage: '/images/design/synapse-clinical.jpg',
-    previewAlt: 'Synapse clinical diagnostic scheduling matrix with intake queue, modality timeline, and protocol inspector',
-    summary:
-      'Radiology coordinators track emergency add-ons, prep steps, and scanner time across old spreadsheets. Synapse puts intake, live scanner timelines, and protocol checklists on one screen.',
-    deliverables: ['Workflow Mapping', 'Timeline Matrix UI', 'Interactive Figma Prototype', 'Usability Testing'],
-    processHighlights: [
-      {
-        phase: '01 / Discovery',
-        title: 'Cognitive Load Under Triage',
-        detail:
-          'Mapped the handoffs between intake nurses and technologists to catch prep problems before a room frees up.',
-      },
-      {
-        phase: '02 / Spatial Grid',
-        title: 'Three-Pane Persistent Context',
-        detail:
-          'Kept the patient queue, scan timeline, and protocol panel visible together, so nobody loses context in a modal.',
-      },
-      {
-        phase: '03 / Validation',
-        title: '42% Faster Conflict Resolution',
-        detail:
-          'Task-completion testing across 8 complex rescheduling scenarios cut average conflict resolution from 95 seconds to 55 seconds.',
-      },
-    ],
-    figmaUrl: 'https://www.behance.net/jinashraf',
     behanceUrl: 'https://www.behance.net/jinashraf',
   },
 ]
