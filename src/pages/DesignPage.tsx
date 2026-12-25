@@ -45,6 +45,12 @@ export function DesignPage() {
 
   return (
     <div className="min-h-screen bg-[#110D1D] text-[#F7F4FA]">
+      <a
+        href="#design-main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-[#e0b1cb] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-[#110D1D]"
+      >
+        Skip to content
+      </a>
       {/* Dedicated Minimal Header for unlisted /design route */}
       <motion.header
         initial={{ opacity: 0, y: -14 }}
@@ -85,7 +91,7 @@ export function DesignPage() {
         </nav>
       </motion.header>
 
-      <main>
+      <main id="design-main">
         {/* Intro Hero */}
         <section
           aria-label="UI/UX Design Introduction"
@@ -139,8 +145,8 @@ export function DesignPage() {
               <p className="text-sm leading-[1.75] text-[#A99FBE] sm:text-[15px]">
                 Selected UI/UX work by{' '}
                 <strong className="font-medium text-[#F7F4FA]">{PROFILE.name}</strong>. Because I
-                also build the React frontends and .NET/Python APIs behind screens like these, I
-                design around real data states, keyboard shortcuts, and clean component handoff.
+                build the React frontends and .NET/Python APIs behind them, I design around real
+                data states, keyboard flows, and clean handoff.
               </p>
             </motion.div>
           </div>

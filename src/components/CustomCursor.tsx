@@ -28,7 +28,7 @@ export function CustomCursor() {
   const smoothY = useSpring(pointerY, { stiffness: 460, damping: 34, mass: 0.28 })
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(pointer: fine)')
+    const mediaQuery = window.matchMedia('(hover: hover) and (pointer: fine)')
     const updatePointerType = () => setIsFinePointer(mediaQuery.matches)
     updatePointerType()
     mediaQuery.addEventListener('change', updatePointerType)

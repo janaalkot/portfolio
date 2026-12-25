@@ -17,7 +17,7 @@ export function Magnetic({ children, strength = 0.18, className = '' }: Magnetic
   const [isFinePointer, setIsFinePointer] = useState(false)
 
   useEffect(() => {
-    const mq = window.matchMedia('(pointer: fine)')
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)')
     const sync = () => setIsFinePointer(mq.matches)
     sync()
     mq.addEventListener('change', sync)

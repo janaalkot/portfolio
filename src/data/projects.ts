@@ -87,7 +87,6 @@ export interface KnowledgeBaseEntry {
   id: string
   prompt: string
   keywords: string[]
-  matchScore: string
   track: TrackLensId
   answer: string
   relatedProjectId: string
@@ -102,13 +101,13 @@ export const PROFILE = {
   location: 'Cairo, Egypt',
   availability: 'Open to SWE & AI roles',
   railBio:
-    'Final-year CS & AI student at Helwan University. I build .NET and Spring Boot backends, RAG services, and short films.',
+    'CS & AI senior at Helwan University (GPA 3.2). Backends, applied AI, and motion.',
   shortBio:
-    'Previously a Software Engineering Intern at INTRO Technology and Vice President at 180Daraga. Pick a track below to filter my projects and open the matching CV.',
+    'Ex-SWE Intern at INTRO Technology, Helwan CS & AI senior (GPA 3.2), and 180Daraga VP. Pick a track below to filter projects and match the CV.',
   aboutLead: 'Clean backend code. Careful UI and motion on top.',
   aboutParagraphs: [
-    'Most of my week goes into backend work (.NET 10, Spring Boot, SQL) and practical AI projects like PDF search pipelines and PyTorch image classifiers. I care about clear module boundaries, predictable APIs, and evaluation numbers you can actually reproduce.',
-    'Away from the terminal, I cut video, direct 3D shorts, and produce beats in FL Studio. Editing video teaches you fast when a cut drags by three frames, and I bring that same eye for timing and layout to every frontend I build.',
+    'Most weeks I work on .NET 10, Spring Boot, and SQL backends alongside applied AI pipelines in Python and PyTorch. I care about clean module boundaries, predictable APIs, and reproducible numbers.',
+    'Away from the terminal, I edit video, direct 3D shorts, and make beats in FL Studio. Cutting video teaches you fast when timing drags, and I bring that eye to every UI I build.',
   ],
   ethosLine: 'Make it work reliably first. Then make it feel good to use.',
   email: 'ganaashraf2512006@gmail.com',
@@ -130,9 +129,9 @@ export const TRACK_LENSES: Record<TrackLensId, TrackLensConfig> = {
     fullLabel: "00 · Director's Cut",
     roleReadout: 'AI · SOFTWARE · MOTION',
     statusBadge: 'OPEN TO SWE & AI ROLES',
-    editorialMuted: 'I build backend APIs and practical AI pipelines,',
-    editorialHighlight: ' and I care just as much about how the screen moves and feels.',
-    worksHeading: 'All projects across AI, backend, and film.',
+    editorialMuted: 'I build .NET, Spring, and FastAPI backends,',
+    editorialHighlight: ' paired with RAG pipelines and clean motion.',
+    worksHeading: 'Selected work across AI, backend, and film.',
     resumeLabel: 'General Resume',
     resumeTitle: 'Jana Alkot | General Resume',
     resumeUrl: '/resume.html?track=all',
@@ -144,8 +143,8 @@ export const TRACK_LENSES: Record<TrackLensId, TrackLensConfig> = {
     fullLabel: '01 · AI & ML',
     roleReadout: 'APPLIED AI & RAG ENGINEER',
     statusBadge: 'RAG · PYTORCH · FASTAPI',
-    editorialMuted: 'I build document RAG services and train vision and tabular models,',
-    editorialHighlight: ' backed by reproducible splits and clean Python APIs.',
+    editorialMuted: 'I build FastAPI RAG pipelines and PyTorch models,',
+    editorialHighlight: ' backed by reproducible splits and clear metrics.',
     worksHeading: 'RAG pipelines, computer vision, and ML benchmarks.',
     resumeLabel: 'AI Engineer CV',
     resumeTitle: 'Jana Alkot | AI Engineer CV',
@@ -158,8 +157,8 @@ export const TRACK_LENSES: Record<TrackLensId, TrackLensConfig> = {
     fullLabel: '02 · Software Eng',
     roleReadout: 'BACKEND & FULL-STACK ENGINEER',
     statusBadge: '.NET 10 · SPRING CLOUD · REACT',
-    editorialMuted: 'I write structured backends in .NET 10 and Spring Boot,',
-    editorialHighlight: ' paired with typed React frontends that stay easy to maintain.',
+    editorialMuted: 'I build .NET 10 and Spring Boot backends,',
+    editorialHighlight: ' paired with typed React frontends.',
     worksHeading: 'Backend architectures, microservices, and compilers.',
     resumeLabel: 'Software Eng CV',
     resumeTitle: 'Jana Alkot | Software Engineer CV',
@@ -172,8 +171,8 @@ export const TRACK_LENSES: Record<TrackLensId, TrackLensConfig> = {
     fullLabel: '03 · Motion & Film',
     roleReadout: 'MOTION & SOUND DIRECTOR',
     statusBadge: 'PREMIERE · AFTER EFFECTS · FL STUDIO',
-    editorialMuted: 'I direct 3D AI short films, cut fast-paced reels,',
-    editorialHighlight: ' and mix original sound in FL Studio.',
+    editorialMuted: 'I direct 3D AI short films and fast-paced reels,',
+    editorialHighlight: ' with original sound mixes in FL Studio.',
     worksHeading: 'Short films, motion reels, and sound design.',
     resumeLabel: 'Motion CV',
     resumeTitle: 'Jana Alkot | Video & Motion CV',
@@ -195,7 +194,7 @@ export const PROJECTS: EngineeringProject[] = [
     tracks: ['AI', 'Software'],
     categoryLabel: 'AI & Full-Stack · INTRO Tech',
     problemSolution:
-      'Internal teams waste hours hunting through long PDFs and scattered wiki pages. During my internship at INTRO Technology, I built a Python RAG service (FastAPI, LangChain, ChromaDB) that chunks documents and answers questions, wired into a Clean Architecture .NET 10 API and a React/TypeScript workspace I designed.',
+      'Built a Python RAG service (FastAPI, LangChain, ChromaDB) for internal PDF search during my INTRO Technology internship. Wired it into a Clean Architecture .NET 10 API and a React/TypeScript workspace I designed.',
     architectureNote: 'Clean .NET 10 API + FastAPI & ChromaDB Vector Search',
     metrics: [
       { label: 'Core API', value: '.NET 10 + JWT' },
@@ -217,7 +216,7 @@ export const PROJECTS: EngineeringProject[] = [
     tracks: ['AI', 'Software'],
     categoryLabel: 'AI · Backend & DevOps Lead',
     problemSolution:
-      'Most learning platforms dump courses in a flat list without helping students figure out what to study next. Working with YAT Learning Solutions, I lead the backend, Docker setup, and RAG study assistant across our 5-person engineering team.',
+      'Leading the backend, Docker CI/CD, and RAG study assistant for a 5-person graduation team with YAT Learning Solutions. Organizes courses into guided study tracks instead of a flat catalog.',
     architectureNote: 'FastAPI Services · RAG Study Assistant & Docker CI/CD',
     metrics: [
       { label: 'Role', value: 'Backend & AI Lead' },
@@ -238,7 +237,7 @@ export const PROJECTS: EngineeringProject[] = [
     tracks: ['Software'],
     categoryLabel: 'Software · Spring Cloud',
     problemSolution:
-      'When ticket registrations spike, a single monolithic app becomes a bottleneck and a single point of failure. I split users, events, and bookings into separate Spring Boot 3 services using Netflix Eureka for discovery, role-based JWT auth, and AOP request logging.',
+      'Split users, events, and bookings into separate Spring Boot 3.4 services so registration spikes stay isolated. Added Netflix Eureka discovery, role-based JWT auth, AOP request logging, and a React UI.',
     architectureNote: 'Spring Cloud · Netflix Eureka Discovery & AOP Logging',
     metrics: [
       { label: 'Registry', value: 'Netflix Eureka' },
@@ -259,7 +258,7 @@ export const PROJECTS: EngineeringProject[] = [
     tracks: ['AI'],
     categoryLabel: 'AI · Computer Vision',
     problemSolution:
-      'Training a medical image classifier from scratch on a few thousand scans easily overfits. I implemented a two-stage MobileNetV2 pipeline in PyTorch across 4,217 retinal scans (cataract, diabetic retinopathy, glaucoma, normal) and benchmarked it against a scratch CNN on a fixed 70/15/15 split.',
+      'Trained a two-stage PyTorch MobileNetV2 pipeline across 4,217 retinal scans (cataract, diabetic retinopathy, glaucoma, normal). Benchmarked it against a scratch CNN on a fixed 70/15/15 split (seed 42).',
     architectureNote: 'Frozen Backbone + Low-LR Fine-Tuning on 4,217 Scans',
     metrics: [
       { label: 'Dataset', value: '4,217 Scans' },
@@ -280,7 +279,7 @@ export const PROJECTS: EngineeringProject[] = [
     tracks: ['AI'],
     categoryLabel: 'AI · DEPI Capstone',
     problemSolution:
-      'In clinical screening, false alarms and missed cases carry different costs, so raw accuracy alone is misleading. For my DEPI capstone, I cleaned the clinical dataset, compared 8 classifiers (including XGBoost, LightGBM, and CatBoost), and tuned a Stacked Ensemble that reached 84.37% precision and 80.10% ROC-AUC.',
+      'Cleaned clinical screening data and compared 8 ML models (including XGBoost, LightGBM, and CatBoost) for my DEPI capstone. Tuned a Stacked Ensemble that reached 84.37% precision and 80.10% ROC-AUC.',
     architectureNote: 'EDA & Feature Cleaning → 8-Model Benchmark → Stacked Ensemble',
     metrics: [
       { label: 'Precision', value: '84.37%' },
@@ -300,7 +299,7 @@ export const PROJECTS: EngineeringProject[] = [
     tracks: ['Software'],
     categoryLabel: 'Software · Compilers',
     problemSolution:
-      'Parser generators hide how tokenization and precedence actually work under the hood. We wrote a lexer and recursive-descent parser in plain Java that enforces boolean and comparison precedence rules, then built a JavaFX tree viewer to inspect the generated AST live.',
+      'Wrote a lexer and recursive-descent parser in plain Java with no parser generator. Enforces boolean and comparison precedence rules, paired with a live JavaFX AST tree viewer.',
     architectureNote: 'Handwritten Lexer → Recursive-Descent Parser → JavaFX AST',
     metrics: [
       { label: 'Parser', value: 'Recursive Descent' },
@@ -321,7 +320,7 @@ export const PROJECTS: EngineeringProject[] = [
     tracks: ['Motion', 'AI'],
     categoryLabel: 'Motion & Gen-AI · Short Film',
     problemSolution:
-      'Generative video tools usually lose character consistency from shot to shot. I built character and environment reference sheets with Gemini and Google Flow to keep shots consistent, then cut the scenes in Premiere Pro, composited effects in After Effects, and mixed the audio in FL Studio.',
+      'Directed a 3D AI short film using Gemini and Google Flow reference sheets to keep characters consistent across shots. Edited in Premiere Pro, composited in After Effects, and mixed in FL Studio.',
     architectureNote: 'Reference Sheets (Flow + Gemini) → Premiere Cut & FL Studio Mix',
     metrics: [
       { label: 'Format', value: '3D AI Short Film' },
@@ -344,7 +343,7 @@ export const PROJECTS: EngineeringProject[] = [
     tracks: ['Motion'],
     categoryLabel: 'Motion · Video & Sound',
     problemSolution:
-      'Short-form video lives or dies in the first two seconds. As Head of Video Production (and later Vice President) at 180Daraga and for freelance clients, I directed and edited campaign reels, kinetic typography, color grades, and live closing-event recaps.',
+      'Directed and edited campaign reels, kinetic typography, color grades, and live closing-event recaps as 180Daraga Video Head, Vice President, and freelance editor.',
     architectureNote: 'Tight Hook Pacing · Kinetic Type, DaVinci Color & Sound Mix',
     metrics: [
       { label: 'Role', value: 'VP & Video Head' },
@@ -363,7 +362,7 @@ export const CAPABILITIES: CapabilityGroup[] = [
     discipline: 'AI & Data Science',
     track: 'AI',
     summary:
-      'Document retrieval pipelines and ML models built with clean data splits, clear metrics, and fast Python endpoints.',
+      'Document RAG pipelines and ML models with clean splits, clear metrics, and fast Python APIs.',
     areas: [
       {
         label: 'LLMs & Retrieval',
@@ -384,7 +383,7 @@ export const CAPABILITIES: CapabilityGroup[] = [
     discipline: 'Software Engineering',
     track: 'Software',
     summary:
-      'Layered backends in .NET and Spring Boot, relational databases, and typed React frontends.',
+      'Clean Architecture backends in .NET and Spring Boot, relational SQL, and typed React UIs.',
     areas: [
       {
         label: 'Backends',
@@ -405,7 +404,7 @@ export const CAPABILITIES: CapabilityGroup[] = [
     discipline: 'Motion, UI & Audio',
     track: 'Motion',
     summary:
-      'Interface design in Figma, fast-paced video editing, and custom sound design in FL Studio.',
+      'Product UI in Figma, short-form editing and motion graphics, and original sound in FL Studio.',
     areas: [
       {
         label: 'Editing & Motion',
@@ -431,10 +430,10 @@ export const EXPERIENCE: ExperienceItem[] = [
     location: 'Nasr City, Cairo · Hybrid',
     trackTag: 'AI · .NET 10',
     description:
-      'Built full-stack features and PDF search endpoints for the Knowledge Base Management (KBM) platform.',
+      'Shipped full-stack and AI search features for the Knowledge Base Management (KBM) platform.',
     highlights: [
-      'Wrote the Python PDF ingestion and RAG service using FastAPI, LangChain, and ChromaDB.',
-      'Connected the AI service to a Clean Architecture .NET 10 Web API (JWT auth, versioned routes) and a React/TypeScript frontend.',
+      'Built the Python PDF ingestion and RAG service with FastAPI, LangChain, and ChromaDB.',
+      'Connected it to a Clean Architecture .NET 10 API (JWT, versioned routes) and React/TypeScript UI.',
     ],
   },
   {
@@ -444,9 +443,9 @@ export const EXPERIENCE: ExperienceItem[] = [
     location: 'Cairo, Egypt',
     trackTag: 'LEADERSHIP · FILM',
     description:
-      'Led the Video Production Committee (2024–2025) and served as Vice President (2025–2026).',
+      'Head of Video Production (2024–2025), then Vice President (2025–2026).',
     highlights: [
-      'Directed campaign videos, mentored student editors, and cut live closing-event coverage.',
+      'Directed campaign reels, mentored student editors, and cut live closing-event coverage.',
       'Spoke on stage at New Stage Conference (Apr 2026).',
     ],
   },
@@ -457,10 +456,10 @@ export const EXPERIENCE: ExperienceItem[] = [
     location: 'Cairo & Giza, Egypt',
     trackTag: 'AI · UI/UX',
     description:
-      'Completed intensive fellowships in applied machine learning (DEPI) and product UI design (NTI Creativa).',
+      'Intensive applied ML training (DEPI) paired with product UI design (NTI Creativa).',
     highlights: [
       'Built the 8-model Cardiovascular Stacked Ensemble capstone and completed AWS AI & ML Udacity coursework.',
-      'Designed wireframes, component libraries, and clickable Figma prototypes ready for developer handoff.',
+      'Created Figma wireframes, component kits, and clickable prototypes ready for dev handoff.',
     ],
   },
   {
@@ -470,10 +469,10 @@ export const EXPERIENCE: ExperienceItem[] = [
     location: 'Remote',
     trackTag: 'MOTION · DATA',
     description:
-      'Editing short-form social reels for clients alongside Python sales data analysis.',
+      'Client video editing alongside freelance Python sales analytics.',
     highlights: [
-      'Cut and mixed client Reels and Shorts using Premiere Pro, After Effects, FL Studio, and AI video tools.',
-      'Cleaned sales tables and built Python (Pandas, NumPy) reports for Curio.Para Studio.',
+      'Edited and mixed client Reels and Shorts in Premiere Pro, After Effects, and FL Studio.',
+      'Cleaned sales tables and built Pandas/NumPy reports for Curio.Para Studio.',
     ],
   },
   {
@@ -483,9 +482,9 @@ export const EXPERIENCE: ExperienceItem[] = [
     location: 'Cairo, Egypt · GPA 3.2 / 4.0',
     trackTag: 'CS & ICPC',
     description:
-      'Senior CS & AI student, ICPC Helwan competitive programming representative, and Graduation Project Backend/AI Lead.',
+      'Final-year CS & AI student and ICPC Helwan competitive programming representative.',
     highlights: [
-      'Leading Backend, Docker CI/CD, and RAG features for our graduation LMS with YAT Learning Solutions.',
+      'Leading Backend, Docker CI/CD, and RAG features for our 5-person graduation LMS with YAT Learning Solutions.',
     ],
   },
 ]
@@ -495,10 +494,9 @@ export const KB_QA_ITEMS: KnowledgeBaseEntry[] = [
     id: 'rag',
     prompt: 'RAG & AI projects?',
     keywords: ['rag', 'ai', 'llm', 'langchain', 'chroma', 'pytorch', 'ml', 'gemini', 'vision'],
-    matchScore: '0.97',
     track: 'AI',
     answer:
-      'Jana built a FastAPI + LangChain + ChromaDB PDF search service during her INTRO Technology internship, leads the RAG assistant for her YAT Learning Solutions graduation LMS, and trained PyTorch MobileNetV2 and Stacked Ensemble models.',
+      'Built a FastAPI + LangChain + ChromaDB PDF RAG service at INTRO Technology, leads the RAG assistant for the YAT graduation LMS, and trained PyTorch MobileNetV2 and Stacked Ensemble models.',
     relatedProjectId: 'kbm-platform',
     relatedProjectLabel: 'Open KBM Platform',
   },
@@ -506,10 +504,9 @@ export const KB_QA_ITEMS: KnowledgeBaseEntry[] = [
     id: 'backend',
     prompt: 'Backend & microservices?',
     keywords: ['backend', 'net', 'csharp', 'java', 'spring', 'microservices', 'eureka', 'sql', 'compiler', 'api'],
-    matchScore: '0.95',
     track: 'Software',
     answer:
-      'She builds backends in ASP.NET Core (.NET 10, Clean Architecture, JWT), Java 17 / Spring Boot 3 (Netflix Eureka microservices, Spring Security, AOP), and FastAPI, plus SQL/PL-SQL databases and a handwritten Java parser.',
+      'Builds Clean Architecture ASP.NET Core (.NET 10, JWT) APIs, Java 17 / Spring Boot 3 microservices (Eureka, AOP), FastAPI services, SQL/PL-SQL databases, and a handwritten Java parser.',
     relatedProjectId: 'eventify-microservices',
     relatedProjectLabel: 'Open Eventify Microservices',
   },
@@ -517,21 +514,19 @@ export const KB_QA_ITEMS: KnowledgeBaseEntry[] = [
     id: 'motion',
     prompt: 'Video, motion & sound?',
     keywords: ['video', 'motion', 'film', 'premiere', 'after effects', 'fl studio', 'sound', 'audio', 'reels', '3d'],
-    matchScore: '0.96',
     track: 'Motion',
     answer:
-      'She led Video Production and served as Vice President at 180Daraga, directed the 3D AI short film "Multiverse of Madness (CS Edition)", and produces custom audio and mixes in FL Studio.',
+      'Led Video Production and served as VP at 180Daraga, directed the 3D AI short film "Multiverse of Madness (CS Edition)", and mixes original audio in FL Studio.',
     relatedProjectId: 'multiverse-ai-short-film',
     relatedProjectLabel: 'Open 3D AI Short Film',
   },
   {
     id: 'hire',
-    prompt: 'What makes Jana stand out?',
+    prompt: 'Quick recruiter summary',
     keywords: ['hire', 'why', 'team', 'summary', 'strength', 'product', 'design', 'icpc'],
-    matchScore: '0.99',
     track: 'all',
     answer:
-      'She combines strong CS fundamentals (ICPC representative, compilers, .NET and Spring backends) with practical RAG/ML experience and a sharp eye for UI layout and motion timing.',
+      'Strong CS core (ICPC Helwan, compilers, .NET 10 and Spring Boot backends), hands-on RAG/ML delivery (INTRO Tech, DEPI), and product UI plus motion fluency.',
     relatedProjectId: 'ai-lms-graduation',
     relatedProjectLabel: 'Open Graduation AI LMS',
   },
@@ -541,7 +536,7 @@ export const DESIGN_CASE_STUDIES: DesignCaseStudy[] = [
   {
     id: 'kbm-interface-design',
     index: '01',
-    title: 'KBM — Knowledge Base Workspace UI',
+    title: 'KBM: Knowledge Base Workspace UI',
     subtitle: 'A clear, fast workspace for reading, searching, and citing internal team documents.',
     year: '2026',
     role: 'UI/UX Designer & Frontend Engineer',
@@ -549,23 +544,23 @@ export const DESIGN_CASE_STUDIES: DesignCaseStudy[] = [
     previewImage: '/images/design/aethel-rag.jpg',
     previewAlt: 'KBM workspace interface preview showing document editor and semantic citation panel',
     summary:
-      'Designed and coded the frontend workspace for a document management and RAG search platform. The layout keeps reading comfortable on the left while surfacing cited source passages and confidence scores right next to the text.',
+      'Designed and built the frontend workspace for a document management and RAG search platform. Reading stays clean on the left while cited source chunks sit right beside the active document.',
     deliverables: ['Figma UI System', 'Citation & Search Flows', 'React + TypeScript Build'],
     processHighlights: [
       {
         phase: '01 / Hierarchy',
         title: 'Scannable Reading View',
-        detail: 'Kept line lengths readable and muted secondary chrome so long technical docs are easy on the eyes.',
+        detail: 'Readable line lengths and quiet chrome keep long technical docs easy to scan.',
       },
       {
         phase: '02 / Grounding',
         title: 'Side-by-Side Citations',
-        detail: 'Placed retrieved source chunks and match scores beside the active draft so users can verify answers fast.',
+        detail: 'Retrieved source passages sit next to the draft so teammates can verify answers fast.',
       },
       {
         phase: '03 / Handoff',
         title: 'Built Directly in React',
-        detail: 'Translated the Figma tokens straight into typed React and Tailwind components with keyboard search.',
+        detail: 'Turned the Figma tokens straight into typed React and Tailwind components with keyboard search.',
       },
     ],
     behanceUrl: 'https://www.behance.net/jinashraf',

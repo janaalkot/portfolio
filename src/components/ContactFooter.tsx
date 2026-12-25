@@ -117,7 +117,7 @@ export function ContactFooter({ includeBehance = true }: ContactFooterProps) {
             type="button"
             data-cursor="COPY"
             onClick={handleCopyEmail}
-            aria-label={`Let's talk — click to copy ${PROFILE.email}`}
+            aria-label={`Let's talk, click to copy ${PROFILE.email}`}
             className="lets-talk-trigger group block w-full cursor-pointer text-left"
           >
             <h2
@@ -130,8 +130,8 @@ export function ContactFooter({ includeBehance = true }: ContactFooterProps) {
           </button>
 
           <p className="mt-5 max-w-xl text-sm leading-[1.76] text-[#A99FBE] sm:text-base">
-            Hiring for a Software or AI Engineering role, or have a project in mind? Click the
-            heading to copy my email, or open your mail app below. I reply fast.
+            Hiring for a Software or AI role, or have a project in mind? Click above to copy my
+            email, or write me directly.
           </p>
         </div>
 

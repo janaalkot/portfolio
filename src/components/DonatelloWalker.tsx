@@ -136,7 +136,7 @@ export function DonatelloWalker({ onPet }: DonatelloWalkerProps) {
             isHoveredRef.current = false
             setIsHovered(false)
           }}
-          aria-label="Donatello the walking turtle — click to say hi"
+          aria-label="Donatello the walking turtle, click to say hi"
           title="Donatello 🐢"
           style={{ transform: 'translate3d(18px, 0, 0)' }}
           className="group absolute top-1/2 left-0 -mt-5 inline-flex h-10 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-full px-2.5 will-change-transform focus-visible:outline-offset-2"

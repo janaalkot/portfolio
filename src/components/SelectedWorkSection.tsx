@@ -41,7 +41,7 @@ export function SelectedWorkSection({
   const smoothPreviewY = useSpring(previewY, { stiffness: 300, damping: 28, mass: 0.45 })
 
   useEffect(() => {
-    const mq = window.matchMedia('(pointer: fine)')
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)')
     const sync = () => setIsFinePointer(mq.matches)
     sync()
     mq.addEventListener('change', sync)
@@ -279,7 +279,7 @@ export function SelectedWorkSection({
                           <div className="flex flex-col justify-between lg:col-span-7">
                             <div>
                               <span className="meta-mono text-[#e0b1cb]">
-                                Problem → What I Built
+                                What I Built
                               </span>
 
                               <p className="mt-3 text-sm leading-[1.78] text-[#F7F4FA]/92 sm:text-[15px]">
@@ -392,7 +392,6 @@ export function SelectedWorkSection({
 function ProjectBlueprintSchematic({ projectId }: { projectId: string }) {
   switch (projectId) {
     case 'kbm-platform':
-    case 'ai-lms-graduation':
       return (
         <svg viewBox="0 0 260 105" className="h-24 w-full" fill="none">
           <rect x="8" y="16" width="66" height="28" rx="6" stroke="#e0b1cb" strokeOpacity="0.5" fill="#231942" />
@@ -406,6 +405,22 @@ function ProjectBlueprintSchematic({ projectId }: { projectId: string }) {
           <rect x="198" y="26" width="54" height="52" rx="6" stroke="#e0b1cb" strokeOpacity="0.45" fill="#171128" />
           <text x="205" y="48" fill="#F7F4FA" fontSize="8" fontFamily="JetBrains Mono, monospace">.NET 10</text>
           <text x="205" y="62" fill="#e0b1cb" fontSize="7.8" fontFamily="JetBrains Mono, monospace">REACT UI</text>
+        </svg>
+      )
+    case 'ai-lms-graduation':
+      return (
+        <svg viewBox="0 0 260 105" className="h-24 w-full" fill="none">
+          <rect x="8" y="16" width="66" height="28" rx="6" stroke="#e0b1cb" strokeOpacity="0.5" fill="#231942" />
+          <text x="16" y="33" fill="#F7F4FA" fontSize="8.2" fontFamily="JetBrains Mono, monospace">TRACKS DB</text>
+          <rect x="8" y="58" width="66" height="28" rx="6" stroke="#e0b1cb" strokeOpacity="0.3" fill="#171128" />
+          <text x="16" y="75" fill="#A99FBE" fontSize="8.2" fontFamily="JetBrains Mono, monospace">RAG TUTOR</text>
+          <path d="M74 30 H100 V52 H114 M74 72 H100 V52" stroke="#e0b1cb" strokeOpacity="0.65" strokeWidth="1.2" />
+          <rect x="114" y="35" width="66" height="34" rx="6" stroke="#e0b1cb" fill="#231942" />
+          <text x="126" y="55" fill="#e0b1cb" fontSize="8.2" fontWeight="600" fontFamily="JetBrains Mono, monospace">FASTAPI</text>
+          <path d="M180 52 H198" stroke="#e0b1cb" strokeWidth="1.2" />
+          <rect x="198" y="26" width="54" height="52" rx="6" stroke="#e0b1cb" strokeOpacity="0.45" fill="#171128" />
+          <text x="207" y="48" fill="#F7F4FA" fontSize="8" fontFamily="JetBrains Mono, monospace">DOCKER</text>
+          <text x="207" y="62" fill="#e0b1cb" fontSize="7.8" fontFamily="JetBrains Mono, monospace">CI / CD</text>
         </svg>
       )
     case 'eventify-microservices':

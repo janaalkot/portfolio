@@ -6,8 +6,8 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion'
-import { ArrowDownRight, ArrowUpRight, Command } from 'lucide-react'
-import { useRef, type MouseEvent } from 'react'
+import { ArrowDownRight, ArrowUpRight, Command, FileText } from 'lucide-react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { PROFILE, TRACK_LENSES, type TrackLensId } from '../data/projects'
 import { EDITORIAL_EASE, maskedLineVariants } from '../lib/motion'
 import { EditorialImage } from './EditorialImage'
@@ -21,8 +21,17 @@ interface HeroSectionProps {
 export function HeroSection({ activeTrack, onOpenKB }: HeroSectionProps) {
   const lens = TRACK_LENSES[activeTrack]
   const prefersReducedMotion = useReducedMotion()
+  const [isFinePointer, setIsFinePointer] = useState(false)
   const sectionRef = useRef<HTMLElement>(null)
   const cardRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)')
+    const sync = () => setIsFinePointer(mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -32,14 +41,14 @@ export function HeroSection({ activeTrack, onOpenKB }: HeroSectionProps) {
   const lineOneX = useTransform(scrollYProgress, [0, 1], [0, prefersReducedMotion ? 0 : -28])
   const lineTwoX = useTransform(scrollYProgress, [0, 1], [0, prefersReducedMotion ? 0 : 32])
 
-  // 3D mouse-tilt springs for the portrait card
+  // 3D mouse-tilt springs for the portrait card (desktop fine pointers only)
   const rawRotateX = useMotionValue(0)
   const rawRotateY = useMotionValue(0)
   const rotateX = useSpring(rawRotateX, { stiffness: 220, damping: 24, mass: 0.5 })
   const rotateY = useSpring(rawRotateY, { stiffness: 220, damping: 24, mass: 0.5 })
 
   const handleCardMouseMove = (event: MouseEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion || !cardRef.current) return
+    if (prefersReducedMotion || !isFinePointer || !cardRef.current) return
     const rect = cardRef.current.getBoundingClientRect()
     const normX = (event.clientX - rect.left) / rect.width - 0.5
     const normY = (event.clientY - rect.top) / rect.height - 0.5
@@ -77,16 +86,18 @@ export function HeroSection({ activeTrack, onOpenKB }: HeroSectionProps) {
 
           <div className="inline-flex items-center gap-2">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#e0b1cb] opacity-65" />
+              {!prefersReducedMotion && (
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#e0b1cb] opacity-65 motion-reduce:animate-none" />
+              )}
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[#e0b1cb]" />
             </span>
             <span className="meta-mono text-[#F7F4FA]">{lens.statusBadge}</span>
           </div>
         </motion.div>
 
-        {/* Balanced Split Grid — Zero negative-margin collisions at 1280px & 1440px */}
+        {/* Balanced Split Grid: Zero negative-margin collisions at 1280px & 1440px */}
         <div className="grid grid-cols-1 items-center gap-12 xl:grid-cols-12 xl:gap-10">
-          {/* Left Column: Kinetic Masthead + Direct Positioning Copy + CTAs (7 cols) */}
+          {/* Left Column: Kinetic Masthead + Direct Positioning Copy + Recruiter CTAs (7 cols) */}
           <div className="flex flex-col justify-between xl:col-span-7">
             <div>
               <div className="mb-7 select-none">
@@ -142,10 +153,10 @@ export function HeroSection({ activeTrack, onOpenKB }: HeroSectionProps) {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.22, ease: EDITORIAL_EASE }}
-                className="mt-4 max-w-xl text-sm leading-[1.75] text-[#A99FBE] sm:text-[15px]"
+                className="mt-4 max-w-xl text-sm leading-[1.72] text-[#A99FBE] sm:text-[15px]"
               >
                 I&apos;m <strong className="font-semibold text-[#F7F4FA]">{PROFILE.name}</strong>, a{' '}
-                <span className="text-[#F7F4FA]">{PROFILE.title}</span> based in Cairo.{' '}
+                <span className="text-[#F7F4FA]">{PROFILE.title}</span> in Cairo.{' '}
                 {PROFILE.shortBio}
               </motion.p>
 
@@ -154,17 +165,32 @@ export function HeroSection({ activeTrack, onOpenKB }: HeroSectionProps) {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.3, ease: EDITORIAL_EASE }}
-                className="mt-7 flex flex-wrap items-center gap-3"
+                className="mt-6 flex flex-wrap items-center gap-2.5"
               >
                 <Magnetic strength={0.2}>
                   <a
                     id="hero-view-work-cta"
                     data-cursor="VIEW"
                     href="#timeline"
-                    className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-[#e0b1cb] px-5 py-3 text-xs font-semibold tracking-wide text-[#110D1D] uppercase transition-colors hover:bg-[#edd2e2] sm:text-[13px]"
+                    className="group inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#e0b1cb] px-4 py-2.5 text-xs font-semibold tracking-wide whitespace-nowrap text-[#110D1D] uppercase transition-colors hover:bg-[#edd2e2]"
                   >
-                    <span>Explore Timeline</span>
-                    <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+                    <span>Explore Work</span>
+                    <ArrowDownRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+                  </a>
+                </Magnetic>
+
+                <Magnetic strength={0.18}>
+                  <a
+                    id="hero-resume-cta"
+                    data-cursor="OPEN"
+                    href={lens.resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#e0b1cb]/24 bg-[#231942] px-4 py-2.5 font-mono text-[11px] font-medium tracking-wider whitespace-nowrap text-[#F7F4FA] uppercase transition-colors hover:border-[#e0b1cb]/60"
+                  >
+                    <FileText className="h-3.5 w-3.5 text-[#e0b1cb]" />
+                    <span>{lens.resumeLabel}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#e0b1cb] transition-transform duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
                 </Magnetic>
 
@@ -174,28 +200,57 @@ export function HeroSection({ activeTrack, onOpenKB }: HeroSectionProps) {
                     type="button"
                     data-cursor="SEARCH"
                     onClick={onOpenKB}
-                    className="group inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-[#e0b1cb]/24 bg-[#231942] px-5 py-3 font-mono text-xs font-medium tracking-wider text-[#F7F4FA] uppercase transition-colors hover:border-[#e0b1cb]/60"
+                    className="group inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border border-[#e0b1cb]/18 px-3.5 py-2.5 font-mono text-[11px] font-medium tracking-wider whitespace-nowrap text-[#A99FBE] uppercase transition-colors hover:border-[#e0b1cb]/45 hover:text-[#F7F4FA]"
                   >
                     <Command className="h-3.5 w-3.5 text-[#e0b1cb]" />
-                    <span>Quick Q&amp;A</span>
-                    <span className="rounded bg-[#110D1D] px-1.5 py-0.5 text-[10px] text-[#A99FBE]">
+                    <span>Q&amp;A</span>
+                    <span className="rounded bg-[#231942] px-1.5 py-0.5 text-[10px] text-[#A99FBE]">
                       ⌘K
                     </span>
                   </button>
                 </Magnetic>
-
-                <Magnetic strength={0.18}>
-                  <a
-                    id="hero-contact-cta"
-                    data-cursor="OPEN"
-                    href="#contact"
-                    className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-[#e0b1cb]/18 px-5 py-3 text-xs font-medium tracking-wide text-[#A99FBE] transition-colors hover:border-[#e0b1cb]/45 hover:text-[#F7F4FA] sm:text-[13px]"
-                  >
-                    <span>Contact</span>
-                    <ArrowUpRight className="h-4 w-4 text-[#e0b1cb] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </a>
-                </Magnetic>
               </motion.div>
+
+              {/* Compact Direct Recruiter Links (GitHub, LinkedIn, Contact) */}
+              <motion.nav
+                aria-label="Quick profile links"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.65, delay: 0.34, ease: EDITORIAL_EASE }}
+                className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1"
+              >
+                <a
+                  id="hero-github-link"
+                  data-cursor="OPEN"
+                  href={PROFILE.socials.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex min-h-9 items-center gap-1 font-mono text-[11px] tracking-[0.12em] text-[#A99FBE] uppercase transition-colors hover:text-[#F7F4FA]"
+                >
+                  <span>GitHub</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#e0b1cb] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+                <a
+                  id="hero-linkedin-link"
+                  data-cursor="OPEN"
+                  href={PROFILE.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex min-h-9 items-center gap-1 font-mono text-[11px] tracking-[0.12em] text-[#A99FBE] uppercase transition-colors hover:text-[#F7F4FA]"
+                >
+                  <span>LinkedIn</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#e0b1cb] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+                <a
+                  id="hero-contact-cta"
+                  data-cursor="OPEN"
+                  href="#contact"
+                  className="group inline-flex min-h-9 items-center gap-1 font-mono text-[11px] tracking-[0.12em] text-[#A99FBE] uppercase transition-colors hover:text-[#F7F4FA]"
+                >
+                  <span>Contact</span>
+                  <ArrowDownRight className="h-3.5 w-3.5 text-[#e0b1cb] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+                </a>
+              </motion.nav>
             </div>
 
             {/* 3-Column Discipline Summary Rail */}
@@ -203,7 +258,7 @@ export function HeroSection({ activeTrack, onOpenKB }: HeroSectionProps) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.38, ease: EDITORIAL_EASE }}
-              className="mt-10 grid grid-cols-3 gap-4 border-t border-[#e0b1cb]/16 pt-5"
+              className="mt-7 grid grid-cols-3 gap-4 border-t border-[#e0b1cb]/16 pt-5"
             >
               <div>
                 <dt className="meta-mono text-[#e0b1cb]">01 / AI &amp; ML</dt>
@@ -248,8 +303,8 @@ export function HeroSection({ activeTrack, onOpenKB }: HeroSectionProps) {
                 }
                 transition={{ duration: 0.92, delay: 0.14, ease: EDITORIAL_EASE }}
                 style={{
-                  rotateX: prefersReducedMotion ? 0 : rotateX,
-                  rotateY: prefersReducedMotion ? 0 : rotateY,
+                  rotateX: prefersReducedMotion || !isFinePointer ? 0 : rotateX,
+                  rotateY: prefersReducedMotion || !isFinePointer ? 0 : rotateY,
                   transformStyle: 'preserve-3d',
                 }}
                 className="group relative aspect-[4/4.75] w-full pt-8 sm:pt-9"
@@ -273,7 +328,7 @@ export function HeroSection({ activeTrack, onOpenKB }: HeroSectionProps) {
                 <div className="pointer-events-none relative z-20 -mt-8 h-[calc(100%+2rem)] w-full overflow-hidden rounded-b-2xl sm:-mt-9 sm:h-[calc(100%+2.25rem)]">
                   <EditorialImage
                     src={PROFILE.portraitSrc}
-                    alt={`${PROFILE.name} — ${PROFILE.title}`}
+                    alt={`${PROFILE.name}, ${PROFILE.title}`}
                     loading="eager"
                     decoding="async"
                     className="h-full w-full origin-bottom object-cover object-top saturate-[0.84] contrast-[1.03] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.026] group-hover:saturate-100 group-hover:contrast-100"

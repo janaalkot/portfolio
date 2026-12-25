@@ -39,7 +39,7 @@ export function MultiTrackTimeline({
   const prefersReducedMotion = useReducedMotion()
   const { scrollYProgress } = useScroll()
   const smoothScroll = useSpring(scrollYProgress, { stiffness: 180, damping: 30 })
-  const playheadLeft = useTransform(smoothScroll, [0, 1], ['0%', '98.5%'])
+  const playheadX = useTransform(smoothScroll, [0, 1], ['0%', '98.5%'])
 
   return (
     <section
@@ -67,8 +67,8 @@ export function MultiTrackTimeline({
               </h2>
             </div>
             <p className="max-w-md text-xs leading-relaxed text-[#A99FBE]">
-              Use <span className="font-mono text-[#F7F4FA]">← →</span> or the tabs below to switch
-              tracks. Clicking any clip opens its details right below.
+              Use <span className="font-mono text-[#F7F4FA]">← →</span> or the tabs to filter
+              tracks. Click any clip to open its breakdown.
             </p>
           </div>
 
@@ -124,7 +124,7 @@ export function MultiTrackTimeline({
             </div>
           </div>
 
-          {/* Lanes + Scroll-Linked Playhead */}
+          {/* Lanes + GPU-Composited Scroll-Linked Playhead */}
           <div className="relative">
             {!prefersReducedMotion && (
               <div
@@ -132,11 +132,11 @@ export function MultiTrackTimeline({
                 className="pointer-events-none absolute top-0 right-0 bottom-0 left-[96px] z-20 overflow-hidden sm:left-[140px]"
               >
                 <motion.div
-                  style={{ left: playheadLeft }}
-                  className="absolute top-0 bottom-0 w-px"
+                  style={{ x: playheadX }}
+                  className="relative h-full w-full will-change-transform"
                 >
-                  <div className="h-full w-[1.5px] bg-[#e0b1cb]/60" />
-                  <div className="-mt-0.5 -ml-[4px] h-2 w-2.5 rounded-b-sm bg-[#e0b1cb]" />
+                  <div className="absolute top-0 bottom-0 left-0 w-[1.5px] bg-[#e0b1cb]/60" />
+                  <div className="absolute top-0 -left-[4px] h-2 w-2.5 rounded-b-sm bg-[#e0b1cb]" />
                 </motion.div>
               </div>
             )}
