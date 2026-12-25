@@ -22,7 +22,7 @@ export function DesignPage() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-[#161029] text-[#F7F4FA]">
+    <div className="min-h-screen bg-[#110D1D] text-[#F7F4FA]">
       {/* Dedicated Minimal Floating Header for /design */}
       <motion.header
         initial={{ opacity: 0, y: -14 }}
@@ -36,6 +36,7 @@ export function DesignPage() {
         >
           <Link
             id="design-back-to-engineering"
+            data-cursor="OPEN"
             to="/"
             className="group inline-flex items-center gap-2 text-xs font-medium text-[#A99FBE] transition-colors duration-200 hover:text-[#F7F4FA] sm:text-[13px]"
           >
@@ -52,10 +53,11 @@ export function DesignPage() {
 
           <a
             id="design-behance-header-link"
+            data-cursor="OPEN"
             href={PROFILE.socials.behance}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1.5 rounded-full border border-[#e0b1cb]/25 bg-[#161029]/70 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.12em] text-[#F7F4FA] uppercase transition-colors duration-250 hover:border-[#e0b1cb]/60 hover:bg-[#e0b1cb] hover:text-[#161029]"
+            className="group inline-flex items-center gap-1.5 rounded-full border border-[#e0b1cb]/25 bg-[#110D1D]/70 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.12em] text-[#F7F4FA] uppercase transition-colors duration-250 hover:border-[#e0b1cb]/60 hover:bg-[#e0b1cb] hover:text-[#110D1D]"
           >
             <span>Behance</span>
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -148,14 +150,14 @@ export function DesignPage() {
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="meta-mono text-[#F7F4FA]">{study.role}</span>
-                  <span className="rounded-full border border-[#e0b1cb]/20 bg-[#161029]/70 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.12em] text-[#e0b1cb]">
+                  <span className="rounded-full border border-[#e0b1cb]/20 bg-[#110D1D]/70 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.12em] text-[#e0b1cb]">
                     {study.year}
                   </span>
                 </div>
               </div>
 
               {/* Large 16:10 Visual Preview */}
-              <div className="group relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-xl border border-[#e0b1cb]/[0.18] bg-[#161029] p-2.5 sm:p-4">
+              <div className="group relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-xl border border-[#e0b1cb]/[0.18] bg-[#110D1D] p-2.5 sm:p-4">
                 <EditorialImage
                   src={study.previewImage}
                   alt={study.previewAlt}
@@ -185,7 +187,7 @@ export function DesignPage() {
                     {study.deliverables.map((item) => (
                       <li
                         key={item}
-                        className="rounded-md border border-[#e0b1cb]/[0.14] bg-[#161029]/75 px-2.5 py-1 font-mono text-[11px] text-[#F7F4FA]/85"
+                        className="rounded-md border border-[#e0b1cb]/[0.14] bg-[#110D1D]/75 px-2.5 py-1 font-mono text-[11px] text-[#F7F4FA]/85"
                       >
                         {item}
                       </li>
@@ -196,10 +198,11 @@ export function DesignPage() {
                   <div className="mt-6 flex flex-wrap items-center gap-3">
                     <a
                       id={`case-behance-${study.id}`}
+                      data-cursor="OPEN"
                       href={study.behanceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group/btn inline-flex items-center gap-2 rounded-full bg-[#e0b1cb] px-4 py-2 text-xs font-semibold text-[#161029] transition-colors duration-200 hover:bg-[#ead0df]"
+                      className="group/btn inline-flex items-center gap-2 rounded-full bg-[#e0b1cb] px-4 py-2 text-xs font-semibold text-[#110D1D] transition-colors duration-200 hover:bg-[#ead0df]"
                     >
                       <Layers className="h-3.5 w-3.5" />
                       <span>View on Behance</span>
@@ -209,10 +212,11 @@ export function DesignPage() {
                     {study.figmaUrl && (
                       <a
                         id={`case-figma-${study.id}`}
+                        data-cursor="OPEN"
                         href={study.figmaUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group/btn inline-flex items-center gap-1.5 rounded-full border border-[#e0b1cb]/24 bg-[#161029]/70 px-4 py-2 text-xs font-medium text-[#F7F4FA] transition-colors duration-200 hover:border-[#e0b1cb]/55"
+                        className="group/btn inline-flex items-center gap-1.5 rounded-full border border-[#e0b1cb]/24 bg-[#110D1D]/70 px-4 py-2 text-xs font-medium text-[#F7F4FA] transition-colors duration-200 hover:border-[#e0b1cb]/55"
                       >
                         <PenTool className="h-3.5 w-3.5 text-[#e0b1cb]" />
                         <span>Figma File</span>

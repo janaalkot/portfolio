@@ -18,6 +18,9 @@ export function Navbar() {
   useEffect(() => {
     const onScroll = () => {
       setIsScrolled(window.scrollY > 24)
+      if (window.scrollY < 180) {
+        setActiveSection('')
+      }
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -57,8 +60,8 @@ export function Navbar() {
         aria-label="Primary navigation"
         className={`flex items-center justify-between rounded-full px-4 py-2.5 transition-colors duration-300 sm:px-6 ${
           isScrolled
-            ? 'bg-[#231942]/95 shadow-[0_12px_36px_rgba(10,6,22,0.45)] backdrop-blur-md'
-            : 'bg-[#231942]/80 backdrop-blur-sm'
+            ? 'bg-[#231942]/95 shadow-[0_14px_40px_rgba(7,5,14,0.62)] backdrop-blur-md'
+            : 'bg-[#231942]/82 backdrop-blur-sm'
         } border border-[#e0b1cb]/[0.16]`}
       >
         {/* Brand Monogram & Name */}
@@ -68,7 +71,7 @@ export function Navbar() {
           onClick={() => setActiveSection('')}
           className="group inline-flex items-center gap-3 text-sm font-medium tracking-tight text-[#F7F4FA]"
         >
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#e0b1cb]/25 bg-[#161029] font-mono text-[11px] font-medium tracking-wider text-[#e0b1cb] transition-colors duration-300 group-hover:border-[#e0b1cb]/60">
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#e0b1cb]/28 bg-[#110D1D] font-mono text-[11px] font-medium tracking-wider text-[#e0b1cb] transition-colors duration-300 group-hover:border-[#e0b1cb]/65">
             {PROFILE.monogram}
           </span>
           <span className="font-medium tracking-[-0.02em] text-[#F7F4FA]">
@@ -76,7 +79,7 @@ export function Navbar() {
           </span>
         </a>
 
-        {/* Desktop Links — intentionally excludes /design to keep Software & AI positioning crisp */}
+        {/* Desktop Links — intentionally excludes /design so main route stays focused on Software & AI */}
         <ul className="hidden items-center gap-1 sm:flex">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.sectionId
@@ -107,10 +110,11 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <a
             id="nav-resume-btn"
+            data-cursor="OPEN"
             href={PROFILE.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1.5 rounded-full border border-[#e0b1cb]/25 bg-[#161029]/70 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.12em] text-[#F7F4FA] uppercase transition-colors duration-250 hover:border-[#e0b1cb]/60 hover:bg-[#e0b1cb] hover:text-[#161029]"
+            className="group inline-flex items-center gap-1.5 rounded-full border border-[#e0b1cb]/26 bg-[#110D1D]/80 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.12em] text-[#F7F4FA] uppercase transition-colors duration-250 hover:border-[#e0b1cb]/65 hover:bg-[#e0b1cb] hover:text-[#110D1D]"
           >
             <span>Resume</span>
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -122,7 +126,7 @@ export function Navbar() {
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#e0b1cb]/20 bg-[#161029]/60 text-[#F7F4FA] sm:hidden"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#e0b1cb]/22 bg-[#110D1D]/75 text-[#F7F4FA] sm:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -137,9 +141,9 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
-            className="mt-2 rounded-2xl border border-[#e0b1cb]/18 bg-[#231942] p-3 shadow-2xl sm:hidden"
+            className="mt-2 rounded-2xl border border-[#e0b1cb]/20 bg-[#231942] p-3 shadow-2xl sm:hidden"
           >
-            <ul className="flex flex-col divide-y divide-[#e0b1cb]/12">
+            <ul className="flex flex-col divide-y divide-[#e0b1cb]/14">
               {NAV_ITEMS.map((item) => (
                 <li key={item.sectionId}>
                   <a

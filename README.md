@@ -19,12 +19,12 @@ Editorial, Swiss-inspired personal portfolio engineered with **React 19**, **Typ
 
 | Token | Value | Role |
 | :--- | :--- | :--- |
-| Primary Canvas | `#161029` | Ultra-deep plum-charcoal background |
+| Primary Canvas | `#110D1D` | Matte carbon-plum primary canvas |
 | Elevated Surface | `#231942` | Core brand surface & editorial cards |
 | Primary Accent | `#e0b1cb` | Soft lilac-rose highlights, active tabs & CTAs |
 | Primary Text | `#F7F4FA` | Crisp off-white display & primary copy |
 | Secondary Text | `#A99FBE` | Muted lavender-gray body & metadata |
-| Hairline Border | `rgba(224, 177, 203, 0.14)` | Crisp `1px` structural dividers |
+| Hairline Border | `rgba(224, 177, 203, 0.16)` | Crisp `1px` architectural dividers |
 
 ## Customizing Content
 

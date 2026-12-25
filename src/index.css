@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #161029;
+  --color-canvas: #110D1D;
   --color-surface: #231942;
   --color-surface-elevated: #2b1f50;
   --color-accent: #e0b1cb;
   --color-ink: #F7F4FA;
   --color-muted: #A99FBE;
-  --color-hairline: rgba(224, 177, 203, 0.14);
-  --color-hairline-strong: rgba(224, 177, 203, 0.28);
+  --color-hairline: rgba(224, 177, 203, 0.16);
+  --color-hairline-strong: rgba(224, 177, 203, 0.3);
 
   --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
   --font-editorial: "Syne", "Plus Jakarta Sans", system-ui, sans-serif;
@@ -19,16 +19,16 @@
 @layer base {
   :root {
     color-scheme: dark;
-    --bg-canvas: #161029;
+    --bg-canvas: #110D1D;
     --bg-surface: #231942;
     --accent-lilac: #e0b1cb;
     --text-primary: #F7F4FA;
     --text-muted: #A99FBE;
-    --border-hairline: rgba(224, 177, 203, 0.14);
+    --border-hairline: rgba(224, 177, 203, 0.16);
   }
 
   html {
-    background-color: #161029;
+    background-color: #110D1D;
     color: #F7F4FA;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
@@ -38,7 +38,7 @@
   }
 
   body {
-    background-color: #161029;
+    background-color: #110D1D;
     color: #F7F4FA;
     overflow-x: hidden;
     min-height: 100vh;
@@ -51,7 +51,7 @@
 
   ::selection {
     background-color: #e0b1cb;
-    color: #161029;
+    color: #110D1D;
   }
 
   :focus-visible {
@@ -60,47 +60,41 @@
   }
 }
 
-/* Subtle tactile paper/film noise overlay at 0.03 opacity */
+/* Display Syne utility for kinetic Carbon editorial headers */
+.font-syne {
+  font-family: var(--font-editorial);
+}
+
+/* Subtle film-grain overlay at 0.035 opacity */
 .noise-overlay {
   position: fixed;
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.03;
+  opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 180px 180px;
 }
 
-/* Crisp 1px Swiss hairline rules */
+/* Crisp 1px architectural hairline rules */
 .hairline-border {
-  border: 1px solid rgba(224, 177, 203, 0.14);
+  border: 1px solid rgba(224, 177, 203, 0.16);
 }
 
 .hairline-t {
-  border-top: 1px solid rgba(224, 177, 203, 0.14);
+  border-top: 1px solid rgba(224, 177, 203, 0.16);
 }
 
 .hairline-b {
-  border-bottom: 1px solid rgba(224, 177, 203, 0.14);
+  border-bottom: 1px solid rgba(224, 177, 203, 0.16);
 }
 
-/* Editorial studio backdrop for transparent cutout portrait */
+/* Editorial studio backdrop for portrait card */
 .portrait-studio-surface {
   background-color: #231942;
   background-image:
-    radial-gradient(82% 72% at 52% 38%, rgba(224, 177, 203, 0.15) 0%, rgba(35, 25, 66, 0.65) 56%, rgba(22, 16, 41, 0.96) 100%);
-}
-
-/* Delicate color-harmony veil that clears on hover */
-.portrait-harmony-veil {
-  background: linear-gradient(
-    180deg,
-    rgba(35, 25, 66, 0.16) 0%,
-    rgba(224, 177, 203, 0.08) 52%,
-    rgba(22, 16, 41, 0.42) 100%
-  );
-  mix-blend-mode: soft-light;
+    radial-gradient(84% 76% at 52% 36%, rgba(224, 177, 203, 0.16) 0%, rgba(35, 25, 66, 0.78) 56%, rgba(17, 13, 29, 0.98) 100%);
 }
 
 /* Technical metadata tag styling */
@@ -112,27 +106,77 @@
   text-transform: uppercase;
 }
 
+/* 4-bar animated CSS soundwave next to Cairo live clock */
+@keyframes soundwavePulse {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.soundwave-bar {
+  transform-origin: bottom;
+  animation: soundwavePulse 1.25s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Rotating circular #e0b1cb sticker badge */
+@keyframes stickerSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-sticker-spin {
+  animation: stickerSpin 20s linear infinite;
+}
+
+/* Oversized Footer "LET'S TALK" smooth #e0b1cb hover fill sweep */
+.lets-talk-heading {
+  background-image: linear-gradient(90deg, #e0b1cb 0%, #e0b1cb 50%, #F7F4FA 50.1%, #F7F4FA 100%);
+  background-size: 202% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: background-position 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lets-talk-trigger:hover .lets-talk-heading,
+.lets-talk-trigger:focus-visible .lets-talk-heading {
+  background-position: 0% 0;
+}
+
 /* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #161029;
+  background: #110D1D;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(224, 177, 203, 0.22);
+  background: rgba(224, 177, 203, 0.24);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(224, 177, 203, 0.4);
+  background: rgba(224, 177, 203, 0.44);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .soundwave-bar,
+  .animate-sticker-spin {
+    animation: none !important;
   }
 
   *,

@@ -64,12 +64,12 @@ export const PROFILE = {
   location: 'Cairo, Egypt',
   availability: 'Available for opportunities',
   shortBio:
-    'I engineer resilient backend architectures and applied AI systems—bringing a product-minded eye that bridges rigorous systems logic with calm, legible interfaces.',
+    'I architect resilient backends and grounded AI pipelines that keep their composure when real traffic hits—paired with a designer’s eye for motion, typography, and software that feels effortless.',
   aboutLead:
-    'Senior-year Computer Science engineer focused on scalable backend services, retrieval-augmented AI systems, and thoughtful product execution.',
+    ' Rigorous backend architecture underneath; human-first craft, motion, and storytelling on the surface.',
   aboutParagraphs: [
-    'My work sits at the intersection of software architecture and applied machine intelligence—from Clean Architecture .NET and Spring Cloud microservices to grounded LangChain/FastAPI retrieval pipelines that turn unstructured corpora into trustworthy answers.',
-    'Because I care deeply about how complex systems are experienced by real users, I approach engineering end-to-end: data modeling, latency budgets, evaluation harnesses, and the tactile clarity of the interface on top.',
+    'By training, I live deep in Clean Architecture .NET services, Spring Cloud microservices, and retrieval-augmented AI systems—making sure vector pipelines stay grounded in real citations, latency budgets hold firm, and domain boundaries stay clean.',
+    'By instinct, I care just as much about what happens after the API responds. Whether I am tuning an LLM evaluation harness or shaving 40ms off an interaction curve, I build software meant to be trusted by engineers and genuinely enjoyed by humans.',
   ],
   // Update to ganaashraf2512006@gmail.com whenever ready for live mail delivery
   email: 'ganaashraf2512006@email.com',

@@ -15,20 +15,20 @@ export function CapabilitiesSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={SCROLL_VIEWPORT}
         transition={{ duration: 0.7, ease: EDITORIAL_EASE }}
-        className="mb-12 flex flex-col justify-between gap-4 border-t border-[#e0b1cb]/[0.14] pt-8 sm:mb-14 md:flex-row md:items-end"
+        className="mb-12 flex flex-col justify-between gap-4 border-t border-[#e0b1cb]/[0.16] pt-8 sm:mb-14 md:flex-row md:items-end"
       >
         <div>
           <span className="meta-mono text-[#e0b1cb]">02 / Capabilities &amp; Stack</span>
           <h2
             id="capabilities-heading"
-            className="mt-3 text-3xl font-bold tracking-[-0.03em] text-[#F7F4FA] sm:text-4xl"
+            className="font-syne mt-3 text-3xl font-extrabold tracking-[-0.035em] text-[#F7F4FA] sm:text-5xl"
           >
-            Two disciplines, one coherent stack.
+            Two disciplines, one stack.
           </h2>
         </div>
         <p className="max-w-md text-sm leading-relaxed text-[#A99FBE]">
-          Structured around systems rigor and applied AI—from retrieval pipelines and vector stores
-          to distributed service architecture.
+          Production-minded AI pipelines paired with strictly typed, cleanly layered backend and
+          frontend engineering—zero progress-bar theatre.
         </p>
       </motion.div>
 
@@ -41,11 +41,11 @@ export function CapabilitiesSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={SCROLL_VIEWPORT}
             transition={{ duration: 0.72, delay: groupIdx * 0.1, ease: EDITORIAL_EASE }}
-            className="flex flex-col justify-between rounded-2xl border border-[#e0b1cb]/[0.14] bg-[#231942] p-6 sm:p-8"
+            className="flex flex-col justify-between rounded-2xl border border-[#e0b1cb]/[0.16] bg-[#231942] p-6 transition-colors duration-300 hover:border-[#e0b1cb]/34 sm:p-8"
           >
             <div>
-              <div className="flex items-center justify-between border-b border-[#e0b1cb]/[0.14] pb-5">
-                <h3 className="text-xl font-semibold tracking-[-0.025em] text-[#F7F4FA] sm:text-2xl">
+              <div className="flex items-center justify-between border-b border-[#e0b1cb]/[0.16] pb-5">
+                <h3 className="font-syne text-xl font-bold tracking-[-0.025em] text-[#F7F4FA] sm:text-2xl">
                   {group.discipline}
                 </h3>
                 <span className="font-mono text-xs tracking-[0.16em] text-[#e0b1cb]">
@@ -56,7 +56,7 @@ export function CapabilitiesSection() {
               <p className="mt-5 text-sm leading-[1.72] text-[#A99FBE]">{group.summary}</p>
             </div>
 
-            <dl className="mt-8 divide-y divide-[#e0b1cb]/[0.12] border-t border-[#e0b1cb]/[0.12]">
+            <dl className="mt-8 divide-y divide-[#e0b1cb]/[0.14] border-t border-[#e0b1cb]/[0.14]">
               {group.areas.map((area) => (
                 <div
                   key={area.label}
